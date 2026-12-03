@@ -101,7 +101,7 @@ class ApiServiciosAT extends ApiController
     {
         $type = (string)$this->request->request->get('tipo', '');
         if (false === array_key_exists($type, self::DOCUMENT_TYPES)) {
-            $this->sendError('invalid-type', Response::HTTP_BAD_REQUEST, ['allowed' => array_keys(self::DOCUMENT_TYPES)]);
+            $this->sendError(Tools::trans('invalid-type'), Response::HTTP_BAD_REQUEST, ['allowed' => array_keys(self::DOCUMENT_TYPES)]);
             return;
         }
 
@@ -178,7 +178,7 @@ class ApiServiciosAT extends ApiController
     protected function runResource(): void
     {
         if (false === in_array($this->request->method(), ['POST', 'PUT'], true)) {
-            $this->sendError('method-not-allowed', Response::HTTP_METHOD_NOT_ALLOWED);
+            $this->sendError(Tools::trans('method-not-allowed'), Response::HTTP_METHOD_NOT_ALLOWED);
             return;
         }
 
@@ -192,7 +192,7 @@ class ApiServiciosAT extends ApiController
                 return;
 
             default:
-                $this->sendError('invalid-resource', Response::HTTP_NOT_FOUND);
+                $this->sendError(Tools::trans('invalid-resource'), Response::HTTP_NOT_FOUND);
         }
     }
 

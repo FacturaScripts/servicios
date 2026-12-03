@@ -19,11 +19,15 @@ desde la ficha o desde la API.
   que el servicio sea editable.
 - `Controller/ApiServiciosAT.php` añade a la API 3 dos recursos, registrados en `Init::init()`:
   `POST /api/3/generarDocumentoServicioAT` (`idservicio`, `tipo`: presupuesto, albaran o factura) y
-  `POST /api/3/calcularHorasTrabajoAT` (`idtrabajo`). Rechazan servicios no editables y devuelven los avisos del
-  proceso como mensaje de error (HTTP 422).
+  `POST /api/3/calcularHorasTrabajoAT` (`idtrabajo`); ambos aceptan también `PUT`. Rechazan servicios no editables y
+  devuelven los avisos del proceso como mensaje de error (HTTP 422). Sus errores usan el formato de los endpoints
+  propios del core (`{"status":"error","message":...}`, mensaje traducido), no el `{"error":...}` de los recursos CRUD.
 - `Mod/SalesHeaderHTMLMod.php` muestra en los documentos de venta el código del servicio y un botón «Servicio».
 - Las extensiones `ListPresupuestoCliente`, `ListPedidoCliente`, `ListAlbaranCliente` y `ListFacturaCliente` añaden el
-  filtro por servicio, y la extensión `Extension/Table/lineaspedidoscli.xml` conserva `idtrabajo` en pedidos.
+  filtro por servicio. `Extension/Table/pedidoscli.xml` añade `idservicio` a los pedidos (antes faltaba y el filtro de
+  pedidos fallaba con «Unknown column»), así que el servicio se conserva al convertir presupuesto, pedido, albarán y
+  factura; `Extension/Table/lineaspedidoscli.xml` conserva `idtrabajo` en sus líneas. Por esa clave ajena,
+  `ServicioAT::install()` ya no crea `PedidoCliente` (lo crea `Init::update()` después de `serviciosat`).
 - `Extension/Controller/EditCliente.php` añade pestañas de servicios y máquinas del cliente; `EditProducto.php`, los
   trabajos que usan el producto.
 - `Extension/Controller/CopyModel.php` copia un servicio con sus trabajos, permitiendo cambiar cliente y textos.
@@ -40,6 +44,8 @@ desde la ficha o desde la API.
 ## Al cambiarlo
 
 - Mantén la misma validación en la ficha y en la API (permisos, editable).
-- Los tres métodos de `ServiceToInvoice` son casi idénticos: un cambio en uno suele ir en los tres.
+- Los tres métodos de `ServiceToInvoice` son casi idénticos: un cambio en uno suele ir en los tres. No se han unido en
+  uno solo porque difieren en la clase del documento, la acción de los trabajos y el estado al que pasan, y son puntos
+  de extensión de otros plugins. `recalculate()` llama una sola vez a `Calculator::calculate()` (antes lo hacía dos).
 - Probar con y sin el plugin Proyectos, y la conversión presupuesto, pedido, albarán y factura
   (`Test/main/TrabajoAtTest.php`).

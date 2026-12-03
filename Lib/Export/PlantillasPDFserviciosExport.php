@@ -216,6 +216,12 @@ class PlantillasPDFserviciosExport extends PDFExport
             return;
         }
 
+        // sin trabajos no pintamos la tabla, que saldría solo con la cabecera
+        $works = $model->getTrabajos();
+        if (empty($works)) {
+            return;
+        }
+
         $headers = [
             Tools::trans('from-date'),
             Tools::trans('from-hour'),
@@ -241,7 +247,7 @@ class PlantillasPDFserviciosExport extends PDFExport
         }
 
         $rows = [];
-        foreach ($model->getTrabajos() as $work) {
+        foreach ($works as $work) {
             $dataWork = [
                 $work->fechainicio,
                 $work->horainicio,

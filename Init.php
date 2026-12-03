@@ -37,6 +37,7 @@ use FacturaScripts\Dinamic\Lib\Tickets\Service;
 use FacturaScripts\Dinamic\Model\AlbaranCliente;
 use FacturaScripts\Dinamic\Model\EmailNotification;
 use FacturaScripts\Dinamic\Model\FacturaCliente;
+use FacturaScripts\Dinamic\Model\PedidoCliente;
 use FacturaScripts\Dinamic\Model\PresupuestoCliente;
 
 /**
@@ -124,6 +125,7 @@ final class Init extends InitClass
         new Model\TrabajoAT();
         new Model\ServicioATLog();
         new PresupuestoCliente();
+        new PedidoCliente();
         new AlbaranCliente();
         new FacturaCliente();
 
@@ -158,7 +160,9 @@ final class Init extends InitClass
         }
 
         // checks the role permissions
-        $nameControllers = ['EditMaquinaAT', 'EditServicioAT', 'ListServicioAT', 'NewServicioAT'];
+        $nameControllers = [
+            'EditCategoriaAT', 'EditMaquinaAT', 'EditServicioAT', 'EditServicioATLog', 'ListServicioAT', 'NewServicioAT'
+        ];
         foreach ($nameControllers as $nameController) {
             $roleAccess = new RoleAccess();
             $where = [
@@ -196,7 +200,7 @@ final class Init extends InitClass
         $db = new DataBase();
         foreach (['serviciosat', 'serviciosat_trabajos'] as $table) {
             if (false === $db->tableExists($table)) {
-                break;
+                continue;
             }
 
             $sql = 'UPDATE ' . $table . ' SET codagente = NULL WHERE codagente IS NOT NULL AND codagente NOT IN (SELECT codagente FROM agentes);';
@@ -246,26 +250,64 @@ final class Init extends InitClass
     }
 
     /**
-     * Crea, desactivadas, las notificaciones de correo del plugin que aún no existan.
+     * Crea, desactivadas, las notificaciones de correo del plugin que aún no existan
+     * y repara los textos guardados mal por versiones anteriores.
      */
     private function updateEmailNotifications(): void
     {
-        $notificationModel = new EmailNotification();
+        // nombre de la notificación => clave de traducción de su asunto (el cuerpo es la misma clave con -body).
+        // sendmail-ServicioAT lleva el nombre que busca SendMail del core, pero sus traducciones van en minúsculas
         $keys = [
-            'new-service-assignee', 'new-service-agent', 'new-service-customer',
-            'new-service-status', 'new-service-user', 'new-start-service',
-            'sendmail-ServicioAT'
+            'new-service-assignee' => 'new-service-assignee',
+            'new-service-agent' => 'new-service-agent',
+            'new-service-customer' => 'new-service-customer',
+            'new-service-status' => 'new-service-status',
+            'new-service-user' => 'new-service-user',
+            'new-start-service' => 'new-start-service',
+            'sendmail-ServicioAT' => 'sendmail-service',
         ];
-        foreach ($keys as $key) {
-            if ($notificationModel->load($key)) {
+        foreach ($keys as $name => $transKey) {
+            $notificationModel = new EmailNotification();
+            if (false === $notificationModel->load($name)) {
+                $notificationModel->name = $name;
+                $notificationModel->body = Tools::trans($transKey . '-body');
+                $notificationModel->subject = Tools::trans($transKey);
+                $notificationModel->enabled = false;
+                $notificationModel->save();
                 continue;
             }
 
-            $notificationModel->name = $key;
-            $notificationModel->body = Tools::trans($key . '-body');
-            $notificationModel->subject = Tools::trans($key);
-            $notificationModel->enabled = false;
-            $notificationModel->save();
+            $this->fixEmailNotification($notificationModel, $transKey);
+        }
+    }
+
+    /**
+     * Repara una notificación ya creada: las versiones anteriores guardaban como asunto y cuerpo
+     * la clave sin traducir (sendmail-ServicioAT) y new-service-user usaba {cliente}, que no se sustituye.
+     *
+     * @param EmailNotification $notification notificación guardada.
+     * @param string $transKey clave de traducción de su asunto.
+     */
+    private function fixEmailNotification(EmailNotification $notification, string $transKey): void
+    {
+        $changed = false;
+        if ($notification->subject === $notification->name) {
+            $notification->subject = Tools::trans($transKey);
+            $changed = true;
+        }
+
+        if ($notification->body === $notification->name . '-body') {
+            $notification->body = Tools::trans($transKey . '-body');
+            $changed = true;
+        }
+
+        if (str_contains((string)$notification->body, '{cliente}')) {
+            $notification->body = str_replace('{cliente}', '{customer}', $notification->body);
+            $changed = true;
+        }
+
+        if ($changed) {
+            $notification->save();
         }
     }
 }

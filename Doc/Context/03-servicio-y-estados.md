@@ -7,8 +7,10 @@ historial y, según el estado, avisos por correo.
 
 1. **Alta.** `Controller/NewServicioAT.php` es un asistente AJAX (`findCustomer`, `renderCustomerMachines`,
    `saveNewCustomer`, `saveNewMachine`, `saveNewService`). Comprueba el permiso `NewServicioAT` y que la máquina esté
-   activa y sea del cliente. Puede crear cliente (avisa de duplicados por CIF/NIF) y máquina al vuelo. El ajuste
-   `new_service_without_machine` permite crear servicios sin máquina. El alta admite `saveNewService` como extensión.
+   activa y sea del cliente. Puede crear cliente (avisa de duplicados por CIF/NIF) y máquina al vuelo (el nombre de
+   la máquina es obligatorio en `MaquinaAT::test()`). Siempre se puede crear un servicio sin máquina (botón «Ninguna
+   máquina»); el ajuste `new_service_without_machine` («Saltar el paso de máquina al crear servicios») solo hace que el
+   asistente se salte la lista de máquinas. El alta admite `saveNewService` como extensión.
 2. **Valores iniciales** (`ServicioAT::clear()`): fecha y hora actuales, creador, y estado, prioridad y tipo
    predeterminados.
 3. **Ficha.** `EditServicioAT` añade pestañas: trabajos, categorías (solo si existe alguna), comprobaciones, archivos,
@@ -17,20 +19,26 @@ historial y, según el estado, avisos por correo.
 4. **Cambio de estado** (`onChange('idestado')` y `onUpdateStatus()`): copia `editable` y `asignado`, añade un mensaje
    al historial y avisa a agente, asignado, cliente o creador según las casillas del estado.
 5. **Otros cambios** (asignado, agente, cliente, creador): cada uno deja su mensaje en el historial y notifica al
-   afectado.
+   afectado. Si el registro falla, `logOrWarn()` avisa con `save-error` pero no aborta el guardado.
+   `new-service-user` solo se envía al cambiar el creador, no en el alta: quien crea el servicio ya lo sabe.
 6. **Borrado**: `delete()` borra primero los trabajos y deja el mensaje `deleted-service`.
 
 ### Avisos por correo
 
 `Init::updateEmailNotifications()` crea (desactivadas) las notificaciones `new-service-assignee`, `new-service-agent`,
-`new-service-customer`, `new-service-status`, `new-service-user`, `new-start-service` y `sendmail-ServicioAT`. El envío
-usa `MailNotifier::send()` desde los métodos `notify*` de `ServicioAT`. `Cron.php` envía `new-start-service` al cliente
-a las 8:00 cuando la fecha del servicio es mañana.
+`new-service-customer`, `new-service-status`, `new-service-user`, `new-start-service` y `sendmail-ServicioAT`.
+`sendmail-ServicioAT` es el nombre que busca `SendMail` del core, pero sus textos salen de las claves en minúsculas
+`sendmail-service` y `sendmail-service-body`. Al actualizar, `fixEmailNotification()` repara las notificaciones
+guardadas con la clave sin traducir y cambia `{cliente}` por `{customer}` en `new-service-user`. El envío usa
+`MailNotifier::send()` desde los métodos `notify*` de `ServicioAT`. `Cron.php` envía `new-start-service` a las 8:00:
+consulta solo los servicios editables (abiertos) con fecha de mañana, no hace nada si la notificación no existe o está
+desactivada y salta los clientes sin email.
 
 ### Historial
 
 `ServicioAT::log()` guarda un `ServicioATLog` con el mensaje y una copia JSON del servicio. Los trabajos también
-escriben en el historial del servicio al crearse o cambiar.
+escriben en el historial del servicio al crearse o cambiar; un cambio que no es de cantidad ni de referencia guarda el
+mensaje genérico `updated-model` ya traducido (antes quedaba la clave sin traducir).
 
 ## Por qué
 

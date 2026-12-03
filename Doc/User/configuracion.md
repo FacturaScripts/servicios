@@ -39,7 +39,7 @@ El código se genera una sola vez, cuando se crea el servicio: si cambias el pat
 Debajo del patrón hay tres ajustes más (3, 4 y 5 en la imagen anterior):
 
 3. **Acción para nuevos trabajos**: es el valor que lleva el campo **Acción** al añadir un trabajo a un servicio. Puedes elegir **No hacer nada**, **Hacer factura**, **Facturado**, **Hacer albarán**, **Albarán**, **Hacer presupuesto** o **Presupuesto**. Por defecto es **Hacer factura**. Cada trabajo se puede cambiar después; en [Cómo registrar los trabajos y facturar un servicio](trabajos-y-facturacion.md) se explica qué hace cada opción.
-4. **Permitir nuevo servicio sin máquina**: si la marcas, al elegir el cliente en el asistente de **Nuevo servicio** el servicio se crea directamente, sin pasar por la lista de máquinas. Si no la marcas, después de elegir el cliente el asistente muestra sus máquinas, con los botones **Ninguna máquina** y **Nueva máquina**. Más información en [Cómo hacer una orden de servicio](crear-servicio.md).
+4. **Saltar el paso de máquina al crear servicios**: si la marcas, al elegir el cliente en el asistente de **Nuevo servicio** el servicio se crea directamente, sin pasar por la lista de máquinas. Si no la marcas, después de elegir el cliente el asistente muestra sus máquinas, con los botones **Ninguna máquina** y **Nueva máquina**, así que también puedes crear el servicio sin máquina. Más información en [Cómo hacer una orden de servicio](crear-servicio.md).
 5. **No controlar stock (en trabajos)**: si la marcas, los trabajos con referencia de producto no descuentan stock del almacén. Si no la marcas, un trabajo con referencia de un producto que controla stock descuenta su cantidad cuando su acción es **No hacer nada**, **Hacer factura** o **Hacer albarán**, y la devuelve si cambias la acción o eliminas el trabajo.
 
 ## 🖨️ Imprimir PDF
@@ -84,12 +84,16 @@ Al activar el plugin se crea un grupo de usuarios llamado **Servicios**, pensado
 
 ![Permisos por página del grupo Servicios: Máquina, Nuevo servicio, Servicio y Servicios](../Assets/configuracion/06-grupo-servicios.png)
 
-El grupo da acceso, con permiso para mostrar, modificar, importar, exportar y eliminar, a estas cuatro pantallas del **menú Ventas**:
+El grupo da acceso, con permiso para mostrar, modificar, importar, exportar y eliminar, a estas seis pantallas del **menú Ventas**:
 
-1. **Máquina**: la ficha de una máquina.
-2. **Nuevo servicio**: el asistente para crear servicios.
-3. **Servicio**: la ficha de un servicio, con sus trabajos.
-4. **Servicios**: el listado de servicios, con las pestañas **Abiertos**, **Cerrado**, **Trabajo** y **Máquinas**.
+1. **Categoría**: la ficha de una categoría de servicios, con sus checks.
+2. **Historial**: la ficha de un mensaje del historial de un servicio.
+3. **Máquina**: la ficha de una máquina.
+4. **Nuevo servicio**: el asistente para crear servicios.
+5. **Servicio**: la ficha de un servicio, con sus trabajos.
+6. **Servicios**: el listado de servicios, con las pestañas **Abiertos**, **Cerrado**, **Trabajo** y **Máquinas**.
+
+Las dos primeras se añaden también a los grupos ya creados al actualizar el plugin.
 
 Para dar este acceso a un usuario:
 
@@ -97,7 +101,7 @@ Para dar este acceso a un usuario:
 2. Abre el grupo **Servicios** y entra en su pestaña **Usuarios**.
 3. Añade el usuario.
 
-El grupo no incluye la configuración de esta página (que está en el **menú Administrador**), el informe de servicios, la ficha de las categorías ni el historial. Tampoco incluye los clientes, los productos ni los documentos de venta: si el usuario tiene que facturar o consultar clientes, dale también permiso en esas pantallas desde la pestaña **Reglas** del grupo, en **Permisos por página**. Los permisos del grupo se pueden cambiar a tu gusto; el programa solo añade los que falten al actualizar el plugin.
+El grupo no incluye la configuración de esta página (que está en el **menú Administrador**) ni el informe de servicios. Tampoco incluye los clientes, los productos ni los documentos de venta: si el usuario tiene que facturar o consultar clientes, dale también permiso en esas pantallas desde la pestaña **Reglas** del grupo, en **Permisos por página**. Los permisos del grupo se pueden cambiar a tu gusto; el programa solo añade los que falten al actualizar el plugin.
 
 ## Ver también
 

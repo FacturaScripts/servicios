@@ -37,7 +37,7 @@ facturas de cliente (`ON DELETE SET NULL`), e `idtrabajo` en las líneas de pres
 | 1 / 2 | `STATUS_MAKE_INVOICE` / `STATUS_INVOICED` | Pendiente de factura / ya facturado |
 | 3 / 4 | `STATUS_MAKE_DELIVERY_NOTE` / `STATUS_DELIVERY_NOTE` | Pendiente de albarán / ya en albarán |
 | 5 / 6 | `STATUS_MAKE_ESTIMATION` / `STATUS_ESTIMATION` | Pendiente de presupuesto / ya en presupuesto |
-| -1 | `STATUS_SUBTRACT_STOCK` | Sin uso en el código actual |
+| -1 | `STATUS_SUBTRACT_STOCK` | Sin uso en el código actual; se conserva por compatibilidad |
 
 - Solo los estados 0, 1 y 3 descuentan stock (ver [04-trabajos-y-stock.md](04-trabajos-y-stock.md)). Los antiguos
   «estado de trabajo» se renombraron a «acción» en la interfaz (`ffcad69`).

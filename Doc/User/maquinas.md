@@ -24,7 +24,7 @@ La ficha de la máquina tiene estos campos:
 
 ![Ficha de una máquina con sus campos numerados y la lista de servicios al pie](../Assets/maquinas/04-ficha-maquina.png)
 
-- **Nombre** (1): cómo la reconoces, por ejemplo «Portátil de oficina» o la matrícula del coche.
+- **Nombre** (1): cómo la reconoces, por ejemplo «Portátil de oficina» o la matrícula del coche. Es obligatorio: sin nombre la máquina no se guarda.
 - **Número de Serie** (2): su número de serie o bastidor.
 - **Referencia** (3): una referencia de hasta 30 caracteres, por ejemplo la de tu catálogo.
 - **Fabricante** (4): el fabricante, de la lista de fabricantes del programa. Pulsa su título para abrir la lista de fabricantes.
@@ -44,7 +44,7 @@ No hace falta salir del asistente de nuevo servicio. Tras elegir el cliente, la 
 
 ![Asistente de nuevo servicio con la lista de máquinas del cliente y el botón Nueva máquina marcado](../Assets/maquinas/06-asistente-maquinas-activas.png)
 
-En el formulario indica el **Nombre** (1), el **Número de Serie**, el **Fabricante** y la **Descripción**, y pulsa **Guardar** (2). La máquina queda registrada a nombre del cliente elegido y se usa en el servicio que se está creando.
+En el formulario indica el **Nombre** (1, obligatorio), el **Número de Serie**, el **Fabricante** y la **Descripción**, y pulsa **Guardar** (2). La máquina queda registrada a nombre del cliente elegido y se usa en el servicio que se está creando.
 
 ![Formulario de nueva máquina del asistente con el nombre y Guardar marcados](../Assets/maquinas/07-asistente-nueva-maquina.png)
 

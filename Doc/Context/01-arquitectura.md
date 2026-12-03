@@ -20,7 +20,7 @@ el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Ta
 | Extensiones | `Extension/Controller/*`, `Extension/Model/TrabajoAT.php` | Pestañas en cliente y producto, filtros en documentos, copia de servicios y stock avanzado |
 | Mods | `Mod/SalesHeaderHTMLMod.php`, `Mod/StockMovementMod.php` | Botón del servicio en la cabecera de documentos de venta y reconstrucción de movimientos de stock |
 | Migración | `Migration/RebuildDuplicatedWorkMovements.php` | Limpia movimientos de stock duplicados |
-| Cron | `Cron.php` | Aviso por correo un día antes de la fecha del servicio |
+| Cron | `Cron.php` | Aviso por correo un día antes de la fecha de los servicios abiertos |
 | Vistas | `XMLView/*.xml`, `View/*.html.twig`, `Data/Lang/ES/*.csv` | Formularios, plantillas de copia/alta/informe y datos iniciales |
 | Tests | `Test/main/`, `Test/StockAvanzado/` | Dos baterías; la segunda instala StockAvanzado (`install-plugins.txt`) |
 
@@ -38,7 +38,11 @@ el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Ta
   puedan heredarlas (`1113c5d`, 2022). Ver [Decisión 0002](Decisiones/0002-dinamic-y-extensiones.md).
 - `Init::update()` instancia modelos a mano porque las tablas dependen unas de otras; el orden se cambió ya en 2021
   para evitar «Unknown column 'idservicio'» (`70680d6`).
-- El rol `Servicios` da permiso a `EditMaquinaAT`, `EditServicioAT`, `ListServicioAT` y `NewServicioAT` (`d35011e`).
+- El rol `Servicios` da permiso a `EditCategoriaAT`, `EditMaquinaAT`, `EditServicioAT`, `EditServicioATLog`,
+  `ListServicioAT` y `NewServicioAT` (`d35011e`; las categorías y el historial se añadieron en 2026). El informe
+  (`ReportServicioAT`) y los ajustes (`AdminServicios`) quedan fuera a propósito: son para administradores.
+- `ServicioAT::install()` no crea `PedidoCliente`: `pedidoscli.idservicio` tiene clave ajena a `serviciosat`, así que
+  la tabla de pedidos se crea después, en `Init::update()`.
 
 ## Al cambiarlo
 

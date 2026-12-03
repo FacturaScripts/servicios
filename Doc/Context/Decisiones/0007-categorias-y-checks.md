@@ -12,8 +12,8 @@ Cada tipo de trabajo necesita su lista de tareas a verificar.
 
 `CategoriaAT` agrupa varios `CheckAT`. Al asignar una categoría a un servicio (`ServicioCategoriaAT`), `saveInsert()`
 crea una `ServicioCheckAT` por cada comprobación de la categoría. `ServicioCheckAT` solo admite checks de categorías ya
-asignadas al servicio. Las pestañas de categorías y comprobaciones se ocultan si no existe ninguna categoría
-(`43eca13`).
+asignadas al servicio. La pestaña de categorías se oculta si no existe ninguna categoría (`43eca13`); la de
+verificaciones se oculta cuando el servicio no tiene ni categorías ni verificaciones (`EditServicioAT::loadData()`).
 
 ## Consecuencias
 

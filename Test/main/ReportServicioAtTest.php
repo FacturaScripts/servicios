@@ -22,7 +22,11 @@ namespace FacturaScripts\Test\Plugins;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\Page;
+use FacturaScripts\Dinamic\Model\ServicioAT;
+use FacturaScripts\Plugins\Servicios\Controller\Informes\ReportServicioAT;
+use FacturaScripts\Test\Traits\DefaultSettingsTrait;
 use FacturaScripts\Test\Traits\LogErrorsTrait;
+use FacturaScripts\Test\Traits\RandomDataTrait;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -33,7 +37,53 @@ use PHPUnit\Framework\TestCase;
  */
 final class ReportServicioAtTest extends TestCase
 {
+    use DefaultSettingsTrait;
     use LogErrorsTrait;
+    use RandomDataTrait;
+
+    /**
+     * Establece los ajustes por defecto (almacén, empresa...) para poder crear servicios.
+     */
+    public static function setUpBeforeClass(): void
+    {
+        self::setDefaultSettings();
+    }
+
+    /**
+     * Los servicios por mes y por año se cuentan con SQL válido en MySQL y en PostgreSQL
+     * (antes usaba DATE_FORMAT() y YEAR(), que solo existen en MySQL).
+     */
+    public function testServicesByMonthAndYear(): void
+    {
+        $customer = $this->getRandomCustomer();
+        $this->assertTrue($customer->save(), 'customer-cant-save');
+
+        $service = new ServicioAT();
+        $service->codalmacen = Tools::settings('default', 'codalmacen');
+        $service->codcliente = $customer->codcliente;
+        $service->idempresa = Tools::settings('default', 'idempresa');
+        $this->assertTrue($service->save(), 'service-cant-save');
+
+        // creamos el controlador sin ejecutarlo y lanzamos solo los cálculos por mes y por año
+        $report = new ReportServicioAT('ReportServicioAT');
+        $report->idempresa = (int)$service->idempresa;
+        $loadByMonth = new \ReflectionMethod($report, 'loadServicesByMonth');
+        $loadByMonth->invoke($report);
+        $loadByYear = new \ReflectionMethod($report, 'loadServicesByYear');
+        $loadByYear->invoke($report);
+
+        // el servicio de hoy cuenta en el mes y en el año actuales
+        $this->assertCount(12, $report->servicesByMonth, 'months-not-filled');
+        $month = date('Y-m', strtotime($service->fecha));
+        $this->assertGreaterThanOrEqual(1, $report->servicesByMonth[$month] ?? 0, 'service-not-counted-by-month');
+        $year = date('Y', strtotime($service->fecha));
+        $this->assertGreaterThanOrEqual(1, $report->servicesByYear[$year] ?? 0, 'service-not-counted-by-year');
+
+        // limpiamos
+        $this->assertTrue($service->delete(), 'service-cant-delete');
+        $this->assertTrue($customer->getDefaultAddress()->delete(), 'address-cant-delete');
+        $this->assertTrue($customer->delete(), 'customer-cant-delete');
+    }
 
     /**
      * Comprueba que el controlador vive en la carpeta condicional Controller/Informes

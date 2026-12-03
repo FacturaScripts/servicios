@@ -11,7 +11,12 @@
   `Mod/StockMovementMod.php` debe comprobar si el trabajo ya tiene movimiento.
 - **Stock en actualización.** Se mueve en `saveUpdate()`, no en `onChange()` (ver [04](04-trabajos-y-stock.md)).
 - **Tablas y huérfanos.** `Init::fixMissingAgents()` y `fixMissingCustomers()` ponen a NULL referencias a agentes y
-  clientes que ya no existen, antes de crear las claves ajenas.
+  clientes que ya no existen, antes de crear las claves ajenas. `fixMissingAgents()` salta (`continue`) las tablas que
+  aún no existen; antes cortaba el bucle y, sin `serviciosat`, tampoco saneaba `serviciosat_trabajos`.
+- **Orden de creación de tablas.** `pedidoscli`, `presupuestoscli`, `albaranescli` y `facturascli` llevan `idservicio`
+  con clave ajena a `serviciosat`: ningún `install()` de los modelos de `serviciosat` debe crear esos documentos.
+- **Métodos que parecen sin uso.** `EditServicioAT::daysBetween()` y `TimeDifferenceInHours()` los usa
+  ServiciosFabricacion; no los borres sin revisar los plugins que extienden la ficha.
 - **Compatibilidad con el core.** Hubo migraciones a las APIs nuevas del core (`Tools`, `Where`, `id()`, `tab()`,
   `mainTabName()`, `queryOrInput()`, `JoinModel` de `Core\Template`) entre 2023 y 2026: `7252529`, `c123c34`,
   `467571c`, `73ad489`. `min_version` subió a 2026.5 por las pestañas (`f8d07ab`).

@@ -1,7 +1,7 @@
 <?php
 /**
  * This file is part of Servicios plugin for FacturaScripts
- * Copyright (C) 2024 Carlos Garcia Gomez <carlos@facturascripts.com>
+ * Copyright (C) 2024-2026 Carlos Garcia Gomez <carlos@facturascripts.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -33,23 +33,6 @@ final class MaquinaAtTest extends TestCase
     use LogErrorsTrait;
     use RandomDataTrait;
 
-    public function testCreate(): void
-    {
-        // creamos un cliente
-        $customer = $this->getRandomCustomer();
-        $this->assertTrue($customer->save());
-
-        // creamos la maquina
-        $machine = new MaquinaAT();
-        $machine->nombre = 'Test machine';
-        $machine->codcliente = $customer->codcliente;
-        $this->assertTrue($machine->save(), 'Error creating MaquinaAT');
-
-        // eliminamos
-        $this->assertTrue($machine->delete());
-        $this->assertTrue($customer->delete());
-    }
-
     public function testActive(): void
     {
         // una máquina nueva está activa por defecto
@@ -72,6 +55,23 @@ final class MaquinaAtTest extends TestCase
         $this->assertTrue($machine->delete());
     }
 
+    public function testCreate(): void
+    {
+        // creamos un cliente
+        $customer = $this->getRandomCustomer();
+        $this->assertTrue($customer->save());
+
+        // creamos la maquina
+        $machine = new MaquinaAT();
+        $machine->nombre = 'Test machine';
+        $machine->codcliente = $customer->codcliente;
+        $this->assertTrue($machine->save(), 'Error creating MaquinaAT');
+
+        // eliminamos
+        $this->assertTrue($machine->delete());
+        $this->assertTrue($customer->delete());
+    }
+
     public function testEscapeHtml(): void
     {
         $html = '<br/>';
@@ -90,6 +90,24 @@ final class MaquinaAtTest extends TestCase
         $this->assertEquals($escaped, $machine->nombre);
         $this->assertEquals($escaped, $machine->numserie);
         $this->assertEquals($escaped, $machine->referencia);
+
+        // eliminamos
+        $this->assertTrue($machine->delete());
+    }
+
+    /**
+     * El nombre de la máquina es obligatorio: sin nombre (o solo con espacios) no se guarda.
+     */
+    public function testNameRequired(): void
+    {
+        $machine = new MaquinaAT();
+        $this->assertFalse($machine->save(), 'machine-saved-without-name');
+
+        $machine->nombre = '   ';
+        $this->assertFalse($machine->save(), 'machine-saved-with-blank-name');
+
+        $machine->nombre = 'Test named machine';
+        $this->assertTrue($machine->save(), 'machine-cant-save');
 
         // eliminamos
         $this->assertTrue($machine->delete());

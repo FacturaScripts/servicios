@@ -12,7 +12,7 @@ defecto: `patron` (`SER{ANYO}-{NUM}`), `longnumero` (6), `workstatus` (1, acció
 |---|---|
 | Código | `patron`, `longnumero` |
 | Trabajos y stock | `workstatus`, `disablestockmanagement` |
-| Alta | `new_service_without_machine` |
+| Alta | `new_service_without_machine` (etiqueta «Saltar el paso de máquina al crear servicios») |
 | Documentos generados | `document_machine`, `document_start_date`, `document_end_date`, `document_description`, `document_material`, `document_solution`, `document_observations` |
 | PDF y correo | `print_pdf_agent`, `_assigned`, `_machine_info`, `_description`, `_material`, `_solution`, `_observations`, `_works`, `_work_reference`, `_work_description`, `_work_quantity`, `_work_price`, `_footer_text` |
 | Ticket | las mismas con prefijo `print_ticket_` |
@@ -24,13 +24,22 @@ por el usuario (`3a9ad54`).
 
 - `Init::init()` elige por plugin: con PlantillasPDF, `Lib/Export/PlantillasPDFserviciosExport.php` y
   `PlantillasMAILserviciosExport.php`; sin él, `PDFserviciosExport.php` y `MAILserviciosExport.php`.
+- Con PlantillasPDF activo, la opción «Formatos de impresión» del menú Imprimir pasa a llamarse «Plantillas PDF» y
+  lleva a `AdminPlantillasPDF`. No lo hace este plugin: PlantillasPDF sustituye la herramienta `main` del
+  `ExportManager` del core (`ExportManager::addTool('main', 'AdminPlantillasPDF', 'pdf-templates', ...)`).
 - Los exportadores de correo heredan de los de PDF para que PDF y correo usen el mismo diseño (`204c97e`).
-- `Lib/Tickets/Service.php` imprime el ticket del servicio solo si el plugin Tickets está activo.
+- Los teléfonos del PDF propio y del ticket son los del servicio y, si están vacíos (null o cadena vacía), los del
+  cliente. La tabla de trabajos del PDF con plantillas no se pinta si el servicio no tiene trabajos.
+- `Lib/Tickets/Service.php` imprime el ticket del servicio solo si el plugin Tickets está activo. No toca la apertura
+  del cajón: la fija `SendTicket::printAction()` antes de llamar a `print()` (botón «Imprimir + abrir cajón»).
 
 ### Informe
 
 `Controller/Informes/ReportServicioAT.php` y `View/ReportServicioAT.html.twig`: servicios abiertos y totales, por mes,
 año, estado, usuario, agente, asignado y cliente, con importes y filtro por empresa. Admite extensiones con `pipe('run')`.
+Las agrupaciones por mes y año usan `EXTRACT(YEAR|MONTH FROM fecha)`, que vale en MySQL y PostgreSQL; antes usaban
+`DATE_FORMAT()` y `YEAR()`, solo de MySQL, y el informe fallaba en PostgreSQL. Los textos de la plantilla («Ver
+detalle», «Otros» del gráfico de anillo) se traducen con `view-detail` y `others`.
 
 ### Datos de prueba
 

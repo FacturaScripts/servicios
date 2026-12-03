@@ -424,7 +424,6 @@ class ServiceToInvoice
     protected static function recalculate(SalesDocument &$newDoc, DataBase &$db): bool
     {
         $lines = $newDoc->getLines();
-        Calculator::calculate($newDoc, $lines, true);
         if (Calculator::calculate($newDoc, $lines, true)) {
             $db->commit();
 

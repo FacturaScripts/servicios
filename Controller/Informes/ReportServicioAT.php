@@ -237,17 +237,18 @@ class ReportServicioAT extends Controller
         }
 
         $since = (clone $now)->modify('-11 months')->format('Y-m-01');
-        $sql = "SELECT DATE_FORMAT(fecha, '%Y-%m') as periodo, COUNT(*) as total,"
+        // EXTRACT() funciona igual en MySQL y en PostgreSQL (DATE_FORMAT() solo existe en MySQL)
+        $sql = 'SELECT EXTRACT(YEAR FROM fecha) as anyo, EXTRACT(MONTH FROM fecha) as mes, COUNT(*) as total,'
             . ' COALESCE(SUM(neto), 0) as neto'
             . ' FROM serviciosat'
             . " WHERE fecha >= '" . $since . "'"
             . ' AND idempresa = ' . $this->db()->var2str($this->idempresa)
-            . " GROUP BY DATE_FORMAT(fecha, '%Y-%m')"
-            . ' ORDER BY periodo ASC';
+            . ' GROUP BY EXTRACT(YEAR FROM fecha), EXTRACT(MONTH FROM fecha)';
         foreach ($this->db()->select($sql) as $row) {
-            if (isset($this->servicesByMonth[$row['periodo']])) {
-                $this->servicesByMonth[$row['periodo']] = (int)$row['total'];
-                $this->amountsByMonth[$row['periodo']] = (float)$row['neto'];
+            $periodo = sprintf('%04d-%02d', (int)$row['anyo'], (int)$row['mes']);
+            if (isset($this->servicesByMonth[$periodo])) {
+                $this->servicesByMonth[$periodo] = (int)$row['total'];
+                $this->amountsByMonth[$periodo] = (float)$row['neto'];
             }
         }
     }
@@ -257,15 +258,19 @@ class ReportServicioAT extends Controller
      */
     protected function loadServicesByYear(): void
     {
-        $sql = 'SELECT YEAR(fecha) as periodo, COUNT(*) as total,'
+        // EXTRACT() funciona igual en MySQL y en PostgreSQL (YEAR() solo existe en MySQL)
+        $sql = 'SELECT EXTRACT(YEAR FROM fecha) as periodo, COUNT(*) as total,'
             . ' COALESCE(SUM(neto), 0) as neto'
             . ' FROM serviciosat'
             . ' WHERE idempresa = ' . $this->db()->var2str($this->idempresa)
-            . ' GROUP BY YEAR(fecha)'
+            . ' AND fecha IS NOT NULL'
+            . ' GROUP BY EXTRACT(YEAR FROM fecha)'
             . ' ORDER BY periodo ASC';
         foreach ($this->db()->select($sql) as $row) {
-            $this->servicesByYear[(string)$row['periodo']] = (int)$row['total'];
-            $this->amountsByYear[(string)$row['periodo']] = (float)$row['neto'];
+            // PostgreSQL devuelve el año como numérico: lo pasamos a entero para usarlo de clave
+            $periodo = (string)(int)$row['periodo'];
+            $this->servicesByYear[$periodo] = (int)$row['total'];
+            $this->amountsByYear[$periodo] = (float)$row['neto'];
         }
     }
 

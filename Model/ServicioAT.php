@@ -32,7 +32,6 @@ use FacturaScripts\Dinamic\Model\Agente;
 use FacturaScripts\Dinamic\Model\Almacen;
 use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\Empresa;
-use FacturaScripts\Dinamic\Model\PedidoCliente;
 use FacturaScripts\Dinamic\Model\TrabajoAT as DinTrabajoAT;
 use FacturaScripts\Dinamic\Model\User;
 
@@ -377,8 +376,9 @@ class ServicioAT extends ModelClass
         new User();
         new PrioridadAT();
         new TipoAT();
-        new PedidoCliente();
 
+        // no creamos aquí PedidoCliente: su tabla tiene idservicio con clave ajena a serviciosat,
+        // así que se crea después (Init::update())
         return parent::install();
     }
 
@@ -505,6 +505,19 @@ class ServicioAT extends ModelClass
     public function url(string $type = 'auto', string $list = 'List'): string
     {
         return $type === 'new' ? 'NewServicioAT' : parent::url($type, $list);
+    }
+
+    /**
+     * Registra el mensaje en el historial y, si falla, avisa del error sin abortar el guardado:
+     * solo el cambio de estado exige su registro (ver Doc/Context/Decisiones/0003).
+     *
+     * @param string $message mensaje del historial.
+     */
+    protected function logOrWarn(string $message): void
+    {
+        if (false === $this->log($message)) {
+            Tools::log()->error('save-error', ['%model%' => mb_strtolower(Tools::trans('history'))]);
+        }
     }
 
     /**
@@ -700,7 +713,7 @@ class ServicioAT extends ModelClass
             '%oldAssigned%' => $oldAssigned->nick ?? '-',
             '%newAssigned%' => $newAssigned->nick ?? '-'
         ]);
-        $this->log($messageLog);
+        $this->logOrWarn($messageLog);
 
         // enviamos las notificaciones
         if ($this->asignado) {
@@ -721,7 +734,7 @@ class ServicioAT extends ModelClass
             '%oldAgent%' => $oldAgent->nombre ?? '-',
             '%newAgent%' => $newAgent->nombre ?? '-'
         ]);
-        $this->log($messageLog);
+        $this->logOrWarn($messageLog);
 
         // enviamos las notificaciones
         if ($this->codagente) {
@@ -742,7 +755,7 @@ class ServicioAT extends ModelClass
             '%oldCustomer%' => $oldCustomer->nombre ?? '-',
             '%newCustomer%' => $newCustomer->nombre ?? '-'
         ]);
-        $this->log($messageLog);
+        $this->logOrWarn($messageLog);
 
         // enviamos las notificaciones
         if ($this->codcliente) {
@@ -794,7 +807,7 @@ class ServicioAT extends ModelClass
             '%oldUser%' => $oldUser->nick ?? '-',
             '%newUser%' => $newUser->nick ?? '-'
         ]);
-        $this->log($messageLog);
+        $this->logOrWarn($messageLog);
 
         // enviamos las notificaciones
         if ($this->nick) {

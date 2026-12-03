@@ -22,7 +22,7 @@ En la ficha de un producto (**menú Almacén** → **Productos**) aparece la pes
 
 ## 🔎 Filtrar los documentos de venta por servicio
 
-Los listados de **Presupuestos**, **Albaranes** y **Facturas** de cliente tienen el filtro **Servicio** (1). Empieza a escribir el código de un servicio, elígelo en la lista y el listado muestra solo los documentos generados desde él.
+Los listados de **Presupuestos**, **Pedidos**, **Albaranes** y **Facturas** de cliente tienen el filtro **Servicio** (1). Empieza a escribir el código de un servicio, elígelo en la lista y el listado muestra solo los documentos generados desde él. Los pedidos no se generan desde el servicio, pero si conviertes en pedido un presupuesto que sí viene de un servicio, el pedido (y lo que salga de él) conserva el servicio.
 
 ![Listado de facturas de cliente con el filtro Servicio marcado con el 1](../Assets/servicios-en-clientes-y-ventas/05-filtro-servicio-en-facturas.png)
 
@@ -30,7 +30,7 @@ Es la forma más rápida de saber qué se ha facturado de un servicio o de compr
 
 ## 🔗 Volver al servicio desde un documento
 
-Los presupuestos, albaranes y facturas generados desde un servicio recuerdan de cuál vienen:
+Los presupuestos, albaranes y facturas generados desde un servicio, y los pedidos que salen de ellos al convertirlos, recuerdan de cuál vienen:
 
 1. Abre el documento. En su cabecera aparece el botón amarillo **Servicio** (1).
 2. Púlsalo para abrir directamente el servicio.

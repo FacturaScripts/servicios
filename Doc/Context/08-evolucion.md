@@ -24,8 +24,9 @@ Cronología resumida de los ~499 commits (2020-07 a 2026-11).
 
 ## Partes abandonadas o sin uso
 
-- `STATUS_SUBTRACT_STOCK` (-1) y el cálculo de horas de `EditServicioAT::TimeDifferenceInHours()` y `daysBetween()`
-  ya no se usan (se movió a `TrabajoAT::calculateHours()`).
+- `STATUS_SUBTRACT_STOCK` (-1) no se usa, pero se conserva por compatibilidad. `EditServicioAT::TimeDifferenceInHours()`
+  y `daysBetween()` ya no los usa el plugin (el cálculo se movió a `TrabajoAT::calculateHours()`), pero no se borran
+  porque los llama la extensión de `EditServicioAT` del plugin ServiciosFabricacion.
 - `package.json` se borró (`82d86ef`).
 
 ## Límites de esta lectura

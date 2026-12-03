@@ -286,30 +286,16 @@ class NewServicioAT extends Controller
         }
 
         $whereCustomer = [Where::eq('codcliente', $customer->codcliente), Where::eq('activo', true)];
-        $customerMachines = MaquinaAT::all($whereCustomer, $orderBy);
-        foreach ($customerMachines as $machine) {
-            $html .= '<tr class="clickableRow" data-idmaquina="' . $machine->idmaquina . '">'
-                . '<td>' . $machine->nombre . '</td>'
-                . '<td>' . $machine->numserie . '</td>'
-                . '<td>' . $machine->descripcion . '</td>'
-                . '</tr>';
-        }
+        $html .= $this->renderMachineRows(MaquinaAT::all($whereCustomer, $orderBy));
 
+        // después, las máquinas sin cliente bajo su propio encabezado
         $whereAnonymous = [Where::isNull('codcliente'), Where::eq('activo', true)];
         $anonymousMachines = MaquinaAT::all($whereAnonymous, $orderBy);
         if (false === empty($anonymousMachines)) {
             $html .= '<tr class="table-info"><td class="text-center" colspan="3">'
                 . Tools::trans('anonymous-machines')
-                . '</td></tr>';
-        }
-
-        $whereAnonymous = [Where::isNull('codcliente'), Where::eq('activo', true)];
-        foreach (MaquinaAT::all($whereAnonymous, $orderBy) as $machine) {
-            $html .= '<tr class="clickableRow" data-idmaquina="' . $machine->idmaquina . '">'
-                . '<td>' . $machine->nombre . '</td>'
-                . '<td>' . $machine->numserie . '</td>'
-                . '<td>' . $machine->descripcion . '</td>'
-                . '</tr>';
+                . '</td></tr>'
+                . $this->renderMachineRows($anonymousMachines);
         }
 
         if (empty($html)) {
@@ -322,6 +308,27 @@ class NewServicioAT extends Controller
             'renderCustomerMachines' => true,
             'html' => $html
         ];
+    }
+
+    /**
+     * Filas de la tabla de máquinas del asistente, una por máquina, con su nombre, número de serie y descripción.
+     *
+     * @param MaquinaAT[] $machines máquinas a pintar.
+     *
+     * @return string HTML de las filas.
+     */
+    protected function renderMachineRows(array $machines): string
+    {
+        $html = '';
+        foreach ($machines as $machine) {
+            $html .= '<tr class="clickableRow" data-idmaquina="' . $machine->idmaquina . '">'
+                . '<td>' . $machine->nombre . '</td>'
+                . '<td>' . $machine->numserie . '</td>'
+                . '<td>' . $machine->descripcion . '</td>'
+                . '</tr>';
+        }
+
+        return $html;
     }
 
     /**

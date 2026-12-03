@@ -15,7 +15,7 @@ Todos los modelos están en `FacturaScripts\Plugins\Servicios\Model` y se usan d
 |---|---|---|---|
 | `ServicioAT` | `serviciosat` | La orden de servicio: cliente, textos, fecha, estado, importe neto (`neto`) y código (`codigo`). | `codcliente` (cliente), `codagente` (agente), `codalmacen` (almacén), `idempresa` (empresa), `idestado` (`EstadoAT`), `idprioridad` (`PrioridadAT`), `idtipo` (`TipoAT`), `idmaquina` a `idmaquina4` (`MaquinaAT`), `nick` (creador) y `asignado` (usuarios). |
 | `TrabajoAT` | `serviciosat_trabajos` | Un trabajo del servicio: referencia opcional, cantidad, precio, fechas, horas y acción. | `idservicio` (se borra con el servicio), `referencia` (variante de producto), `codagente`, `nick`. |
-| `MaquinaAT` | `serviciosat_maquinas` | Equipo del cliente: nombre, número de serie y si está activo. | `codcliente`, `codfabricante`, `referencia`. |
+| `MaquinaAT` | `serviciosat_maquinas` | Equipo del cliente: nombre (obligatorio), número de serie y si está activo. | `codcliente`, `codfabricante`, `referencia`. |
 | `EstadoAT` | `serviciosat_estados` | Estado: color, si el servicio es editable (abierto), si es el predeterminado y a quién notificar. | Lo usa `ServicioAT::idestado`. |
 | `PrioridadAT`, `TipoAT` | `serviciosat_prioridades`, `serviciosat_tipos` | Catálogos de prioridades y tipos, con uno predeterminado. | Los usa `ServicioAT`. |
 | `CategoriaAT`, `CheckAT` | `serviciosat_categorias`, `serviciosat_checks` | Categorías y sus tareas de verificación. | `CheckAT::idcategory` apunta a `CategoriaAT`. |
@@ -24,7 +24,7 @@ Todos los modelos están en `FacturaScripts\Plugins\Servicios\Model` y se usan d
 
 Los métodos de ayuda de `ServicioAT` evitan consultar a mano las relaciones: `getTrabajos()`, `getMachines()`, `getSubject()` y `getCustomer()` (cliente), `getStatus()`, `getPriority()`, `getType()`, `getAgent()`, `getAsignado()` y `getUser()`. `TrabajoAT` tiene `getServicio()` y `getVariante()`.
 
-Además, el plugin añade a las tablas de presupuestos, albaranes y facturas de cliente la columna `idservicio`, y a sus líneas (y a las de los pedidos) la columna `idtrabajo`. Así, cada documento sabe de qué servicio viene y cada línea, de qué trabajo.
+Además, el plugin añade a las tablas de presupuestos, pedidos, albaranes y facturas de cliente la columna `idservicio`, y a sus líneas la columna `idtrabajo`. Así, cada documento sabe de qué servicio viene y cada línea, de qué trabajo.
 
 ### Valores que se calculan solos
 
@@ -46,7 +46,7 @@ El campo `estado` de `TrabajoAT` es la **acción** de facturación del trabajo. 
 | `TrabajoAT::STATUS_DELIVERY_NOTE` | `4` | Ya en albarán |
 | `TrabajoAT::STATUS_MAKE_ESTIMATION` | `5` | Pendiente de presupuesto |
 | `TrabajoAT::STATUS_ESTIMATION` | `6` | Ya en presupuesto |
-| `TrabajoAT::STATUS_SUBTRACT_STOCK` | `-1` | No se usa |
+| `TrabajoAT::STATUS_SUBTRACT_STOCK` | `-1` | No se usa; se mantiene por compatibilidad |
 
 `TrabajoAT::getAvailableStatus()` devuelve el texto traducido de cada acción (excepto la constante `-1`). Solo las acciones `0`, `1` y `3` descuentan stock del almacén del servicio. Los trabajos nuevos reciben la acción del ajuste `workstatus`.
 

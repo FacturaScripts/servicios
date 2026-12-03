@@ -67,7 +67,7 @@ class TrabajoAT extends ModelClass
      */
     const STATUS_ESTIMATION = 6;
     /**
-     * Sin uso actual en el plugin.
+     * Sin uso en el plugin: se mantiene por compatibilidad con plugins o datos que la usen.
      */
     const STATUS_SUBTRACT_STOCK = -1;
 
@@ -113,8 +113,8 @@ class TrabajoAT extends ModelClass
     /** @var string Referencia del producto utilizado en el trabajo. */
     public $referencia;
 
-    /** @var string Mensaje para el log del servicio al actualizar el trabajo. */
-    protected $messageLog = 'updated-model';
+    /** @var string Mensaje para el log del servicio al actualizar el trabajo (vacío: mensaje genérico de actualización). */
+    protected $messageLog = '';
 
     /**
      * Calcula las horas trabajadas: los días entre fechainicio y fechafin por 24 más la
@@ -355,9 +355,17 @@ class TrabajoAT extends ModelClass
 
         $log = new ServicioATLog();
         $log->idservicio = $this->idservicio;
-        $log->message = $this->messageLog;
+        // sin cambio de cantidad ni de referencia se registra el mensaje genérico, ya traducido
+        $log->message = $this->messageLog ?: Tools::trans('updated-model', [
+            '%model%' => mb_strtolower(Tools::trans('work')),
+            '%key%' => $this->idtrabajo,
+            '%desc%' => (string)$this->descripcion
+        ]);
         $log->context = $this;
         $log->save();
+
+        // el mensaje es solo para este guardado
+        $this->messageLog = '';
 
         parent::onUpdate();
     }

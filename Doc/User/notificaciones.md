@@ -34,17 +34,15 @@ En el asunto y en el mensaje puedes escribir estos datos entre llaves y el progr
 - `{url}`: enlace para abrir el servicio.
 - `{name}`: nombre del destinatario del correo.
 
-⚠️ El mensaje de la notificación **new-service-user** usa `{cliente}` en lugar de `{customer}`. Cámbialo por `{customer}` o el correo mostrará el texto `{cliente}` tal cual.
-
 ## 🔔 Notificaciones disponibles
 
 - **new-service-customer** («Servicio {number} registrado»): se envía **al cliente** cuando se crea un servicio y cuando se cambia el cliente de un servicio.
 - **new-service-assignee** («Servicio {number} asignado»): se envía **al usuario asignado** cuando se crea un servicio con un usuario asignado y cada vez que se cambia el usuario asignado. También se envía cuando un estado asigna un usuario al servicio.
 - **new-service-agent** («Asignado el servicio {number}»): se envía **al agente** cuando se crea un servicio con agente y cuando se cambia el agente.
-- **new-service-user** («Servicio {number} asignado»): se envía **al usuario** que se pone como creador cuando se cambia el campo **Usuario** de un servicio. No se envía al crear el servicio.
+- **new-service-user** («Servicio {number} asignado»): se envía **al usuario** que se pone como creador cuando se cambia el campo **Usuario** de un servicio. No se envía al crear el servicio, porque quien lo crea ya lo sabe.
 - **new-service-status** («El servicio {number} tiene ahora estado {status}»): se envía cada vez que se cambia el estado de un servicio, a las personas que marque el **nuevo** estado.
-- **new-start-service** («El servicio {number} empezará próximamente»): se envía **al cliente** un día antes de la fecha del servicio. Lo lanza una tarea programada; mira [Cronjobs de Servicios](cronjobs.md).
-- **sendmail-ServicioAT**: no es un aviso automático. Es el texto con el que se rellena el correo cuando envías un servicio por email desde su ficha. Antes de activarla escribe tu propio asunto y mensaje; puedes usar `{code}` y `{date}`. Mira [Cómo imprimir y enviar un servicio](imprimir-y-enviar.md).
+- **new-start-service** («El servicio {number} empezará próximamente»): se envía **al cliente** un día antes de la fecha del servicio, si el servicio sigue abierto y el cliente tiene email. Lo lanza una tarea programada; mira [Cronjobs de Servicios](cronjobs.md).
+- **sendmail-ServicioAT** («Servicio {code}»): no es un aviso automático. Es el texto con el que se rellena el correo cuando envías un servicio por email desde su ficha. Viene con un asunto y un mensaje de ejemplo que puedes cambiar antes de activarla; puedes usar `{code}` (código del servicio) y `{date}` (su fecha). Mira [Cómo imprimir y enviar un servicio](imprimir-y-enviar.md).
 
 ### A quién avisa el cambio de estado
 

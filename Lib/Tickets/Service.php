@@ -41,7 +41,7 @@ class Service extends BaseTicket
         $ticket->nick = $user->nick;
         $ticket->title = Tools::trans('service') . ': ' . ($model->codigo ?? $model->id());
 
-        static::setOpenDrawer(false);
+        // no tocamos la apertura del cajón: la fija SendTicket::printAction() antes de llamar a print()
         static::setHeader($model, $printer, $ticket->title);
         static::setBody($model, $printer);
         static::setFooter($model, $printer);
@@ -79,10 +79,10 @@ class Service extends BaseTicket
         $customer = $model->getCustomer();
         static::$escpos->text(static::sanitize(Tools::trans('customer') . ': ' . $customer->razonsocial) . "\n");
         if ($model->telefono1 || $customer->telefono1) {
-            static::$escpos->text(static::sanitize(Tools::trans('phone') . ': ' . ($model->telefono1 ?? $customer->telefono1)) . "\n");
+            static::$escpos->text(static::sanitize(Tools::trans('phone') . ': ' . ($model->telefono1 ?: $customer->telefono1)) . "\n");
         }
         if ($model->telefono2 || $customer->telefono2) {
-            static::$escpos->text(static::sanitize(Tools::trans('phone2') . ': ' . ($model->telefono2 ?? $customer->telefono2)));
+            static::$escpos->text(static::sanitize(Tools::trans('phone2') . ': ' . ($model->telefono2 ?: $customer->telefono2)));
         }
 
         if ($model->descripcion && (bool)Tools::settings('servicios', 'print_ticket_description', false)) {

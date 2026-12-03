@@ -130,7 +130,7 @@ class MaquinaAT extends ModelClass
     }
 
     /**
-     * Limpia el HTML de los textos.
+     * Limpia el HTML de los textos y exige el nombre de la máquina.
      *
      * @return bool
      */
@@ -139,6 +139,16 @@ class MaquinaAT extends ModelClass
         $fields = ['descripcion', 'nombre', 'numserie', 'referencia'];
         foreach ($fields as $key) {
             $this->{$key} = Tools::noHtml($this->{$key});
+        }
+
+        // el nombre es obligatorio: es lo que identifica a la máquina en el asistente y en los listados
+        $this->nombre = trim((string)$this->nombre);
+        if ($this->nombre === '') {
+            Tools::log()->warning('field-can-not-be-null', [
+                '%fieldName%' => 'nombre',
+                '%tableName%' => static::tableName()
+            ]);
+            return false;
         }
 
         return parent::test();

@@ -25,8 +25,8 @@ use FacturaScripts\Core\Where;
 use FacturaScripts\Plugins\StockAvanzado\Model\MovimientoStock;
 
 /**
- * Este modelo aunque es del propio plugin tiene una extensión por el plugin Vemax
- * Necesitamos que el corte añada un pipe a la función mágica __get() para que Vemax use extensiones y no herencia
+ * Extensión del propio modelo TrabajoAT que solo se carga con StockAvanzado activado (ver Init::init()):
+ * crea, actualiza y borra el movimiento de stock de cada trabajo en la tabla de movimientos de StockAvanzado.
  */
 class TrabajoAT
 {

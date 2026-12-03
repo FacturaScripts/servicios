@@ -11,7 +11,8 @@ Generar documentos de un servicio y calcular las horas de un trabajo solo se pod
 ## Decisión
 
 `Controller/ApiServiciosAT.php` expone `generarDocumentoServicioAT` y `calcularHorasTrabajoAT` (rutas registradas en
-`Init::init()`). El cálculo de horas se movió a `TrabajoAT::calculateHours()` y lo usan la ficha y la API. Los
+`Init::init()`), que aceptan `POST` y `PUT`. Los errores siguen el formato de los endpoints propios del core
+(`{"status":"error","message":...}`) con el mensaje traducido. El cálculo de horas se movió a `TrabajoAT::calculateHours()` y lo usan la ficha y la API. Los
 servicios no editables se rechazan, igual que en la ficha.
 
 ## Consecuencias

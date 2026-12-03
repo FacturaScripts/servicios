@@ -240,7 +240,7 @@
                             <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
                                href="#collapseNick" role="button" aria-expanded="false">
                                 <i class="fa-solid fa-list fa-xs me-1"></i>
-                                Ver detalle
+                                {{ trans('view-detail') }}
                             </a>
                         </div>
                         <div class="collapse" id="collapseNick">
@@ -294,7 +294,7 @@
                             <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
                                href="#collapseAgent" role="button" aria-expanded="false">
                                 <i class="fa-solid fa-list fa-xs me-1"></i>
-                                Ver detalle
+                                {{ trans('view-detail') }}
                             </a>
                         </div>
                         <div class="collapse" id="collapseAgent">
@@ -348,7 +348,7 @@
                             <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
                                href="#collapseAssigned" role="button" aria-expanded="false">
                                 <i class="fa-solid fa-list fa-xs me-1"></i>
-                                Ver detalle
+                                {{ trans('view-detail') }}
                             </a>
                         </div>
                         <div class="collapse" id="collapseAssigned">
@@ -402,7 +402,7 @@
                             <a class="small text-muted text-decoration-none" data-bs-toggle="collapse"
                                href="#collapseClient" role="button" aria-expanded="false">
                                 <i class="fa-solid fa-list fa-xs me-1"></i>
-                                Ver detalle
+                                {{ trans('view-detail') }}
                             </a>
                         </div>
                         <div class="collapse" id="collapseClient">
@@ -486,7 +486,7 @@
                 var rest = data.slice(MAX).reduce(function (sum, r) {
                     return sum + parseInt(r.total);
                 }, 0);
-                labels.push('Otros');
+                labels.push({{ trans('others')|json_encode|raw }});
                 values.push(rest);
             } else {
                 labels = data.map(function (r) {

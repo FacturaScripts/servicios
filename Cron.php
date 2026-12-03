@@ -22,6 +22,7 @@ namespace FacturaScripts\Plugins\Servicios;
 use FacturaScripts\Core\Lib\Email\MailNotifier;
 use FacturaScripts\Core\Template\CronClass;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\EmailNotification;
 use FacturaScripts\Dinamic\Model\ServicioAT;
 
@@ -30,6 +31,9 @@ use FacturaScripts\Dinamic\Model\ServicioAT;
  */
 class Cron extends CronClass
 {
+    /** Nombre de la notificación que avisa al cliente de que su servicio empieza al día siguiente. */
+    const NOTIFICATION_START = 'new-start-service';
+
     /**
      * Cada día a las 8:00 avisa por correo al cliente de los servicios que empiezan al día siguiente (notificación «new-start-service»).
      */
@@ -38,26 +42,38 @@ class Cron extends CronClass
         $this->job('send-service-notification')
             ->everyDayAt(8)
             ->run(function () {
-                foreach (ServicioAT::all() as $servicio) {
-
-                    $fecha = Tools::date($servicio->fecha);
-                    $fecha = Tools::dateOperation($fecha, '-1 day');
-
-                    $fechaActual = Tools::date();
-
-                    if ($fecha === $fechaActual) {
-                        $cliente = $servicio->getCustomer();
-
-                        $notification = new EmailNotification();
-                        $notification->load('new-start-service');
-
-                        MailNotifier::send('new-start-service', $cliente->email, $cliente->codcliente, [
-                            'number' => $servicio->idservicio,
-                            'name' => $cliente->nombre,
-                            'url' => Tools::siteUrl() . '/EditServicioAT?code=' . $servicio->idservicio
-                        ]);
-                    }
-                }
+                $this->notifyTomorrowServices();
             });
+    }
+
+    /**
+     * Envía la notificación «new-start-service» a los clientes de los servicios editables (abiertos) con fecha de mañana.
+     * Si la notificación no existe o está desactivada no hace nada, y omite los clientes sin email.
+     */
+    protected function notifyTomorrowServices(): void
+    {
+        $notification = new EmailNotification();
+        if (false === $notification->load(self::NOTIFICATION_START) || false === $notification->enabled) {
+            return;
+        }
+
+        $where = [
+            Where::eq('fecha', Tools::dateOperation(Tools::date(), '+1 day')),
+            Where::eq('editable', true)
+        ];
+        foreach (ServicioAT::all($where, ['idservicio' => 'ASC']) as $servicio) {
+            $cliente = $servicio->getCustomer();
+            if (empty($cliente->email)) {
+                continue;
+            }
+
+            MailNotifier::send(self::NOTIFICATION_START, $cliente->email, $cliente->nombre, [
+                'number' => $servicio->idservicio,
+                'code' => $servicio->codigo,
+                'date' => $servicio->fecha,
+                'name' => $cliente->nombre,
+                'url' => Tools::siteUrl() . '/EditServicioAT?code=' . $servicio->idservicio
+            ]);
+        }
     }
 }

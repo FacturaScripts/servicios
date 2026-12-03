@@ -281,11 +281,12 @@ class EditServicioAT extends EditController
     }
 
     /**
-     * Calculate number days between two dates
+     * Días entre dos fechas. El plugin no lo usa (el cálculo de horas está en TrabajoAT::calculateHours()),
+     * pero se mantiene porque lo llaman extensiones de otros plugins, como ServiciosFabricacion.
      *
-     * @param string $start
-     * @param string $end
-     * @param bool $increment
+     * @param string $start fecha de inicio.
+     * @param string $end fecha de fin.
+     * @param bool $increment si es true, suma un día al resultado.
      *
      * @return int
      */
@@ -648,10 +649,11 @@ class EditServicioAT extends EditController
     }
 
     /**
-     * Calculate hours number between two times
+     * Horas entre dos horas del día. El plugin no lo usa (el cálculo de horas está en TrabajoAT::calculateHours()),
+     * pero se mantiene porque lo llaman extensiones de otros plugins, como ServiciosFabricacion.
      *
-     * @param string $start
-     * @param string $end
+     * @param string $start hora de inicio.
+     * @param string $end hora de fin.
      *
      * @return float
      */

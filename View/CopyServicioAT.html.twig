@@ -27,7 +27,7 @@
                                             <input type="hidden" id="codclienteAutocomplete" name="codcliente"
                                                    value="{{ fsc.model.codcliente }}"/>
                                             <input type="text" id="codcliente"
-                                                   value="{{ fsc.model.nombrecliente | raw }}"
+                                                   value="{{ fsc.model.getSubject().nombre | raw }}"
                                                    class="form-control autocomplete-dc"
                                                    data-field="codcliente" data-source="Cliente"
                                                    data-fieldcode="codcliente" data-fieldtitle="nombre"

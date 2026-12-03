@@ -31,7 +31,7 @@ Si ya existe otro cliente con el mismo CIF/NIF, el programa lo avisa («Ya exist
 
 Máquina es aquello que se va a instalar, reparar o mantener: el portátil, la impresora, el coche. Registrarla permite luego buscarla y ver todos sus servicios (más información en [Gestión de máquinas](maquinas.md)).
 
-Qué ocurre después de elegir el cliente depende del ajuste **Permitir nuevo servicio sin máquina**, que está en el **menú Administrador** → **Servicios**, pestaña **General** (ver [Configuración de Servicios](configuracion.md)):
+Qué ocurre después de elegir el cliente depende del ajuste **Saltar el paso de máquina al crear servicios**, que está en el **menú Administrador** → **Servicios**, pestaña **General** (ver [Configuración de Servicios](configuracion.md)):
 
 - **Activado**: el servicio se crea directamente, sin máquina. Podrás añadirla después desde la ficha.
 - **Desactivado**: el asistente muestra las máquinas activas del cliente. Si hay máquinas activas sin cliente, salen debajo, bajo el título **Máquinas sin cliente**.
@@ -44,7 +44,7 @@ Con el ajuste desactivado se ve esta pantalla:
 2. **Ninguna máquina** (2) crea el servicio sin máquina.
 3. **Nueva máquina** (3) abre un formulario para registrarla en ese momento y usarla en el servicio.
 
-En el formulario de **Nueva máquina** indica el **Nombre** (1), el **Número de serie**, el **Fabricante** y la **Descripción**, y pulsa **Guardar** (2). La máquina queda asociada al cliente elegido. Si desmarcas **Activo**, la máquina se guarda pero el programa avisa de que no puede asignarse al servicio y este no se crea.
+En el formulario de **Nueva máquina** indica el **Nombre** (1, obligatorio), el **Número de serie**, el **Fabricante** y la **Descripción**, y pulsa **Guardar** (2). La máquina queda asociada al cliente elegido. Si desmarcas **Activo**, la máquina se guarda pero el programa avisa de que no puede asignarse al servicio y este no se crea.
 
 ![Asistente: formulario de nueva máquina con el nombre y Guardar marcados](../Assets/crear-servicio/06-asistente-nueva-maquina.png)
 

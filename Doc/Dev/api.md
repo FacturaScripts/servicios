@@ -74,14 +74,14 @@ Respuesta (`200`):
 
 ### Errores
 
-Las respuestas de error de estos endpoints tienen el formato `{"status": "error", "message": "..."}`:
+Las respuestas de error de estos endpoints tienen el formato `{"status": "error", "message": "..."}`, el mismo que los endpoints propios del core (por ejemplo, `exportarFacturaCliente`). Los recursos CRUD de la sección 4 responden en cambio `{"error": "..."}`. El mensaje sale traducido al idioma de la instalación:
 
 | Código | Cuándo | `message` |
 |---|---|---|
-| `400` | `tipo` no es uno de los tres valores. Se comprueba antes de buscar el servicio. | `invalid-type`, y además `allowed` con la lista de tipos válidos. |
+| `400` | `tipo` no es uno de los tres valores. Se comprueba antes de buscar el servicio. | `Tipo no válido`, y además `allowed` con la lista de tipos válidos. |
 | `404` | El servicio no existe o falta `idservicio`. | `Registro no encontrado` |
 | `403` | El servicio no es editable, es decir, su estado es de los cerrados. | `No tiene permiso para modificar` |
-| `405` | El método no es `POST` ni `PUT`. | `method-not-allowed` |
+| `405` | El método no es `POST` ni `PUT`. | `Método no permitido` |
 | `422` | No se pudo generar el documento: por ejemplo, ningún trabajo tiene la acción pedida. | Los avisos del proceso, y `warnings` con la lista. |
 
 Por ejemplo, al pedir una factura cuando ningún trabajo tiene la acción `1`:
@@ -135,7 +135,7 @@ La respuesta real incluye también el resto de campos del trabajo (`codagente`, 
 
 Si el trabajo no tiene ni fecha ni hora de fin, el resultado es `0`. Guardar el trabajo recalcula el neto del servicio y anota el cambio de cantidad en su historial.
 
-Errores: `404` con `Registro no encontrado` si el trabajo no existe o falta `idtrabajo`; `403` con `No tiene permiso para modificar` si su servicio no es editable; `405` si el método no es `POST` ni `PUT`; y `500` con `Ha ocurrido un error mientras se guardaban los datos` si no se puede guardar.
+Errores: `404` con `Registro no encontrado` si el trabajo no existe o falta `idtrabajo`; `403` con `No tiene permiso para modificar` si su servicio no es editable; `405` con `Método no permitido` si el método no es `POST` ni `PUT`; y `500` con `Ha ocurrido un error mientras se guardaban los datos` si no se puede guardar.
 
 ## 4. Los modelos como recursos CRUD
 

@@ -468,6 +468,43 @@ final class TrabajoAtTest extends TestCase
         $this->assertTrue($customer->delete());
     }
 
+    /**
+     * Al actualizar un trabajo sin cambiar la cantidad ni la referencia, el historial guarda el mensaje
+     * genérico ya traducido, y no la clave «updated-model».
+     */
+    public function testUpdateLogIsTranslated(): void
+    {
+        $customer = $this->getRandomCustomer();
+        $this->assertTrue($customer->save(), 'customer-cant-save');
+
+        $service = new ServicioAT();
+        $service->codalmacen = Tools::settings('default', 'codalmacen');
+        $service->codcliente = $customer->codcliente;
+        $service->idempresa = Tools::settings('default', 'idempresa');
+        $this->assertTrue($service->save(), 'service-cant-save');
+
+        $work = new TrabajoAT();
+        $work->idservicio = $service->idservicio;
+        $work->descripcion = 'Trabajo para el historial';
+        $work->estado = TrabajoAT::STATUS_NONE;
+        $this->assertTrue($work->save(), 'work-cant-save');
+
+        $work->observaciones = 'Cambio sin cantidad ni referencia';
+        $this->assertTrue($work->save(), 'work-cant-update');
+
+        $log = new ServicioATLog();
+        $where = [Where::eq('idservicio', $service->idservicio)];
+        $this->assertTrue($log->loadWhere($where, ['id' => 'DESC']), 'log-not-found');
+        $this->assertNotEquals('updated-model', $log->message, 'log-message-not-translated');
+        $this->assertStringNotContainsString('%model%', $log->message);
+        $this->assertStringContainsString('Trabajo para el historial', $log->message);
+
+        // limpiamos
+        $this->assertTrue($service->delete(), 'service-cant-delete');
+        $this->assertTrue($customer->getDefaultAddress()->delete(), 'address-cant-delete');
+        $this->assertTrue($customer->delete(), 'customer-cant-delete');
+    }
+
     public function testUpdateOnDelete(): void
     {
         // creamos un cliente
@@ -771,7 +808,7 @@ final class TrabajoAtTest extends TestCase
         $this->assertCount(1, $docs, 'Error generating estimation');
 
         // convertimos el presupuesto en pedido, el pedido en albarán y el albarán en factura,
-        // comprobando que todas las líneas conservan el idtrabajo
+        // comprobando que todos los documentos conservan el idservicio y sus líneas el idtrabajo
         foreach (['PedidoCliente', 'AlbaranCliente', 'FacturaCliente'] as $newClass) {
             $prototype = end($docs);
             $generator = new BusinessDocumentGenerator();
@@ -780,6 +817,7 @@ final class TrabajoAtTest extends TestCase
             $newDocs = $generator->getLastDocs();
             $this->assertCount(1, $newDocs, 'Error generating ' . $newClass);
             $docs[] = $newDocs[0];
+            $this->assertEquals($service->idservicio, $newDocs[0]->idservicio, 'Error keeping idservicio in ' . $newClass);
 
             $lines = $newDocs[0]->getLines();
             $this->assertCount(1, $lines, 'Error generating lines of ' . $newClass);

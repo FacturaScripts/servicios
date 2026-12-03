@@ -170,8 +170,8 @@ class PDFserviciosExport extends PDFExport
             ['key' => $this->i18n->trans('customer'), 'value' => Tools::fixHtml($subject->nombre)],
             ['key' => $tipoidfiscal, 'value' => $subject->cifnif],
             ['key' => $this->i18n->trans('address'), 'value' => $subject->getDefaultAddress()->direccion],
-            ['key' => $this->i18n->trans('phone'), 'value' => ($model->telefono1 ?? $subject->telefono1)],
-            ['key' => $this->i18n->trans('phone2'), 'value' => ($model->telefono2 ?? $subject->telefono2)],
+            ['key' => $this->i18n->trans('phone'), 'value' => ($model->telefono1 ?: $subject->telefono1)],
+            ['key' => $this->i18n->trans('phone2'), 'value' => ($model->telefono2 ?: $subject->telefono2)],
         ];
 
         if (Tools::settings('servicios', 'print_pdf_agent', false)) {

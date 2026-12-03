@@ -13,7 +13,8 @@ guardara su registro.
 
 En `ServicioAT::onChange('idestado')`, si `log()` falla se devuelve `false` y el estado no se guarda. En el alta
 (`onInsert`) y el borrado (`delete`) solo se registra el error en el log del sistema. Los cambios de asignado, agente,
-cliente y creador no abortan si el registro falla.
+cliente y creador tampoco abortan si el registro falla, pero desde 2026 avisan igual con `save-error` (`logOrWarn()`)
+en lugar de ignorar el fallo en silencio.
 
 ## Consecuencias
 

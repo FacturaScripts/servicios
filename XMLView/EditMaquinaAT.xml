@@ -25,7 +25,7 @@
                 <widget type="text" fieldname="idmaquina" />
             </column>
             <column name="name" order="110">
-                <widget type="text" fieldname="nombre" />
+                <widget type="text" fieldname="nombre" required="true" maxlength="100" />
             </column>
             <column name="serial-number" order="120">
                 <widget type="text" fieldname="numserie" />
