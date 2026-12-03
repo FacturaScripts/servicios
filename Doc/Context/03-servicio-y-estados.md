@@ -29,7 +29,10 @@ historial y, según el estado, avisos por correo.
 `new-service-customer`, `new-service-status`, `new-service-user`, `new-start-service` y `sendmail-ServicioAT`.
 `sendmail-ServicioAT` es el nombre que busca `SendMail` del core, pero sus textos salen de las claves en minúsculas
 `sendmail-service` y `sendmail-service-body`. Al actualizar, `fixEmailNotification()` repara las notificaciones
-guardadas con la clave sin traducir y cambia `{cliente}` por `{customer}` en `new-service-user`. El envío usa
+guardadas con la clave sin traducir y cambia `{cliente}` por `{customer}` en `new-service-user`. Como el texto de
+`new-service-user-body` en la forja usa `{cliente}` (está revisado y no se puede cambiar por la API), `notifyUser()`
+envía el nombre del cliente en `{customer}` y en `{cliente}`. La API usa `invalid-api-resource` porque `invalid-resource`
+es del proyecto principal. El envío usa
 `MailNotifier::send()` desde los métodos `notify*` de `ServicioAT`. `Cron.php` envía `new-start-service` a las 8:00:
 consulta solo los servicios editables (abiertos) con fecha de mañana, no hace nada si la notificación no existe o está
 desactivada y salta los clientes sin email.

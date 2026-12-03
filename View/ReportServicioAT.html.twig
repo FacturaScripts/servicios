@@ -486,7 +486,7 @@
                 var rest = data.slice(MAX).reduce(function (sum, r) {
                     return sum + parseInt(r.total);
                 }, 0);
-                labels.push({{ trans('others')|json_encode|raw }});
+                labels.push({{ trans('other-services')|json_encode|raw }});
                 values.push(rest);
             } else {
                 labels = data.map(function (r) {

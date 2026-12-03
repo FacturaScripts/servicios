@@ -192,7 +192,7 @@ class ApiServiciosAT extends ApiController
                 return;
 
             default:
-                $this->sendError(Tools::trans('invalid-resource'), Response::HTTP_NOT_FOUND);
+                $this->sendError(Tools::trans('invalid-api-resource'), Response::HTTP_NOT_FOUND);
         }
     }
 

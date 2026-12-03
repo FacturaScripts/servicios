@@ -39,7 +39,8 @@ por el usuario (`3a9ad54`).
 año, estado, usuario, agente, asignado y cliente, con importes y filtro por empresa. Admite extensiones con `pipe('run')`.
 Las agrupaciones por mes y año usan `EXTRACT(YEAR|MONTH FROM fecha)`, que vale en MySQL y PostgreSQL; antes usaban
 `DATE_FORMAT()` y `YEAR()`, solo de MySQL, y el informe fallaba en PostgreSQL. Los textos de la plantilla («Ver
-detalle», «Otros» del gráfico de anillo) se traducen con `view-detail` y `others`.
+detalle», «Otros» del gráfico de anillo) se traducen con `view-detail` y `other-services` (`others` es del proyecto principal en la forja y no
+se puede usar como clave del plugin).
 
 ### Datos de prueba
 

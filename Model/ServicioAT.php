@@ -606,6 +606,8 @@ class ServicioAT extends ModelClass
             'code' => $this->codigo,
             'date' => $this->fecha,
             'customer' => $this->getSubject()->nombre,
+            // el texto de new-service-user en la forja usa {cliente} y no se puede cambiar desde aquí
+            'cliente' => $this->getSubject()->nombre,
             'author' => $this->nick,
             'status' => $this->getStatus()->nombre,
             'url' => Tools::siteUrl() . '/EditServicioAT?code=' . $this->idservicio
