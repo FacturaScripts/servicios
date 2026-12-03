@@ -25,8 +25,14 @@ use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\EmailNotification;
 use FacturaScripts\Dinamic\Model\ServicioAT;
 
+/**
+ * Tareas programadas del plugin.
+ */
 class Cron extends CronClass
 {
+    /**
+     * Cada día a las 8:00 avisa por correo al cliente de los servicios que empiezan al día siguiente (notificación «new-start-service»).
+     */
     public function run(): void
     {
         $this->job('send-service-notification')

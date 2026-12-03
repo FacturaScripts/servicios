@@ -42,12 +42,20 @@ class PrioridadAT extends ModelClass
     /** @var bool Indica si es la prioridad predeterminada para nuevos servicios. */
     public $predeterminado;
 
+    /**
+     * Valores iniciales: no predeterminada.
+     */
     public function clear(): void
     {
         parent::clear();
         $this->predeterminado = false;
     }
 
+    /**
+     * Elimina la prioridad. Si era la predeterminada, marca otra como predeterminada.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         if (false === parent::delete()) {
@@ -67,6 +75,11 @@ class PrioridadAT extends ModelClass
         return true;
     }
 
+    /**
+     * Guarda la prioridad y, si es la predeterminada, quita la marca a las demás.
+     *
+     * @return bool
+     */
     public function save(): bool
     {
         if (false === parent::save()) {
@@ -87,11 +100,21 @@ class PrioridadAT extends ModelClass
         return true;
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_prioridades';
     }
 
+    /**
+     * Limpia el HTML del nombre y asigna el identificador si falta.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->nombre = Tools::noHtml($this->nombre);
@@ -103,6 +126,14 @@ class PrioridadAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL de la prioridad: la pestaña de ajustes de la lista de servicios.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListServicioAT?activetab=List'): string
     {
         return parent::url($type, $list);

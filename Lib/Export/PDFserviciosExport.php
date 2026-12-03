@@ -29,6 +29,15 @@ use FacturaScripts\Dinamic\Model\ServicioAT;
  */
 class PDFserviciosExport extends PDFExport
 {
+    /**
+     * Genera el PDF del servicio: cabecera, datos, máquinas, textos, trabajos y pie, según los ajustes de impresión.
+     *
+     * @param ServicioAT $model   servicio.
+     * @param array      $columns columnas (no se usan).
+     * @param string     $title   título del documento.
+     *
+     * @return bool false para que el exportador no añada su propio contenido.
+     */
     public function addModelPage($model, $columns, $title = ''): bool
     {
         $this->newPage();
@@ -71,6 +80,13 @@ class PDFserviciosExport extends PDFExport
         return false;
     }
 
+    /**
+     * Datos de las máquinas del servicio para su tabla.
+     *
+     * @param ServicioAT $model servicio.
+     *
+     * @return array
+     */
     protected function machinesData(&$model): array
     {
         $result = [];
@@ -84,6 +100,12 @@ class PDFserviciosExport extends PDFExport
         return $result;
     }
 
+    /**
+     * Imprime un título y una tabla.
+     *
+     * @param string $title clave de traducción del título.
+     * @param array  $data  filas de la tabla.
+     */
     protected function printTableSection(string $title, array $data): void
     {
         $this->pdf->ezText("\n" . $this->i18n->trans($title) . "\n", self::FONT_SIZE + 4);
@@ -92,6 +114,13 @@ class PDFserviciosExport extends PDFExport
         $this->pdf->ezText('');
     }
 
+    /**
+     * Imprime un título y un texto. Si el texto está vacío, no imprime nada.
+     *
+     * @param string      $title   clave de traducción del título.
+     * @param string|null $text    texto.
+     * @param bool        $addLine si es true, añade una línea en blanco antes.
+     */
     protected function printTextSection(string $title, ?string $text, bool $addLine = true): void
     {
         if (empty($text)) {
@@ -105,6 +134,13 @@ class PDFserviciosExport extends PDFExport
         $this->pdf->ezText(nl2br($text) . "\n", self::FONT_SIZE + 2);
     }
 
+    /**
+     * Opciones de las tablas del PDF.
+     *
+     * @param int $headings cabeceras de la tabla.
+     *
+     * @return array
+     */
     protected function tableOptions($headings = 0): array
     {
         return [
@@ -116,6 +152,13 @@ class PDFserviciosExport extends PDFExport
         ];
     }
 
+    /**
+     * Datos principales del servicio (fecha, estado, cliente, agente, asignado...) para la tabla paralela.
+     *
+     * @param ServicioAT $model servicio.
+     *
+     * @return array
+     */
     protected function serviceData(ServicioAT $model): array
     {
         $subject = $model->getSubject();
@@ -143,6 +186,13 @@ class PDFserviciosExport extends PDFExport
         return $data;
     }
 
+    /**
+     * Datos de los trabajos del servicio para su tabla, con las columnas elegidas en los ajustes.
+     *
+     * @param ServicioAT $model servicio.
+     *
+     * @return array
+     */
     protected function worksData(ServicioAT &$model): array
     {
         $result = [];

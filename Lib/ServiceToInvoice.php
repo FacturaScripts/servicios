@@ -38,13 +38,28 @@ class ServiceToInvoice
 {
     use ExtensionsTrait;
 
+    /**
+     * Documentos generados durante la petición.
+     *
+     * @var SalesDocument[]
+     */
     protected static $generated = [];
 
+    /**
+     * Vacía la lista de documentos generados.
+     */
     public static function clear(): void
     {
         self::$generated = [];
     }
 
+    /**
+     * Genera un albarán de cliente con los trabajos pendientes de albarán. Hace rollback si no hay trabajos o algo falla.
+     *
+     * @param ServicioAT $service servicio.
+     *
+     * @return bool
+     */
     public static function deliveryNote(ServicioAT &$service): bool
     {
         $customer = new Cliente();
@@ -108,6 +123,13 @@ class ServiceToInvoice
         return static::recalculate($newAlbaran, $db);
     }
 
+    /**
+     * Genera un presupuesto de cliente con los trabajos pendientes de presupuesto. Hace rollback si no hay trabajos o algo falla.
+     *
+     * @param ServicioAT $service servicio.
+     *
+     * @return bool
+     */
     public static function estimation(ServicioAT &$service): bool
     {
         $customer = new Cliente();
@@ -171,11 +193,23 @@ class ServiceToInvoice
         return static::recalculate($newEstimation, $db);
     }
 
+    /**
+     * Documentos generados desde la última llamada a clear().
+     *
+     * @return SalesDocument[]
+     */
     public static function generated(): array
     {
         return self::$generated;
     }
 
+    /**
+     * Genera una factura de cliente con los trabajos pendientes de factura. Hace rollback si no hay trabajos o algo falla.
+     *
+     * @param ServicioAT $service servicio.
+     *
+     * @return bool
+     */
     public static function invoice(ServicioAT &$service): bool
     {
         $customer = new Cliente();
@@ -239,6 +273,14 @@ class ServiceToInvoice
         return static::recalculate($newInvoice, $db);
     }
 
+    /**
+     * Añade al documento la línea de cabecera del servicio (cantidad 0) con los datos que activen los ajustes «document_*». Solo se guarda si se añadió algún dato.
+     *
+     * @param SalesDocument $doc     documento.
+     * @param ServicioAT    $service servicio.
+     *
+     * @return bool
+     */
     protected static function addLineService(SalesDocument &$doc, ServicioAT $service): bool
     {
         $saveLine = false;
@@ -334,6 +376,15 @@ class ServiceToInvoice
         return true;
     }
 
+    /**
+     * Añade al documento la línea de un trabajo, guarda su idtrabajo y pasa el trabajo a su estado final.
+     *
+     * @param SalesDocument $doc    documento.
+     * @param TrabajoAT     $work   trabajo.
+     * @param int           $estado estado que toma el trabajo (ver TrabajoAT::STATUS_*).
+     *
+     * @return bool
+     */
     protected static function addLineWork(SalesDocument &$doc, TrabajoAT &$work, int $estado): bool
     {
         $newLine = empty($work->referencia) ? $doc->getNewLine() : $doc->getNewProductLine($work->referencia);
@@ -362,6 +413,14 @@ class ServiceToInvoice
         return true;
     }
 
+    /**
+     * Recalcula el documento y confirma la transacción; si falla, la revierte.
+     *
+     * @param SalesDocument $newDoc documento.
+     * @param DataBase      $db     base de datos con la transacción abierta.
+     *
+     * @return bool
+     */
     protected static function recalculate(SalesDocument &$newDoc, DataBase &$db): bool
     {
         $lines = $newDoc->getLines();

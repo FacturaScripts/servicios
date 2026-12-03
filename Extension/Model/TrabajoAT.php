@@ -30,6 +30,11 @@ use FacturaScripts\Plugins\StockAvanzado\Model\MovimientoStock;
  */
 class TrabajoAT
 {
+    /**
+     * Borra el movimiento de stock del trabajo, si existe.
+     *
+     * @return Closure
+     */
     protected function deleteStockMovement(): Closure
     {
         return function () {
@@ -44,6 +49,11 @@ class TrabajoAT
         };
     }
 
+    /**
+     * Fuerza la creación de la tabla de movimientos de stock.
+     *
+     * @return Closure
+     */
     public function install(): Closure
     {
         return function () {
@@ -51,6 +61,11 @@ class TrabajoAT
         };
     }
 
+    /**
+     * Al borrar el trabajo, borra su movimiento de stock.
+     *
+     * @return Closure
+     */
     protected function onDelete(): Closure
     {
         return function () {
@@ -58,6 +73,11 @@ class TrabajoAT
         };
     }
 
+    /**
+     * Al crear el trabajo, genera su movimiento de stock.
+     *
+     * @return Closure
+     */
     protected function onInsert(): Closure
     {
         return function () {
@@ -65,6 +85,11 @@ class TrabajoAT
         };
     }
 
+    /**
+     * Al actualizar el trabajo, actualiza su movimiento de stock.
+     *
+     * @return Closure
+     */
     protected function onUpdate(): Closure
     {
         return function () {
@@ -72,6 +97,11 @@ class TrabajoAT
         };
     }
 
+    /**
+     * Crea o actualiza el movimiento de stock del trabajo. Si el estado no descuenta stock, el producto no controla stock o la gestión está desactivada, no deja movimiento.
+     *
+     * @return Closure
+     */
     protected function setStockMovement(): Closure
     {
         return function () {

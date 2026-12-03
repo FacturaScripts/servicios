@@ -79,6 +79,11 @@ class ReportServicioAT extends Controller
     /** @var Empresa[] */
     public $empresas = [];
 
+    /**
+     * Datos de la página: menú de informes, título «services».
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -88,6 +93,9 @@ class ReportServicioAT extends Controller
         return $data;
     }
 
+    /**
+     * Carga la empresa elegida y todas las estadísticas, y muestra la plantilla del informe.
+     */
     public function run(): void
     {
         parent::run();
@@ -111,6 +119,9 @@ class ReportServicioAT extends Controller
         $this->view('ReportServicioAT.html.twig');
     }
 
+    /**
+     * Cuenta los servicios de la empresa.
+     */
     protected function loadTotalServices(): void
     {
         $sql = 'SELECT COUNT(*) as total FROM serviciosat'
@@ -119,6 +130,9 @@ class ReportServicioAT extends Controller
         $this->totalServices = (int)($result[0]['total'] ?? 0);
     }
 
+    /**
+     * Cuenta los servicios por usuario creador.
+     */
     protected function loadServicesByNick(): void
     {
         $sql = 'SELECT nick, COUNT(*) as total'
@@ -129,6 +143,9 @@ class ReportServicioAT extends Controller
         $this->servicesByNick = $this->db()->select($sql);
     }
 
+    /**
+     * Cuenta los servicios por agente.
+     */
     protected function loadServicesByAgent(): void
     {
         $sql = 'SELECT s.codagente, a.nombre, COUNT(s.idservicio) as total'
@@ -140,6 +157,9 @@ class ReportServicioAT extends Controller
         $this->servicesByAgent = $this->db()->select($sql);
     }
 
+    /**
+     * Cuenta los servicios por usuario asignado.
+     */
     protected function loadServicesByAssigned(): void
     {
         $sql = 'SELECT asignado, COUNT(*) as total'
@@ -150,6 +170,9 @@ class ReportServicioAT extends Controller
         $this->servicesByAssigned = $this->db()->select($sql);
     }
 
+    /**
+     * Cuenta los servicios por cliente.
+     */
     protected function loadServicesByClient(): void
     {
         $sql = 'SELECT s.codcliente, c.nombre, COUNT(s.idservicio) as total'
@@ -161,6 +184,9 @@ class ReportServicioAT extends Controller
         $this->servicesByClient = $this->db()->select($sql);
     }
 
+    /**
+     * Cuenta los servicios abiertos (editables) de la empresa.
+     */
     protected function loadOpenServices(): void
     {
         $sql = 'SELECT COUNT(*) as total FROM serviciosat'
@@ -170,6 +196,9 @@ class ReportServicioAT extends Controller
         $this->openServices = (int)($result[0]['total'] ?? 0);
     }
 
+    /**
+     * Cuenta los servicios abiertos creados en el último mes.
+     */
     protected function loadOpenServicesLastMonth(): void
     {
         $since = date('Y-m-d', strtotime('-1 month'));
@@ -180,6 +209,9 @@ class ReportServicioAT extends Controller
         $this->openServicesLastMonth = (int)($result[0]['total'] ?? 0);
     }
 
+    /**
+     * Cuenta los servicios abiertos creados en el último año.
+     */
     protected function loadOpenServicesLastYear(): void
     {
         $since = date('Y-m-d', strtotime('-1 year'));
@@ -190,6 +222,9 @@ class ReportServicioAT extends Controller
         $this->openServicesLastYear = (int)($result[0]['total'] ?? 0);
     }
 
+    /**
+     * Calcula cuántos servicios y qué importe hay por mes.
+     */
     protected function loadServicesByMonth(): void
     {
         // genera los 12 meses completos con valor 0 para no dejar huecos en el gráfico
@@ -217,6 +252,9 @@ class ReportServicioAT extends Controller
         }
     }
 
+    /**
+     * Calcula cuántos servicios y qué importe hay por año.
+     */
     protected function loadServicesByYear(): void
     {
         $sql = 'SELECT YEAR(fecha) as periodo, COUNT(*) as total,'
@@ -231,6 +269,9 @@ class ReportServicioAT extends Controller
         }
     }
 
+    /**
+     * Calcula cuántos servicios y qué importe hay por estado.
+     */
     protected function loadServicesByStatus(): void
     {
         $sql = 'SELECT e.id, e.nombre, e.color, e.editable, COUNT(s.idservicio) as total,'

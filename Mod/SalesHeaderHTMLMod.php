@@ -24,35 +24,76 @@ use FacturaScripts\Core\Model\Base\SalesDocument;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\ServicioAT;
 
+/**
+ * Mod de la cabecera de los documentos de venta: muestra el servicio relacionado y un botón para abrirlo.
+ */
 class SalesHeaderHTMLMod implements SalesModInterface
 {
+    /**
+     * Sin acciones.
+     *
+     * @param SalesDocument $model    documento.
+     * @param array         $formData datos del formulario.
+     */
     public function apply(SalesDocument &$model, array $formData): void
     {
     }
 
+    /**
+     * Sin acciones.
+     *
+     * @param SalesDocument $model    documento.
+     * @param array         $formData datos del formulario.
+     */
     public function applyBefore(SalesDocument &$model, array $formData): void
     {
     }
 
+    /**
+     * Sin recursos adicionales.
+     */
     public function assets(): void
     {
     }
 
+    /**
+     * Campos de botón que añade a la cabecera.
+     *
+     * @return array
+     */
     public function newBtnFields(): array
     {
         return ['servicio_btn'];
     }
 
+    /**
+     * Campos que añade a la cabecera (ninguno).
+     *
+     * @return array
+     */
     public function newFields(): array
     {
         return [];
     }
 
+    /**
+     * Campos que añade al modal de la cabecera.
+     *
+     * @return array
+     */
     public function newModalFields(): array
     {
         return ['servicio'];
     }
 
+    /**
+     * Dibuja el campo «servicio» o el botón «servicio_btn».
+     *
+     * @param SalesDocument $model documento.
+     * @param string        $field campo a dibujar.
+     *
+     * @return string|null null si no es un campo del plugin.
+     */
     public function renderField(SalesDocument $model, string $field): ?string
     {
         if ($field == 'servicio') {
@@ -66,6 +107,13 @@ class SalesHeaderHTMLMod implements SalesModInterface
         return null;
     }
 
+    /**
+     * Botón que enlaza con el servicio del documento. Vacío si no tiene servicio.
+     *
+     * @param SalesDocument $model documento.
+     *
+     * @return string
+     */
     private static function servicioBtn(SalesDocument $model): string
     {
         if (false === $model->hasColumn('idservicio') || empty($model->{'idservicio'})) {
@@ -86,6 +134,13 @@ class SalesHeaderHTMLMod implements SalesModInterface
             . '</div>';
     }
 
+    /**
+     * Campo con el código del servicio del documento y su enlace. Vacío si no tiene servicio.
+     *
+     * @param SalesDocument $model documento.
+     *
+     * @return string
+     */
     private static function servicio(SalesDocument $model): string
     {
         if (false === $model->hasColumn('idservicio') || empty($model->{'idservicio'})) {

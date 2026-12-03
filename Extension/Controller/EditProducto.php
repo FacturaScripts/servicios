@@ -28,6 +28,11 @@ use FacturaScripts\Plugins\Servicios\Model\TrabajoAT;
  */
 class EditProducto
 {
+    /**
+     * Extensión de EditProducto: añade la pestaña de trabajos de servicios.
+     *
+     * @return Closure
+     */
     public function createViews(): Closure
     {
         return function () {
@@ -35,6 +40,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Extensión de EditProducto: carga los trabajos que usan la referencia del producto.
+     *
+     * @return Closure
+     */
     public function loadData(): Closure
     {
         return function ($viewName, $view) {
@@ -57,6 +67,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Extensión de EditProducto: crea la vista de trabajos de servicios.
+     *
+     * @return Closure
+     */
     protected function createViewServiceWorks(): Closure
     {
         return function (string $viewName = 'ListTrabajoAT') {

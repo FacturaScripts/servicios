@@ -36,6 +36,11 @@ class AdminServicios extends PanelController
     private const VIEW_LIST_TYPES = 'EditTipoAT';
     private const VIEW_LIST_STATUS = 'EditEstadoAT';
 
+    /**
+     * Datos de la página: menú de administración, título «services» e icono.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -58,6 +63,11 @@ class AdminServicios extends PanelController
         $this->createViewCategories();
     }
 
+    /**
+     * Añade la pestaña de categorías (lista de CategoriaAT).
+     *
+     * @param string $viewName nombre de la vista.
+     */
     private function createViewCategories(string $viewName = self::VIEW_LIST_CATEGORIES)
     {
         $this->addListView($viewName, 'CategoriaAT', 'categories', 'fa-solid fa-tags')
@@ -66,6 +76,11 @@ class AdminServicios extends PanelController
             ->addOrderBy(['id'], 'code');
     }
 
+    /**
+     * Añade la vista de ajustes generales (modelo Settings, sin botones de nuevo ni borrar).
+     *
+     * @param string $viewName nombre de la vista.
+     */
     private function createViewEditConfig(string $viewName = self::VIEW_CONFIG): void
     {
         $this->addEditView($viewName, 'Settings', 'general')
@@ -73,18 +88,33 @@ class AdminServicios extends PanelController
             ->setSettings('btnNew', false);
     }
 
+    /**
+     * Añade la pestaña editable de prioridades.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     private function createViewPriorities(string $viewName = self::VIEW_LIST_PRIORITIES): void
     {
         $this->addEditListView($viewName, 'PrioridadAT', 'priority', 'fa-solid fa-list-ol')
             ->setInLine(true);
     }
 
+    /**
+     * Añade la pestaña editable de tipos de servicio.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     private function createViewTypes(string $viewName = self::VIEW_LIST_TYPES): void
     {
         $this->addEditListView($viewName, 'TipoAT', 'type', 'fa-solid fa-shapes')
             ->setInLine(true);
     }
 
+    /**
+     * Añade la pestaña editable de estados.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     private function createViewStatus(string $viewName = self::VIEW_LIST_STATUS): void
     {
         $this->addEditListView($viewName, 'EstadoAT', 'states', 'fa-solid fa-tags')

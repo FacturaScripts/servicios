@@ -119,6 +119,11 @@ class ServicioCategoriaAT extends ModelClass
         return parent::url($type, $list);
     }
 
+    /**
+     * Tras asignar la categoría, crea una comprobación sin marcar por cada check de la categoría que el servicio aún no tenga.
+     *
+     * @return bool
+     */
     protected function saveInsert(): bool
     {
         if (false === parent::saveInsert()) {

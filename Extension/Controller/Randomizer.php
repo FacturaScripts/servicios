@@ -29,6 +29,11 @@ use Closure;
 class Randomizer
 {
 
+    /**
+     * Extensión de Randomizer: añade el botón para generar servicios de prueba.
+     *
+     * @return Closure
+     */
     protected function loadButtons(): Closure
     {
         return function () {

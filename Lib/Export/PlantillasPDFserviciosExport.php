@@ -57,6 +57,11 @@ class PlantillasPDFserviciosExport extends PDFExport
         return false;
     }
 
+    /**
+     * Escribe la descripción del servicio, si hay y está activada en los ajustes.
+     *
+     * @param ServicioAT $model servicio.
+     */
     protected function descriptionData(ServicioAT $model): void
     {
         if (empty($model->descripcion)
@@ -69,6 +74,11 @@ class PlantillasPDFserviciosExport extends PDFExport
         $this->addTablePage($headers, $rows, [], '');
     }
 
+    /**
+     * Escribe el pie de texto configurado.
+     *
+     * @param ServicioAT $model servicio.
+     */
     protected function footerData(ServicioAT $model): void
     {
         $this->template->writeHTML(nl2br(Tools::settings('servicios', 'print_pdf_footer_text', '')));
@@ -104,6 +114,11 @@ class PlantillasPDFserviciosExport extends PDFExport
         $this->addTablePage($headers, $rows, [], Tools::trans('machines'));
     }
 
+    /**
+     * Escribe el material del servicio, si hay y está activado en los ajustes.
+     *
+     * @param ServicioAT $model servicio.
+     */
     protected function materialData(ServicioAT $model): void
     {
         if (empty($model->material)
@@ -116,6 +131,11 @@ class PlantillasPDFserviciosExport extends PDFExport
         $this->addTablePage($headers, $rows, [], '');
     }
 
+    /**
+     * Escribe las observaciones del servicio, si hay y están activadas en los ajustes.
+     *
+     * @param ServicioAT $model servicio.
+     */
     protected function observationData(ServicioAT $model): void
     {
         if (empty($model->observaciones)
@@ -168,6 +188,11 @@ class PlantillasPDFserviciosExport extends PDFExport
         $this->template->addDualColumnTable($dataModel);
     }
 
+    /**
+     * Escribe la solución del servicio, si hay y está activada en los ajustes.
+     *
+     * @param ServicioAT $model servicio.
+     */
     protected function solutionData(ServicioAT $model): void
     {
         if (empty($model->solucion)

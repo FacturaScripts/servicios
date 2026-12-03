@@ -44,11 +44,21 @@ class EditServicioAT extends EditController
 {
     use DocFilesTrait;
 
+    /**
+     * Nombre del modelo que edita el controlador.
+     *
+     * @return string
+     */
     public function getModelClassName(): string
     {
         return 'ServicioAT';
     }
 
+    /**
+     * Datos de la página: menú de ventas, título «service», oculta en el menú.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -59,6 +69,11 @@ class EditServicioAT extends EditController
         return $data;
     }
 
+    /**
+     * Autocompletado. Para las máquinas solo ofrece las activas; el resto lo resuelve el core.
+     *
+     * @return array
+     */
     protected function autocompleteAction(): array
     {
         $data = $this->requestGet(['source', 'fieldcode', 'fieldtitle', 'term']);
@@ -239,6 +254,11 @@ class EditServicioAT extends EditController
         ]);
     }
 
+    /**
+     * Añade la pestaña de solo lectura con el historial del servicio.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     public function createViewLogs(string $viewName = 'ListServicioATLog'): void
     {
         $this->addListView($viewName, 'ServicioATLog', 'history', 'fa-solid fa-history')
@@ -249,6 +269,11 @@ class EditServicioAT extends EditController
             ->setSettings('checkBoxes', false);
     }
 
+    /**
+     * Añade la pestaña editable de trabajos del servicio.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsWorks(string $viewName = 'EditTrabajoAT'): void
     {
         $this->addEditListView($viewName, 'TrabajoAT', 'work', 'fa-solid fa-stethoscope')
@@ -278,6 +303,12 @@ class EditServicioAT extends EditController
         return $result;
     }
 
+    /**
+     * Desactiva todas las columnas visibles de una vista, salvo una. Si la vista no existe, no hace nada.
+     *
+     * @param string $viewName nombre de la vista.
+     * @param string $exclude  columna que se deja activa.
+     */
     protected function disableAllColumns(string $viewName, string $exclude = ''): void
     {
         // si no existe la vista, salimos
@@ -430,6 +461,12 @@ class EditServicioAT extends EditController
         }
     }
 
+    /**
+     * Carga en el selector de agentes todos los agentes, agrupados en activos y de baja.
+     *
+     * @param string $viewName   nombre de la vista.
+     * @param string $columnName nombre de la columna.
+     */
     protected function loadAgentValues(string $viewName, string $columnName): void
     {
         $column = $this->tab($viewName)->columnForName($columnName);
@@ -449,6 +486,12 @@ class EditServicioAT extends EditController
         $column->widget->setValuesFromArray($customValues, false, true, 'value', 'title', 'group');
     }
 
+    /**
+     * Carga en la columna «action» las acciones disponibles de un trabajo.
+     *
+     * @param string   $viewName nombre de la vista.
+     * @param BaseView $view     vista de trabajos.
+     */
     protected function loadStatusWorkValues(string $viewName, BaseView $view): void
     {
         $column = $this->tab($viewName)->columnForName('action');
@@ -462,6 +505,12 @@ class EditServicioAT extends EditController
         }
     }
 
+    /**
+     * Carga en el selector de usuarios todos los usuarios, agrupados en activos y desactivados.
+     *
+     * @param string $viewName   nombre de la vista.
+     * @param string $columnName nombre de la columna.
+     */
     protected function loadUserValues(string $viewName, string $columnName): void
     {
         $column = $this->tab($viewName)->columnForName($columnName);
@@ -481,6 +530,11 @@ class EditServicioAT extends EditController
         $column->widget->setValuesFromArray($customValues, false, true, 'value', 'title', 'group');
     }
 
+    /**
+     * Carga en el selector de almacenes todos los almacenes, agrupados en activos y desactivados.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function loadWarehouseValues(string $viewName): void
     {
         $column = $this->tab($viewName)->columnForName('warehouse');
@@ -500,6 +554,11 @@ class EditServicioAT extends EditController
         $column->widget->setValuesFromArray($customValues, true, true, 'value', 'title', 'group');
     }
 
+    /**
+     * Acción «make-delivery-note»: genera un albarán con los trabajos pendientes de albarán.
+     *
+     * @return bool siempre true (la acción queda tratada; el resultado se informa por el log).
+     */
     protected function makeDeliveryNoteAction(): bool
     {
         $service = $this->loadServiceToGenerate();
@@ -516,6 +575,11 @@ class EditServicioAT extends EditController
         return true;
     }
 
+    /**
+     * Acción «make-estimation»: genera un presupuesto con los trabajos pendientes de presupuesto.
+     *
+     * @return bool siempre true (la acción queda tratada; el resultado se informa por el log).
+     */
     protected function makeEstimationAction(): bool
     {
         $service = $this->loadServiceToGenerate();
@@ -532,6 +596,11 @@ class EditServicioAT extends EditController
         return true;
     }
 
+    /**
+     * Acción «make-invoice»: genera una factura con los trabajos pendientes de factura.
+     *
+     * @return bool siempre true (la acción queda tratada; el resultado se informa por el log).
+     */
     protected function makeInvoiceAction(): bool
     {
         $service = $this->loadServiceToGenerate();

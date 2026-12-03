@@ -30,6 +30,11 @@ use FacturaScripts\Plugins\Servicios\Model\EstadoAT;
  */
 class EditCliente
 {
+    /**
+     * Extensión de EditCliente: añade las pestañas de máquinas y servicios.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -38,6 +43,11 @@ class EditCliente
         };
     }
 
+    /**
+     * Extensión de EditCliente: añade el listado de máquinas del cliente.
+     *
+     * @return Closure
+     */
     protected function createViewsMachines(): Closure
     {
         return function ($viewName = 'ListMaquinaAT') {
@@ -58,6 +68,11 @@ class EditCliente
         };
     }
 
+    /**
+     * Extensión de EditCliente: añade el listado de servicios del cliente.
+     *
+     * @return Closure
+     */
     protected function createViewsServices(): Closure
     {
         return function ($viewName = 'ListServicioAT') {
@@ -87,6 +102,11 @@ class EditCliente
         };
     }
 
+    /**
+     * Extensión de EditCliente: carga los datos de las pestañas de servicios y máquinas.
+     *
+     * @return Closure
+     */
     protected function loadData(): Closure
     {
         return function ($viewName, $view) {

@@ -55,6 +55,9 @@ class ServicioATLog extends ModelClass
     /** @var string Nick del usuario que realizó el cambio. */
     public $nick;
 
+    /**
+     * Valores iniciales: fecha y hora, IP del cliente y usuario actual.
+     */
     public function clear(): void
     {
         parent::clear();
@@ -63,6 +66,11 @@ class ServicioATLog extends ModelClass
         $this->nick = Session::user()->nick;
     }
 
+    /**
+     * Servicio al que pertenece el registro.
+     *
+     * @return ServicioAT
+     */
     public function getService(): ServicioAT
     {
         $service = new ServicioAT();
@@ -70,6 +78,11 @@ class ServicioATLog extends ModelClass
         return $service;
     }
 
+    /**
+     * Fuerza la creación de la tabla de usuarios, de la que depende.
+     *
+     * @return string
+     */
     public function install(): string
     {
         new User();
@@ -77,11 +90,21 @@ class ServicioATLog extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_logs';
     }
 
+    /**
+     * Codifica el contexto como JSON y limpia el HTML del mensaje.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->context = json_encode($this->context);
@@ -90,6 +113,14 @@ class ServicioATLog extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del registro: la pestaña de historial del servicio.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'EditServicioAT?activetab=List'): string
     {
         if ('list' === $type && !empty($this->idservicio)) {

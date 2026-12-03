@@ -26,6 +26,11 @@ use Closure;
  */
 class ListAlbaranCliente
 {
+    /**
+     * Extensión del listado: añade el filtro por servicio.
+     *
+     * @return Closure
+     */
     public function createViews(): Closure
     {
         return function() {

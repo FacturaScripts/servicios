@@ -64,6 +64,9 @@ class EstadoAT extends ModelClass
     /** @var bool Indica si es el estado predeterminado para nuevos servicios. */
     public $predeterminado;
 
+    /**
+     * Valores iniciales: editable y sin notificaciones.
+     */
     public function clear(): void
     {
         parent::clear();
@@ -75,6 +78,11 @@ class EstadoAT extends ModelClass
         $this->predeterminado = false;
     }
 
+    /**
+     * Elimina el estado. Si era el predeterminado, marca otro estado editable como predeterminado.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         if (false === parent::delete()) {
@@ -95,6 +103,11 @@ class EstadoAT extends ModelClass
         return true;
     }
 
+    /**
+     * Fuerza la creación de la tabla de usuarios, de la que depende.
+     *
+     * @return string
+     */
     public function install(): string
     {
         new User();
@@ -102,6 +115,11 @@ class EstadoAT extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Guarda el estado y, si es el predeterminado, quita la marca a los demás.
+     *
+     * @return bool
+     */
     public function save(): bool
     {
         if (false === parent::save()) {
@@ -122,11 +140,21 @@ class EstadoAT extends ModelClass
         return true;
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_estados';
     }
 
+    /**
+     * Limpia el HTML del nombre y el color, y asigna el identificador si falta.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->color = Tools::noHtml($this->color);
@@ -139,6 +167,14 @@ class EstadoAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del estado: la pestaña de ajustes de la lista de servicios.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListServicioAT?activetab=List'): string
     {
         return parent::url($type, $list);

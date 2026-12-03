@@ -22,6 +22,16 @@ class Service extends BaseTicket
 {
     use ExtensionsTrait;
 
+    /**
+     * Crea el ticket del servicio para la impresora indicada.
+     *
+     * @param ModelClass    $model   servicio.
+     * @param TicketPrinter $printer impresora.
+     * @param User          $user    usuario que imprime.
+     * @param Agente|null   $agent   agente, opcional.
+     *
+     * @return bool
+     */
     public static function print(ModelClass $model, TicketPrinter $printer, User $user, ?Agente $agent = null): bool
     {
         static::init();
@@ -46,6 +56,12 @@ class Service extends BaseTicket
         return $ticket->save();
     }
 
+    /**
+     * Escribe el cuerpo del ticket: fecha, agente, asignado y textos según los ajustes.
+     *
+     * @param ModelClass    $model   servicio.
+     * @param TicketPrinter $printer impresora.
+     */
     protected static function setBody(ModelClass $model, TicketPrinter $printer): void
     {
         static::$escpos->setTextSize($printer->font_size, $printer->font_size);
@@ -93,6 +109,12 @@ class Service extends BaseTicket
         static::setWorks($model, $printer);
     }
 
+    /**
+     * Escribe las máquinas del servicio, si el ajuste lo permite.
+     *
+     * @param ModelClass    $model   servicio.
+     * @param TicketPrinter $printer impresora.
+     */
     protected static function setMachines(ModelClass $model, TicketPrinter $printer): void
     {
         $machines = $model->getMachines();
@@ -106,6 +128,12 @@ class Service extends BaseTicket
         }
     }
 
+    /**
+     * Escribe el pie del ticket, con el texto configurado.
+     *
+     * @param ModelClass    $model   servicio.
+     * @param TicketPrinter $printer impresora.
+     */
     protected static function setFooter(ModelClass $model, TicketPrinter $printer): void
     {
         parent::setFooter($model, $printer);
@@ -116,6 +144,12 @@ class Service extends BaseTicket
         }
     }
 
+    /**
+     * Escribe los trabajos del servicio, con los datos elegidos en los ajustes.
+     *
+     * @param ModelClass    $model   servicio.
+     * @param TicketPrinter $printer impresora.
+     */
     protected static function setWorks(ModelClass $model, TicketPrinter $printer): void
     {
         $works = $model->getTrabajos();

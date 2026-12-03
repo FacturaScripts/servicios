@@ -46,8 +46,14 @@ use FacturaScripts\Dinamic\Model\PresupuestoCliente;
  */
 final class Init extends InitClass
 {
+    /**
+     * Nombre del rol que se crea para el plugin.
+     */
     const ROLE_NAME = 'Servicios';
 
+    /**
+     * Registra las rutas de la API, las extensiones, los exportadores, el mod de ventas y, con StockAvanzado, el mod y la extensión de stock.
+     */
     public function init(): void
     {
         // endpoints de la API para generar documentos de un servicio y calcular las horas de un trabajo
@@ -93,10 +99,16 @@ final class Init extends InitClass
         }
     }
 
+    /**
+     * Sin acciones: el plugin no limpia nada al desinstalarse.
+     */
     public function uninstall(): void
     {
     }
 
+    /**
+     * Repara datos huérfanos, crea las tablas, los ajustes, el rol y las notificaciones, y ejecuta las migraciones.
+     */
     public function update(): void
     {
         $this->fixMissingAgents();
@@ -123,6 +135,9 @@ final class Init extends InitClass
         Migrations::runPluginMigration(new Migration\RebuildDuplicatedWorkMovements());
     }
 
+    /**
+     * Crea el rol «Servicios» y sus permisos sobre los controladores del plugin, en una transacción.
+     */
     private function createRoleForPlugin(): void
     {
         new Role();
@@ -172,6 +187,9 @@ final class Init extends InitClass
         $db->commit();
     }
 
+    /**
+     * Pone a NULL el agente de servicios y trabajos cuando el agente ya no existe.
+     */
     private function fixMissingAgents(): void
     {
         // si no existe la tabla, no hacemos nada
@@ -186,6 +204,9 @@ final class Init extends InitClass
         }
     }
 
+    /**
+     * Pone a NULL el cliente de los servicios cuando el cliente ya no existe.
+     */
     private function fixMissingCustomers(): void
     {
         // si no existe la tabla, no hacemos nada
@@ -199,6 +220,9 @@ final class Init extends InitClass
         $db->exec($sql);
     }
 
+    /**
+     * Guarda los ajustes por defecto del plugin.
+     */
     private function setupSettings(): void
     {
         $defaults = [
@@ -221,6 +245,9 @@ final class Init extends InitClass
         Tools::settingsSave();
     }
 
+    /**
+     * Crea, desactivadas, las notificaciones de correo del plugin que aún no existan.
+     */
     private function updateEmailNotifications(): void
     {
         $notificationModel = new EmailNotification();

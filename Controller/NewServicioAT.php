@@ -54,11 +54,21 @@ class NewServicioAT extends Controller
     /** @var array */
     private $logLevels = ['critical', 'error', 'info', 'notice', 'warning'];
 
+    /**
+     * Empresas disponibles para el selector del alta.
+     *
+     * @return array
+     */
     public function getCompanies(): array
     {
         return Empresas::all();
     }
 
+    /**
+     * Primeros 50 clientes sin baja para el modal de búsqueda, limitados al agente del usuario si solo puede ver sus datos. Se guardan en caché por usuario.
+     *
+     * @return array
+     */
     public function getModalCustomers(): array
     {
         // buscamos en caché
@@ -91,6 +101,11 @@ class NewServicioAT extends Controller
         return $clientes;
     }
 
+    /**
+     * Datos de la página: menú de ventas, oculta en el menú.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -100,6 +115,13 @@ class NewServicioAT extends Controller
         return $data;
     }
 
+    /**
+     * Atiende la página y las acciones AJAX del asistente de alta. Si el usuario no puede crear servicios o la máquina no es válida, redirige al listado.
+     *
+     * @param mixed $response respuesta HTTP.
+     * @param mixed $user     usuario actual.
+     * @param mixed $permissions permisos del usuario en la página.
+     */
     public function privateCore(&$response, $user, $permissions)
     {
         parent::privateCore($response, $user, $permissions);
@@ -161,6 +183,11 @@ class NewServicioAT extends Controller
         }
     }
 
+    /**
+     * Comprueba que la máquina elegida existe, está activa y es del cliente. Si no hay cliente, toma el de la máquina.
+     *
+     * @return bool
+     */
     protected function checkMachine(): bool
     {
         if (empty($this->idmaquina)) {
@@ -190,6 +217,11 @@ class NewServicioAT extends Controller
         return true;
     }
 
+    /**
+     * Acción «findCustomer»: busca clientes que el usuario puede ver.
+     *
+     * @return array datos para la respuesta JSON.
+     */
     protected function findCustomerAction(): array
     {
         // ¿El usuario tiene permiso para ver todos los clientes?
@@ -215,6 +247,9 @@ class NewServicioAT extends Controller
         return ['customers' => $list];
     }
 
+    /**
+     * Prepara los datos de la plantilla del asistente (almacenes, máquinas y cliente elegidos).
+     */
     protected function load(): void
     {
         $this->pipeFalse('load');
@@ -289,6 +324,11 @@ class NewServicioAT extends Controller
         ];
     }
 
+    /**
+     * Acción «saveNewCustomer»: crea un cliente (y su dirección) desde el asistente, avisando de duplicados por CIF/NIF.
+     *
+     * @return array datos para la respuesta JSON.
+     */
     protected function saveNewCustomerAction(): array
     {
         if (false === $this->user->can('EditCliente', 'update')) {
@@ -380,6 +420,11 @@ class NewServicioAT extends Controller
         return $names;
     }
 
+    /**
+     * Acción «saveNewMachine»: crea una máquina desde el asistente.
+     *
+     * @return array datos para la respuesta JSON.
+     */
     protected function saveNewMachineAction(): array
     {
         if (false === $this->user->can('EditMaquinaAT', 'update')) {
@@ -421,6 +466,11 @@ class NewServicioAT extends Controller
         ];
     }
 
+    /**
+     * Acción «saveNewService»: crea el servicio con almacén, cliente y máquina elegidos y devuelve la URL de su ficha. Admite la extensión «saveNewService».
+     *
+     * @return array datos para la respuesta JSON.
+     */
     protected function saveNewServiceAction(): array
     {
         if (false === $this->user->can('EditServicioAT', 'update')) {

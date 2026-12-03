@@ -36,6 +36,11 @@ class ListServicioAT extends ListController
     /** @var EstadoAT[] */
     protected $serviceStatus;
 
+    /**
+     * Datos de la página: menú de ventas, título «services».
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -45,6 +50,9 @@ class ListServicioAT extends ListController
         return $data;
     }
 
+    /**
+     * Crea las pestañas: servicios activos, cerrados, trabajos y máquinas.
+     */
     protected function createViews()
     {
         $this->createViewsServices();
@@ -53,6 +61,11 @@ class ListServicioAT extends ListController
         $this->createViewsMachines();
     }
 
+    /**
+     * Añade el listado de máquinas.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsMachines(string $viewName = 'ListMaquinaAT'): void
     {
         $manufacturers = $this->codeModel->all('fabricantes', 'codfabricante', 'nombre');
@@ -77,6 +90,11 @@ class ListServicioAT extends ListController
             ->addFilterSelect('codagente', 'agent', 'codagente', $agents);
     }
 
+    /**
+     * Añade el listado de servicios abiertos (editables).
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsServices(string $viewName = 'ListServicioAT'): void
     {
         $agents = $this->codeModel->all('agentes', 'codagente', 'nombre');
@@ -120,6 +138,11 @@ class ListServicioAT extends ListController
         $this->setServicesColors($viewName);
     }
 
+    /**
+     * Añade el listado de servicios cerrados (no editables).
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsServicesClosed(string $viewName = 'ListServicioAT-closed'): void
     {
         $agents = $this->codeModel->all('agentes', 'codagente', 'nombre');
@@ -163,6 +186,11 @@ class ListServicioAT extends ListController
         $this->setServicesColors($viewName);
     }
 
+    /**
+     * Añade el listado de trabajos (modelo join TrabajoServicio).
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsWorks(string $viewName = 'ListTrabajoAT'): void
     {
         $agents = $this->codeModel->all('agentes', 'codagente', 'nombre');
@@ -196,6 +224,11 @@ class ListServicioAT extends ListController
             ->setSettings('checkBoxes', false);
     }
 
+    /**
+     * Devuelve los estados de servicio, cargándolos una sola vez.
+     *
+     * @return EstadoAT[]
+     */
     protected function getServiceStatus(): array
     {
         if (empty($this->serviceStatus)) {

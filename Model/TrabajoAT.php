@@ -38,13 +38,37 @@ class TrabajoAT extends ModelClass
 {
     use ModelTrait;
 
+    /**
+     * Acción: no hacer nada.
+     */
     const STATUS_NONE = 0;
+    /**
+     * Acción: pendiente de facturar.
+     */
     const STATUS_MAKE_INVOICE = 1;
+    /**
+     * Acción: ya facturado.
+     */
     const STATUS_INVOICED = 2;
+    /**
+     * Acción: pendiente de albarán.
+     */
     const STATUS_MAKE_DELIVERY_NOTE = 3;
+    /**
+     * Acción: ya en albarán.
+     */
     const STATUS_DELIVERY_NOTE = 4;
+    /**
+     * Acción: pendiente de presupuesto.
+     */
     const STATUS_MAKE_ESTIMATION = 5;
+    /**
+     * Acción: ya en presupuesto.
+     */
     const STATUS_ESTIMATION = 6;
+    /**
+     * Sin uso actual en el plugin.
+     */
     const STATUS_SUBTRACT_STOCK = -1;
 
     /** @var float Cantidad del producto o de las unidades del trabajo. */
@@ -119,6 +143,9 @@ class TrabajoAT extends ModelClass
         return ($days * 24) + $hours;
     }
 
+    /**
+     * Valores iniciales: cantidad 1, acción por defecto de los ajustes, inicio ahora y precio 0.
+     */
     public function clear(): void
     {
         parent::clear();
@@ -129,6 +156,11 @@ class TrabajoAT extends ModelClass
         $this->precio = 0.0;
     }
 
+    /**
+     * Servicio al que pertenece el trabajo.
+     *
+     * @return DinServicioAT
+     */
     public function getServicio(): DinServicioAT
     {
         $servicio = new DinServicioAT();
@@ -136,6 +168,11 @@ class TrabajoAT extends ModelClass
         return $servicio;
     }
 
+    /**
+     * Acciones disponibles de un trabajo, con su nombre traducido.
+     *
+     * @return array
+     */
     public static function getAvailableStatus(): array
     {
         return [
@@ -149,6 +186,11 @@ class TrabajoAT extends ModelClass
         ];
     }
 
+    /**
+     * Variante del producto indicado por la referencia.
+     *
+     * @return Variante
+     */
     public function getVariante(): Variante
     {
         $variante = new Variante();
@@ -156,6 +198,11 @@ class TrabajoAT extends ModelClass
         return $variante;
     }
 
+    /**
+     * Fuerza la creación de las tablas de las que depende.
+     *
+     * @return string
+     */
     public function install(): string
     {
         new ServicioAT();
@@ -165,16 +212,31 @@ class TrabajoAT extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idtrabajo';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_trabajos';
     }
 
+    /**
+     * Limpia el HTML, normaliza hora de fin y cantidad vacías, y con referencia completa precio y descripción como en un presupuesto del cliente.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         foreach (['descripcion', 'observaciones', 'referencia'] as $field) {
@@ -202,6 +264,14 @@ class TrabajoAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del trabajo: la del servicio al que pertenece.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListServicioAT'): string
     {
         return empty($this->idservicio) ? parent::url($type, $list) : $this->getServicio()->url();
@@ -235,6 +305,9 @@ class TrabajoAT extends ModelClass
         ]);
     }
 
+    /**
+     * Al borrar el trabajo, devuelve el stock y recalcula el neto del servicio.
+     */
     protected function onDelete(): void
     {
         parent::onDelete();
@@ -244,6 +317,9 @@ class TrabajoAT extends ModelClass
         $this->getServicio()->calculatePriceNet();
     }
 
+    /**
+     * Al crear el trabajo, descuenta el stock, recalcula el neto y lo registra en el historial del servicio.
+     */
     protected function onInsert(): void
     {
         $this->updateStock($this->referencia, 0 - $this->cantidad, $this->estado);
@@ -262,6 +338,9 @@ class TrabajoAT extends ModelClass
         parent::onInsert();
     }
 
+    /**
+     * Al actualizar el trabajo, recalcula el neto y lo registra en el historial del servicio.
+     */
     protected function onUpdate(): void
     {
         $this->getServicio()->calculatePriceNet();

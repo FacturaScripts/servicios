@@ -28,11 +28,21 @@ use FacturaScripts\Core\Lib\ExtendedController\EditController;
  */
 class EditServicioATLog extends EditController
 {
+    /**
+     * Nombre del modelo que edita el controlador.
+     *
+     * @return string
+     */
     public function getModelClassName(): string
     {
         return 'ServicioATLog';
     }
 
+    /**
+     * Datos de la página: menú de ventas, oculta en el menú.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -43,6 +53,9 @@ class EditServicioATLog extends EditController
         return $data;
     }
 
+    /**
+     * Crea la vista de un registro del historial.
+     */
     protected function createViews()
     {
         parent::createViews();

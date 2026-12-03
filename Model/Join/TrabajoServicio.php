@@ -28,6 +28,11 @@ use FacturaScripts\Dinamic\Model\TrabajoAT;
  */
 class TrabajoServicio extends JoinModel
 {
+    /**
+     * Crea el modelo join con ServicioAT como maestro y fuerza la creación de la tabla de trabajos.
+     *
+     * @param array $data datos iniciales.
+     */
     public function __construct(array $data = [])
     {
         parent::__construct($data);
@@ -36,6 +41,11 @@ class TrabajoServicio extends JoinModel
         new TrabajoAT();
     }
 
+    /**
+     * Campos del join: los del trabajo más el cliente y el código del servicio.
+     *
+     * @return array
+     */
     protected function getFields(): array
     {
         return [
@@ -58,12 +68,22 @@ class TrabajoServicio extends JoinModel
         ];
     }
 
+    /**
+     * Cláusula FROM del join: trabajos con su servicio.
+     *
+     * @return string
+     */
     protected function getSQLFrom(): string
     {
         return 'serviciosat_trabajos'
             . ' LEFT JOIN serviciosat ON serviciosat_trabajos.idservicio = serviciosat.idservicio';
     }
 
+    /**
+     * Tablas que intervienen en el join.
+     *
+     * @return array
+     */
     protected function getTables(): array
     {
         return ['serviciosat', 'serviciosat_trabajos'];

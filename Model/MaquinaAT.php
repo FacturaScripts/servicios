@@ -64,6 +64,9 @@ class MaquinaAT extends ModelClass
     /** @var string Referencia del producto relacionado con la máquina. */
     public $referencia;
 
+    /**
+     * Valores iniciales: activa y con la fecha de hoy.
+     */
     public function clear(): void
     {
         parent::clear();
@@ -71,6 +74,11 @@ class MaquinaAT extends ModelClass
         $this->fecha = Tools::date();
     }
 
+    /**
+     * Fabricante de la máquina.
+     *
+     * @return Fabricante
+     */
     public function getFabricante(): Fabricante
     {
         $fabricante = new Fabricante();
@@ -78,6 +86,11 @@ class MaquinaAT extends ModelClass
         return $fabricante;
     }
 
+    /**
+     * Fuerza la creación de las tablas de clientes y fabricantes, de las que depende.
+     *
+     * @return string
+     */
     public function install(): string
     {
         new Cliente();
@@ -86,21 +99,41 @@ class MaquinaAT extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idmaquina';
     }
 
+    /**
+     * Columna que describe el registro.
+     *
+     * @return string
+     */
     public function primaryDescriptionColumn(): string
     {
         return 'idmaquina';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_maquinas';
     }
 
+    /**
+     * Limpia el HTML de los textos.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $fields = ['descripcion', 'nombre', 'numserie', 'referencia'];
@@ -111,6 +144,14 @@ class MaquinaAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL de la máquina: la pestaña de ajustes de la lista de servicios.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListServicioAT?activetab=List'): string
     {
         return parent::url($type, $list);

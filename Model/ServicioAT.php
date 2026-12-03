@@ -118,6 +118,9 @@ class ServicioAT extends ModelClass
     /** @var string Teléfono de contacto secundario. Si está vacío, se toma del cliente. */
     public $telefono2;
 
+    /**
+     * Recalcula el neto como la suma de precio por cantidad de los trabajos y guarda el servicio. Admite la extensión «calculatePriceNet».
+     */
     public function calculatePriceNet(): void
     {
         $this->neto = 0.0;
@@ -128,6 +131,9 @@ class ServicioAT extends ModelClass
         $this->save();
     }
 
+    /**
+     * Valores iniciales: fecha, hora, neto 0, usuario actual y estado, prioridad y tipo predeterminados.
+     */
     public function clear(): void
     {
         parent::clear();
@@ -166,6 +172,11 @@ class ServicioAT extends ModelClass
         }
     }
 
+    /**
+     * Elimina el servicio y sus trabajos, y deja el borrado en el historial. Si falla un trabajo, no borra el servicio.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         foreach ($this->getTrabajos() as $trabajo) {
@@ -187,12 +198,26 @@ class ServicioAT extends ModelClass
         return true;
     }
 
+    /**
+     * Agente del servicio, o el indicado.
+     *
+     * @param string|null $codagente código del agente; por defecto el del servicio.
+     *
+     * @return Agente
+     */
     public function getAgent(?string $codagente = null): Agente
     {
         $codagente = is_null($codagente) ? $this->codagente : $codagente;
         return Agentes::get($codagente);
     }
 
+    /**
+     * Usuario asignado al servicio, o el indicado.
+     *
+     * @param string|null $asignado nick del usuario; por defecto el asignado.
+     *
+     * @return User
+     */
     public function getAsignado(?string $asignado = null): User
     {
         $asignado = is_null($asignado) ? $this->asignado : $asignado;
@@ -225,6 +250,13 @@ class ServicioAT extends ModelClass
         return TipoAT::all();
     }
 
+    /**
+     * Cliente del servicio, o el indicado.
+     *
+     * @param string|null $codcliente código del cliente; por defecto el del servicio.
+     *
+     * @return Cliente
+     */
     public function getCustomer(?string $codcliente = null): Cliente
     {
         $codcliente = is_null($codcliente) ? $this->codcliente : $codcliente;
@@ -253,6 +285,11 @@ class ServicioAT extends ModelClass
         return $result;
     }
 
+    /**
+     * Prioridad del servicio.
+     *
+     * @return PrioridadAT
+     */
     public function getPriority(): PrioridadAT
     {
         $priority = new PrioridadAT();
@@ -260,6 +297,13 @@ class ServicioAT extends ModelClass
         return $priority;
     }
 
+    /**
+     * Estado del servicio, o el indicado.
+     *
+     * @param int|null $idestado identificador del estado; por defecto el del servicio.
+     *
+     * @return EstadoAT
+     */
     public function getStatus(?int $idestado = null): EstadoAT
     {
         $idestado = $idestado ?? $this->idestado;
@@ -268,6 +312,11 @@ class ServicioAT extends ModelClass
         return $status;
     }
 
+    /**
+     * Cliente del servicio (cuando se necesita el interlocutor de los documentos).
+     *
+     * @return Cliente
+     */
     public function getSubject(): Cliente
     {
         $cliente = new Cliente();
@@ -285,6 +334,11 @@ class ServicioAT extends ModelClass
         return DinTrabajoAT::all($where, $order);
     }
 
+    /**
+     * Tipo del servicio.
+     *
+     * @return TipoAT
+     */
     public function getType(): TipoAT
     {
         $type = new TipoAT();
@@ -292,6 +346,13 @@ class ServicioAT extends ModelClass
         return $type;
     }
 
+    /**
+     * Usuario creador del servicio, o el indicado.
+     *
+     * @param string|null $nick nick del usuario; por defecto el creador.
+     *
+     * @return User
+     */
     public function getUser(?string $nick = null): User
     {
         $nick = is_null($nick) ? $this->nick : $nick;
@@ -300,6 +361,11 @@ class ServicioAT extends ModelClass
         return $user;
     }
 
+    /**
+     * Fuerza la creación de las tablas de las que depende.
+     *
+     * @return string
+     */
     public function install(): string
     {
         new Agente();
@@ -316,6 +382,13 @@ class ServicioAT extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Añade un mensaje al historial del servicio, con una copia del servicio.
+     *
+     * @param string $message mensaje.
+     *
+     * @return bool
+     */
     public function log(string $message): bool
     {
         $log = new ServicioATLog();
@@ -325,21 +398,41 @@ class ServicioAT extends ModelClass
         return $log->save();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idservicio';
     }
 
+    /**
+     * Columna que describe el registro.
+     *
+     * @return string
+     */
     public function primaryDescriptionColumn(): string
     {
         return 'codigo';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat';
     }
 
+    /**
+     * Genera el código con el patrón de ajustes, rellena los teléfonos con los del cliente, limpia el HTML, sincroniza editable y asignado con el estado y obtiene la empresa del almacén.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         if (empty($this->codigo)) {
@@ -401,11 +494,24 @@ class ServicioAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del servicio; el tipo «new» lleva al asistente NewServicioAT.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'List'): string
     {
         return $type === 'new' ? 'NewServicioAT' : parent::url($type, $list);
     }
 
+    /**
+     * Envía la notificación al agente. No envía nada si no hay destinatario.
+     *
+     * @param string $notification nombre de la notificación.
+     */
     protected function notifyAgent(string $notification): void
     {
         $agent = new Agente();
@@ -424,6 +530,11 @@ class ServicioAT extends ModelClass
         ]);
     }
 
+    /**
+     * Envía la notificación al usuario asignado. No envía nada si no hay destinatario.
+     *
+     * @param string $notification nombre de la notificación.
+     */
     protected function notifyAssignedUser(string $notification): void
     {
         $assigned = new User();
@@ -442,6 +553,11 @@ class ServicioAT extends ModelClass
         ]);
     }
 
+    /**
+     * Envía la notificación al cliente. No envía nada si no hay destinatario.
+     *
+     * @param string $notification nombre de la notificación.
+     */
     protected function notifyCustomer(string $notification): void
     {
         $customer = $this->getSubject();
@@ -460,6 +576,11 @@ class ServicioAT extends ModelClass
         ]);
     }
 
+    /**
+     * Envía la notificación al usuario creador. No envía nada si no hay destinatario.
+     *
+     * @param string $notification nombre de la notificación.
+     */
     protected function notifyUser(string $notification): void
     {
         $user = new User();
@@ -478,6 +599,13 @@ class ServicioAT extends ModelClass
         ]);
     }
 
+    /**
+     * Al cambiar el estado, sincroniza editable y asignado y lo registra en el historial. Si el registro falla, devuelve false y el cambio no se guarda.
+     *
+     * @param string $field campo modificado.
+     *
+     * @return bool
+     */
     protected function onChange(string $field): bool
     {
         if ($field == 'idestado') {
@@ -504,6 +632,9 @@ class ServicioAT extends ModelClass
         return parent::onChange($field);
     }
 
+    /**
+     * Tras crear el servicio, notifica a asignado, agente y cliente y registra la creación en el historial.
+     */
     protected function onInsert(): void
     {
         // enviamos notificaciones
@@ -528,6 +659,9 @@ class ServicioAT extends ModelClass
         parent::onInsert();
     }
 
+    /**
+     * Tras actualizar el servicio, trata los cambios de asignado, agente, cliente, creador y estado.
+     */
     protected function onUpdate(): void
     {
         if ($this->asignado != $this->getOriginal('asignado')) {
@@ -553,6 +687,9 @@ class ServicioAT extends ModelClass
         parent::onUpdate();
     }
 
+    /**
+     * Registra el cambio de usuario asignado y se lo notifica al nuevo.
+     */
     protected function onUpdateAsignado(): void
     {
         $newAssigned = $this->getAsignado();
@@ -571,6 +708,9 @@ class ServicioAT extends ModelClass
         }
     }
 
+    /**
+     * Registra el cambio de agente y se lo notifica al nuevo.
+     */
     protected function onUpdateCodagente(): void
     {
         $newAgent = $this->getAgent();
@@ -589,6 +729,9 @@ class ServicioAT extends ModelClass
         }
     }
 
+    /**
+     * Registra el cambio de cliente y se lo notifica al nuevo.
+     */
     protected function onUpdateCodcliente(): void
     {
         $newCustomer = $this->getCustomer();
@@ -607,6 +750,9 @@ class ServicioAT extends ModelClass
         }
     }
 
+    /**
+     * Notifica el cambio de estado a quien marque el nuevo estado (agente, asignado, cliente o creador).
+     */
     protected function onUpdateStatus(): void
     {
         $notification = 'new-service-status';
@@ -635,6 +781,9 @@ class ServicioAT extends ModelClass
         }
     }
 
+    /**
+     * Registra el cambio de usuario creador y se lo notifica al nuevo.
+     */
     protected function onUpdateUser(): void
     {
         $newUser = $this->getUser();

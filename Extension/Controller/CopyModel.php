@@ -32,6 +32,11 @@ use FacturaScripts\Dinamic\Model\TrabajoAT;
  */
 class CopyModel
 {
+    /**
+     * Extensión del controlador CopyModel: usa la plantilla propia al copiar un servicio.
+     *
+     * @return Closure
+     */
     public function before(): Closure
     {
         return function($model) {
@@ -42,6 +47,11 @@ class CopyModel
         };
     }
 
+    /**
+     * Extensión del controlador CopyModel: al guardar la copia de un servicio, ejecuta saveServicioAT().
+     *
+     * @return Closure
+     */
     public function saveAction(): Closure
     {
         return function ($model, CodeModel $codeModel) {
@@ -51,6 +61,11 @@ class CopyModel
         };
     }
 
+    /**
+     * Copia un servicio y sus trabajos en una transacción. Los textos, la fecha, la hora y, si se indica, el cliente salen del formulario.
+     *
+     * @return Closure
+     */
     protected function saveServicioAT(): Closure
     {
         return function () {

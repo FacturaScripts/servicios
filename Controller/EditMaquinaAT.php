@@ -31,11 +31,21 @@ use FacturaScripts\Core\Where;
  */
 class EditMaquinaAT extends EditController
 {
+    /**
+     * Nombre del modelo que edita el controlador.
+     *
+     * @return string
+     */
     public function getModelClassName(): string
     {
         return 'MaquinaAT';
     }
 
+    /**
+     * Datos de la página: menú de ventas, oculta en el menú.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -47,6 +57,9 @@ class EditMaquinaAT extends EditController
         return $data;
     }
 
+    /**
+     * Crea la ficha de la máquina y la pestaña con sus servicios.
+     */
     protected function createViews()
     {
         parent::createViews();
@@ -55,6 +68,11 @@ class EditMaquinaAT extends EditController
         $this->createViewsServices();
     }
 
+    /**
+     * Añade la lista de servicios que usan la máquina.
+     *
+     * @param string $viewName nombre de la vista.
+     */
     protected function createViewsServices(string $viewName = 'ListServicioAT'): void
     {
         $this->addListView($viewName, 'ServicioAT', 'services', 'fa-solid fa-headset')

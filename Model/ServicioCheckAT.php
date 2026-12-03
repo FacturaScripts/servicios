@@ -112,6 +112,11 @@ class ServicioCheckAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * Solo permite la comprobación si existe y su categoría está asignada al servicio.
+     *
+     * @return bool
+     */
     protected function saveInsert(): bool
     {
         $check = new CheckAT();

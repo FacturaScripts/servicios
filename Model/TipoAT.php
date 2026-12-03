@@ -42,12 +42,20 @@ class TipoAT extends ModelClass
     /** @var string Nombre del tipo de servicio. */
     public $name;
 
+    /**
+     * Valores iniciales: tipo predeterminado.
+     */
     public function clear(): void
     {
         parent::clear();
         $this->default = true;
     }
 
+    /**
+     * Guarda el tipo y, si es el predeterminado, quita la marca a los demás.
+     *
+     * @return bool
+     */
     public function save(): bool
     {
         if (false === parent::save()) {
@@ -68,11 +76,21 @@ class TipoAT extends ModelClass
         return true;
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'serviciosat_tipos';
     }
 
+    /**
+     * Limpia el HTML del nombre.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->name = Tools::noHtml($this->name);
@@ -80,6 +98,14 @@ class TipoAT extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del tipo: la pestaña de ajustes de la lista de servicios.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list lista de destino.
+     *
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListServicioAT?activetab=List'): string
     {
         return parent::url($type, $list);
