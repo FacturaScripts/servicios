@@ -1,0 +1,97 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "output_dir": "Doc/Assets/categorias-y-checks",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "Daniel Fernández": "Cliente Ejemplo 1"
+    }
+  },
+  "captures": [
+    {
+      "name": "01-categorias-administrador",
+      "url": "AdminServicios?activetab=ListCategoriaAT",
+      "highlight": [
+        {
+          "target": "text=Categorias",
+          "label": "1"
+        },
+        {
+          "target": "a.btn-success",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "input[value=\"Reparación\"]"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "02-categoria-y-checks",
+      "url": "EditCategoriaAT?code=16",
+      "highlight": [
+        {
+          "target": "input[name=\"name\"]",
+          "label": "1"
+        },
+        {
+          "target": "text=Añadir",
+          "label": "2"
+        },
+        {
+          "target": "text=Prioridad",
+          "label": "3"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "input[value=\"Probar el equipo antes de entregarlo\"]"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "03-servicio-categorias",
+      "url": "EditServicioAT?code=21&activetab=EditServicioCategoriaAT",
+      "highlight": [
+        {
+          "target": "text=Añadir",
+          "label": "1"
+        },
+        {
+          "target": "input[value=\"Reparación\"]",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "input[value=\"Reparación\"]"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "04-servicio-verificaciones",
+      "url": "EditServicioAT?code=21&activetab=EditServicioCheckAT",
+      "highlight": [
+        {
+          "target": "text=Comprobado",
+          "label": "1"
+        },
+        {
+          "target": "text=Completado",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "input[value=\"Probar el equipo antes de entregarlo\"]"
+      ],
+      "margin": 12
+    }
+  ]
+}

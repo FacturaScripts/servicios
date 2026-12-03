@@ -1,0 +1,128 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/servicios-en-clientes-y-ventas",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {
+  "replace": {
+   "Daniel Fernández": "Cliente Ejemplo 1",
+   "calle falsa, 123": "Calle Ejemplo, 1"
+  },
+  "blur": [
+   "img"
+  ]
+ },
+ "captures": [
+  {
+   "name": "01-pestanas-del-cliente",
+   "url": "EditCliente?code=2&v=1",
+   "highlight": [
+    {
+     "target": "a[href=\"#ListMaquinaAT\"]",
+     "label": "1"
+    },
+    {
+     "target": "a[href=\"#ListServicioAT\"]",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "text=Emails enviados",
+    "text=Proyectos"
+   ],
+   "margin": 18
+  },
+  {
+   "name": "02-servicios-del-cliente",
+   "url": "EditCliente?code=2&activetab=ListServicioAT&v=2"
+  },
+  {
+   "name": "03-maquinas-del-cliente",
+   "url": "EditCliente?code=2&activetab=ListMaquinaAT&v=3"
+  },
+  {
+   "name": "04-trabajos-del-producto",
+   "url": "EditProducto?code=9&activetab=ListTrabajoAT&v=5",
+   "highlight": [
+    {
+     "target": "a[href=\"#ListTrabajoAT\"]",
+     "label": "1"
+    }
+   ]
+  },
+  {
+   "name": "05-filtro-servicio-en-facturas",
+   "url": "ListFacturaCliente?v=7",
+   "steps": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "text=Filtros"
+    },
+    {
+     "wait": 600
+    }
+   ],
+   "highlight": [
+    {
+     "target": "input[placeholder=\"Servicio\"]",
+     "label": "1"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "input[placeholder=\"Servicio\"]"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "06-boton-servicio-en-el-documento",
+   "url": "EditAlbaranCliente?code=79&v=8",
+   "steps": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": "a.btn-warning",
+     "label": "1"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "a.btn-warning"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "07-detalle-con-el-servicio",
+   "url": "EditAlbaranCliente?code=79&v=11",
+   "steps": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "text=Detalle"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": ".modal.show input[value=\"SER2026-22\"]"
+    }
+   ],
+   "clip": [
+    ".modal.show input[value=\"SER2026-22\"]"
+   ],
+   "margin": 120
+  }
+ ]
+}

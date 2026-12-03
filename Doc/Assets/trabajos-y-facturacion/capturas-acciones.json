@@ -1,0 +1,156 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/trabajos-y-facturacion",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {
+  "replace": {
+   "Daniel Fernández": "Cliente Ejemplo 1"
+  }
+ },
+ "captures": [
+  {
+   "name": "04-calcular-horas",
+   "url": "EditServicioAT?code=22&activetab=EditTrabajoAT&v=9",
+   "steps": [
+    {
+     "click": "text=Calcular horas",
+     "nth": 1,
+     "allow_change": true
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": "input[name=\"cantidad\"]",
+     "nth": 1,
+     "label": "1"
+    }
+   ],
+   "clip": [
+    "form:has(input[name=\"idtrabajo\"][value=\"37\"])"
+   ],
+   "margin": 14
+  },
+  {
+   "name": "07-presupuesto-generado",
+   "url": "EditServicioAT?code=22&activetab=ListPresupuestoCliente&v=15",
+   "steps": [
+    {
+     "click": "button[title=\"Hacer presupuesto\"]"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".modal.show >> text=Confirmar",
+     "allow_change": true
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "wait_for": ".navbar"
+    }
+   ],
+   "highlight": [],
+   "clip": [
+    ".navbar",
+    "table"
+   ],
+   "margin": 10
+  },
+  {
+   "name": "08-albaran-generado",
+   "url": "EditServicioAT?code=22&activetab=ListAlbaranCliente&v=16",
+   "steps": [
+    {
+     "click": "button[title=\"Hacer albarán\"]"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".modal.show >> text=Confirmar",
+     "allow_change": true
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "wait_for": ".navbar"
+    }
+   ],
+   "highlight": [],
+   "clip": [
+    ".navbar",
+    "table"
+   ],
+   "margin": 10
+  },
+  {
+   "name": "09-factura-generada",
+   "url": "EditServicioAT?code=22&activetab=ListFacturaCliente&v=17",
+   "steps": [
+    {
+     "click": "button[title=\"Hacer factura\"]"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".modal.show >> text=Confirmar",
+     "allow_change": true
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "wait_for": ".navbar"
+    }
+   ],
+   "highlight": [],
+   "clip": [
+    ".navbar",
+    "table"
+   ],
+   "margin": 10
+  },
+  {
+   "name": "12-sin-trabajos-que-incluir",
+   "url": "EditServicioAT?code=22&activetab=ListFacturaCliente&v=30",
+   "steps": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "button[title=\"Hacer factura\"]"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".modal.show >> text=Confirmar",
+     "allow_change": true
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "wait_for": ".navbar"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "button[title=\"Hacer factura\"]"
+   ],
+   "margin": 16
+  }
+ ]
+}

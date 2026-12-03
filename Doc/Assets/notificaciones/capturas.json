@@ -1,0 +1,92 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/notificaciones",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {},
+ "captures": [
+  {
+   "name": "01-lista-notificaciones",
+   "url": "ConfigEmail?activetab=ListEmailNotification",
+   "steps": [
+    {
+     "fill": "#ListEmailNotification input[name=\"query\"]",
+     "value": "ervic"
+    },
+    {
+     "eval": "document.querySelector('#ListEmailNotification input[name=\"query\"]').form.submit()"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "eval": "document.querySelectorAll('#ListEmailNotification tr').forEach(function(tr){if(/new-service(AT|Programed)/.test(tr.textContent)){tr.style.display='none';}});"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "text=Notificaciones",
+     "nth": 0,
+     "label": "1"
+    },
+    {
+     "target": "text=Activo",
+     "nth": 0,
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "a[href=\"#ListEmailNotification\"]",
+    "text=new-start-service"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "02-editar-notificacion",
+   "url": "EditEmailNotification?code=new-service-status",
+   "highlight": [
+    {
+     "target": "input[name=\"subject\"]",
+     "label": "1"
+    },
+    {
+     "target": "textarea[name=\"body\"]",
+     "label": "2"
+    },
+    {
+     "target": "text=Activo",
+     "label": "3"
+    }
+   ],
+   "clip": [
+    "text=Nombre",
+    "text=Guardar"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "03-historial-servicio",
+   "url": "EditServicioAT?code=23",
+   "steps": [
+    {
+     "click": "a[href=\"#ListServicioATLog\"]"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "a[href=\"#ListServicioATLog\"]",
+     "label": "1"
+    }
+   ],
+   "clip": [
+    "a[href=\"#EditServicioAT\"]",
+    "#ListServicioATLog"
+   ],
+   "margin": 16
+  }
+ ]
+}

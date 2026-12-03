@@ -1,0 +1,186 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/configuracion",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {},
+ "captures": [
+  {
+   "name": "01-menu-administrador-servicios",
+   "url": "Dashboard",
+   "steps": [
+    {
+     "click": "text=Administrador"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "text=Administrador",
+     "label": "1"
+    },
+    {
+     "target": ".dropdown-menu.show >> text=Servicios",
+     "label": "2",
+     "arrow": "right"
+    }
+   ],
+   "clip": [
+    "nav.navbar",
+    ".dropdown-menu.show"
+   ],
+   "margin": 24,
+   "redact": {
+    "replace": {
+     "FS": "Mi Empresa"
+    }
+   }
+  },
+  {
+   "name": "02-ajustes-generales",
+   "url": "AdminServicios",
+   "highlight": [
+    {
+     "target": "input[name=\"patron\"]",
+     "label": "1"
+    },
+    {
+     "target": "input[name=\"longnumero\"]",
+     "label": "2"
+    },
+    {
+     "target": "select[name=\"workstatus\"]",
+     "label": "3"
+    },
+    {
+     "target": "text=Permitir nuevo servicio sin máquina",
+     "label": "4"
+    },
+    {
+     "target": "text=No controlar stock (en trabajos)",
+     "label": "5"
+    }
+   ],
+   "clip": [
+    "a[href=\"#ConfigServicios\"]",
+    "text=Acción para nuevos trabajos",
+    "text=Imprimir PDF"
+   ],
+   "margin": 12
+  },
+  {
+   "name": "03-imprimir-pdf",
+   "url": "AdminServicios",
+   "highlight": [
+    {
+     "target": "textarea[name=\"print_pdf_footer_text\"]",
+     "label": "1"
+    },
+    {
+     "target": "text=Imprimir información de la máquina",
+     "nth": 0,
+     "label": "2"
+    },
+    {
+     "target": "text=Imprimir precio de trabajos",
+     "nth": 0,
+     "label": "3"
+    }
+   ],
+   "clip": [
+    "text=Imprimir PDF"
+   ],
+   "margin": 20
+  },
+  {
+   "name": "04-imprimir-ticket",
+   "url": "AdminServicios",
+   "highlight": [
+    {
+     "target": "textarea[name=\"print_ticket_footer_text\"]",
+     "label": "1"
+    },
+    {
+     "target": "text=Imprimir información de la máquina",
+     "nth": 1,
+     "label": "2"
+    },
+    {
+     "target": "text=Imprimir precio de trabajos",
+     "nth": 1,
+     "label": "3"
+    }
+   ],
+   "clip": [
+    "text=Imprimir ticket"
+   ],
+   "margin": 20
+  },
+  {
+   "name": "05-generar-documento",
+   "url": "AdminServicios",
+   "highlight": [
+    {
+     "target": "text=Añadir descripción",
+     "label": "1"
+    },
+    {
+     "target": "text=Añadir máquina",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "text=Generar documento"
+   ],
+   "margin": 20
+  },
+  {
+   "name": "06-grupo-servicios",
+   "url": "EditRole?code=Servicios",
+   "steps": [
+    {
+     "wait": 1500
+    },
+    {
+     "click": "text=Menú Ventas"
+    },
+    {
+     "wait": 500
+    },
+    {
+     "eval": "document.querySelectorAll('table tr').forEach(function(tr){var t=tr.textContent; if(!/EditMaquinaAT|NewServicioAT|EditServicioAT\\b|ListServicioAT|Menú Ventas|Mostrar|Todos/.test(t)){tr.style.display='none';}});document.querySelectorAll('.badge').forEach(function(b){if(/\\d+\\/\\d+/.test(b.textContent)){b.style.display='none';}});"
+    },
+    {
+     "wait": 300
+    }
+   ],
+   "margin": 16,
+   "highlight": [
+    {
+     "target": "text=Controlador: EditMaquinaAT",
+     "label": "1"
+    },
+    {
+     "target": "text=Controlador: NewServicioAT",
+     "label": "2"
+    },
+    {
+     "target": "text=Controlador: EditServicioAT",
+     "label": "3"
+    },
+    {
+     "target": "text=Controlador: ListServicioAT",
+     "label": "4"
+    }
+   ],
+   "clip": [
+    "text=Permisos por página",
+    "text=Controlador: ListServicioAT",
+    "text=Permitir eliminar"
+   ]
+  }
+ ]
+}

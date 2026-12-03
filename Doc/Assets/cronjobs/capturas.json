@@ -1,0 +1,44 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/cronjobs",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "captures": [
+  {
+   "name": "01-lista-crons",
+   "url": "ListLogMessage?activetab=ListCronJob",
+   "steps": [
+    {
+     "fill": "#ListCronJob input[name=\"query\"]",
+     "value": "send-service"
+    },
+    {
+     "eval": "document.querySelector('#ListCronJob input[name=\"query\"]').form.submit()"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "highlight": [
+    {
+     "target": "text=Crons",
+     "nth": 0,
+     "label": "1"
+    },
+    {
+     "target": "text=send-service-notification",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "text=Logs",
+    "text=send-service-notification"
+   ],
+   "margin": 16
+  }
+ ]
+}

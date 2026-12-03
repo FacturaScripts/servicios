@@ -1,0 +1,120 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/imprimir-y-enviar",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {
+  "replace": {
+   "Daniel Fernández": "Cliente Ejemplo 1"
+  }
+ },
+ "captures": [
+  {
+   "name": "01-menu-imprimir",
+   "url": "EditServicioAT?code=22&v=30",
+   "steps": [
+    {
+     "click": "button.dropdown-toggle-split"
+    }
+   ],
+   "highlight": [
+    {
+     "target": ".btn-group >> text=Imprimir",
+     "label": "1"
+    },
+    {
+     "target": "button.dropdown-toggle-split",
+     "label": "2"
+    },
+    {
+     "target": ".dropdown-menu.show >> text=Email",
+     "label": "3"
+    },
+    {
+     "target": ".dropdown-menu.show >> text=Ticket",
+     "label": "4"
+    },
+    {
+     "target": ".dropdown-menu.show >> text=Plantillas PDF",
+     "label": "5"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    ".dropdown-menu.show"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "02-enviar-correo",
+   "url": "EditServicioAT?code=22&v=31",
+   "steps": [
+    {
+     "click": "button.dropdown-toggle-split"
+    },
+    {
+     "click": ".dropdown-menu.show >> text=Email",
+     "allow_change": true
+    },
+    {
+     "wait": 3000
+    }
+   ],
+   "highlight": [
+    {
+     "target": "#email-to",
+     "label": "1"
+    },
+    {
+     "target": "input[name=\"email-subject\"]",
+     "label": "2"
+    },
+    {
+     "target": "text=Servicio_SER2026-22",
+     "label": "3"
+    },
+    {
+     "target": "button.btn-spin-action",
+     "label": "4"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "button.btn-spin-action"
+   ],
+   "margin": 16
+  },
+  {
+   "name": "03-configuracion-pdf",
+   "url": "AdminServicios?v=21",
+   "steps": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": "textarea[name=\"print_pdf_footer_text\"]",
+     "label": "1"
+    },
+    {
+     "target": "input[name=\"print_pdf_works\"]",
+     "label": "2"
+    },
+    {
+     "target": "input[name=\"print_pdf_work_price\"]",
+     "label": "3"
+    }
+   ],
+   "clip": [
+    "text=Imprimir PDF",
+    "input[name=\"print_pdf_work_price\"]"
+   ],
+   "margin": 22
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "output_dir": "Doc/Assets/maquinas",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "keep": [
+      "Portátil de oficina",
+      "Impresora láser"
+    ],
+    "replace": {
+      "Daniel Fernández": "Cliente Ejemplo 1"
+    }
+  },
+  "captures": [
+    {
+      "name": "01-listado-maquinas",
+      "url": "ListServicioAT?activetab=ListMaquinaAT",
+      "highlight": [
+        {
+          "target": "a[href=\"#ListMaquinaAT\"]",
+          "label": "1"
+        },
+        {
+          "target": "text=Nuevo",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "text=Activo"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "02-filtros-maquinas",
+      "url": "ListServicioAT?activetab=ListMaquinaAT&r=2",
+      "steps": [
+        {
+          "click": "text=Filtros"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "text=Activo"
+      ],
+      "margin": 12,
+      "highlight": []
+    },
+    {
+      "name": "03-maquinas-inactivas",
+      "url": "ListServicioAT?activetab=ListMaquinaAT&r=3",
+      "steps": [
+        {
+          "click": "text=Filtros"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "select": "select[name=\"filteractivo\"]",
+          "value": "Inactivo"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "highlight": [
+        {
+          "target": "select[name=\"filteractivo\"]",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "tbody"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "04-ficha-maquina",
+      "url": "EditMaquinaAT?code=7",
+      "highlight": [
+        {
+          "target": "input[name=\"nombre\"]",
+          "label": "1"
+        },
+        {
+          "target": "input[name=\"numserie\"]",
+          "label": "2"
+        },
+        {
+          "target": "input[name=\"referencia\"]",
+          "label": "3"
+        },
+        {
+          "target": "select[name=\"codfabricante\"]",
+          "label": "4"
+        },
+        {
+          "target": "textarea[name=\"descripcion\"]",
+          "label": "5"
+        },
+        {
+          "target": "text=Cliente",
+          "label": "6"
+        },
+        {
+          "target": "select[name=\"codagente\"]",
+          "label": "7"
+        },
+        {
+          "target": "#checkbox0",
+          "label": "8"
+        },
+        {
+          "target": "table",
+          "label": "9"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "tbody"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "05-maquinas-en-cliente",
+      "url": "EditCliente?code=2&activetab=ListMaquinaAT",
+      "redact": {
+        "blur": [
+          "img"
+        ]
+      },
+      "highlight": [
+        {
+          "target": "text=Máquinas",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "tbody"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "06-asistente-maquinas-activas",
+      "url": "NewServicioAT?r=6",
+      "steps": [
+        {
+          "wait": 1800
+        },
+        {
+          "eval": "(function(){var f=new FormData();f.append('codcliente','2');sendFormService(f,'renderCustomerMachines');})()"
+        },
+        {
+          "wait_for": "#machineModal.show"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#machineModal.show >> text=Nueva máquina",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "#machineModal .modal-content"
+      ],
+      "margin": 20
+    },
+    {
+      "name": "07-asistente-nueva-maquina",
+      "url": "NewServicioAT?r=7",
+      "steps": [
+        {
+          "wait": 1800
+        },
+        {
+          "eval": "showModalNewMachine()"
+        },
+        {
+          "wait_for": "#newMachineModal.show"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#newMachineModal.show input[name=\"name\"]",
+          "label": "1"
+        },
+        {
+          "target": "#newMachineModal.show >> text=Guardar",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "#newMachineModal .modal-content"
+      ],
+      "margin": 20
+    }
+  ]
+}

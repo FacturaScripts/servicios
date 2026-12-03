@@ -1,0 +1,273 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/trabajos-y-facturacion",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {
+  "replace": {
+   "Daniel Fernández": "Cliente Ejemplo 1"
+  }
+ },
+ "captures": [
+  {
+   "name": "01-pestana-trabajo",
+   "url": "EditServicioAT?code=22",
+   "steps": [
+    {
+     "click": "a[href=\"#EditTrabajoAT\"]"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "a[href=\"#EditTrabajoAT\"]",
+     "label": "1"
+    },
+    {
+     "target": "text=Añadir",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "a[href=\"#EditTrabajoAT\"]"
+   ],
+   "clip_all": false,
+   "full_page": false
+  },
+  {
+   "name": "02-fechas-y-datos-del-trabajo",
+   "url": "EditServicioAT?code=22&activetab=EditTrabajoAT&v=0",
+   "steps": [
+    {
+     "wait": 300
+    }
+   ],
+   "highlight": [
+    {
+     "target": "input[name=\"fechainicio\"]",
+     "nth": 1,
+     "label": "1"
+    },
+    {
+     "target": "input[name=\"horainicio\"]",
+     "nth": 1,
+     "label": "2"
+    },
+    {
+     "target": "input[name=\"fechafin\"]",
+     "nth": 1,
+     "label": "3"
+    },
+    {
+     "target": "input[name=\"horafin\"]",
+     "nth": 1,
+     "label": "4"
+    },
+    {
+     "target": "select[name=\"nick\"]",
+     "nth": 1,
+     "label": "5",
+     "padding": 3
+    },
+    {
+     "target": "select[name=\"codagente\"]",
+     "nth": 1,
+     "label": "6",
+     "padding": 3
+    },
+    {
+     "target": "textarea[name=\"observaciones\"]",
+     "nth": 1,
+     "label": "7"
+    }
+   ],
+   "clip": [
+    "form:has(input[name=\"idtrabajo\"][value=\"37\"])"
+   ],
+   "margin": 14
+  },
+  {
+   "name": "03-grupo-factura-del-trabajo",
+   "url": "EditServicioAT?code=22&activetab=EditTrabajoAT&v=1",
+   "steps": [
+    {
+     "wait": 300
+    }
+   ],
+   "highlight": [
+    {
+     "target": "text=Seleccionar",
+     "nth": 1,
+     "label": "1"
+    },
+    {
+     "target": "textarea[name=\"descripcion\"]",
+     "nth": 1,
+     "label": "2"
+    },
+    {
+     "target": "input[name=\"cantidad\"]",
+     "nth": 1,
+     "label": "3"
+    },
+    {
+     "target": "input[name=\"precio\"]",
+     "nth": 1,
+     "label": "4"
+    },
+    {
+     "target": "select[name=\"estado\"]",
+     "nth": 1,
+     "label": "5",
+     "padding": 3
+    },
+    {
+     "target": "text=Calcular horas",
+     "nth": 1,
+     "label": "6"
+    }
+   ],
+   "clip": [
+    "form:has(input[name=\"idtrabajo\"][value=\"37\"])"
+   ],
+   "margin": 14
+  },
+  {
+   "name": "05-pestana-presupuestos",
+   "url": "EditServicioAT?code=22&activetab=ListPresupuestoCliente&v=14",
+   "highlight": [
+    {
+     "target": "a[href=\"#ListPresupuestoCliente\"]",
+     "label": "1"
+    },
+    {
+     "target": "button[title=\"Hacer presupuesto\"]",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "button[title=\"Hacer presupuesto\"]"
+   ],
+   "margin": 20
+  },
+  {
+   "name": "06-confirmar-presupuesto",
+   "steps": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "button[title=\"Hacer presupuesto\"]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": ".modal.show >> text=Confirmar",
+     "label": "3"
+    }
+   ],
+   "clip": [
+    ".modal.show .modal-content"
+   ],
+   "margin": 10,
+   "url": "EditServicioAT?code=22&activetab=ListPresupuestoCliente&v=13"
+  },
+  {
+   "name": "10-lineas-del-albaran",
+   "url": "EditAlbaranCliente?code=79&v=3",
+   "highlight": [
+    {
+     "target": "textarea[name=\"descripcion_100\"]",
+     "label": "1"
+    },
+    {
+     "target": "textarea[name=\"descripcion_101\"]",
+     "label": "2"
+    },
+    {
+     "target": "a.btn-warning",
+     "label": "3"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "input[name=\"linetotal_101\"]"
+   ],
+   "margin": 12
+  },
+  {
+   "name": "11-configuracion-generar-documento",
+   "url": "AdminServicios?v=20",
+   "steps": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": [
+    {
+     "target": "input[name=\"document_description\"]",
+     "label": "1"
+    },
+    {
+     "target": "input[name=\"document_machine\"]",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "text=Generar documento",
+    "input[name=\"document_machine\"]"
+   ],
+   "margin": 22
+  },
+  {
+   "name": "13-servicio-cerrado-trabajos",
+   "url": "EditServicioAT?code=23&activetab=EditTrabajoAT&v=1",
+   "highlight": [
+    {
+     "target": "form:has(input[name=\"idtrabajo\"])"
+    }
+   ],
+   "clip": [
+    ".navbar",
+    "form:has(input[name=\"idtrabajo\"])"
+   ],
+   "margin": 12
+  },
+  {
+   "name": "14-servicio-cerrado-aviso",
+   "url": "EditServicioAT?code=23&activetab=ListFacturaCliente&v=3",
+   "steps": [
+    {
+     "click": "button[title=\"Hacer factura\"]"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": ".modal.show >> text=Confirmar",
+     "allow_change": true
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "wait_for": ".navbar"
+    }
+   ],
+   "clip": [
+    "div.alert",
+    "button[title=\"Hacer factura\"]"
+   ],
+   "margin": 16,
+   "highlight": []
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "output_dir": "Doc/Assets/informe-de-servicios",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "FS": "Mi Empresa"
+    }
+  },
+  "captures": [
+    {
+      "name": "01-menu-informes-servicios",
+      "url": "ReportServicioAT",
+      "steps": [
+        {
+          "click": "nav.navbar >> text=Informes"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "nav.navbar >> text=Informes",
+          "label": "1"
+        },
+        {
+          "target": ".dropdown-menu.show >> text=Servicios",
+          "label": "2",
+          "arrow": "right"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        ".dropdown-menu.show"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "02-cabecera-indicadores-y-graficos",
+      "url": "ReportServicioAT",
+      "highlight": [
+        {
+          "target": "select[name=\"idempresa\"]",
+          "label": "1"
+        },
+        {
+          "target": ".border-left-warning",
+          "label": "2"
+        },
+        {
+          "target": ".border-left-primary",
+          "label": "3"
+        },
+        {
+          "target": ".border-left-info",
+          "label": "4"
+        },
+        {
+          "target": ".border-left-success",
+          "label": "5"
+        },
+        {
+          "target": "#chartAmountByMonth",
+          "label": "6"
+        },
+        {
+          "target": "#chartAmountByYear",
+          "label": "7"
+        }
+      ],
+      "clip": [
+        "h1",
+        "#chartAmountByMonth",
+        "#chartAmountByYear"
+      ],
+      "margin": 24
+    },
+    {
+      "name": "03-tabla-por-estado",
+      "url": "ReportServicioAT",
+      "highlight": [
+        {
+          "target": "table.table-hover thead th:nth-child(1)",
+          "label": "1"
+        },
+        {
+          "target": "table.table-hover thead th:nth-child(2)",
+          "label": "2"
+        },
+        {
+          "target": "table.table-hover thead th:nth-child(3)",
+          "label": "3"
+        },
+        {
+          "target": "table.table-hover thead th:nth-child(4)",
+          "label": "4"
+        }
+      ],
+      "clip": [
+        "table.table-hover"
+      ],
+      "margin": 24
+    },
+    {
+      "name": "04-desgloses",
+      "url": "ReportServicioAT",
+      "steps": [
+        {
+          "eval": "if (typeof Chart !== 'undefined') { Object.values(Chart.instances).forEach(function(c){ if (c.canvas.id === 'chartByClient') { c.options.legend.display = false; c.update(); } }); 'ok' } else { 'sin Chart' }"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "a[href=\"#collapseNick\"]"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#chartByNick",
+          "label": "1"
+        },
+        {
+          "target": "#chartByAgent",
+          "label": "2"
+        },
+        {
+          "target": "#chartByAssigned",
+          "label": "3"
+        },
+        {
+          "target": "#chartByClient",
+          "label": "4"
+        },
+        {
+          "target": "a[href=\"#collapseNick\"]",
+          "label": "5"
+        }
+      ],
+      "clip": [
+        "#chartByNick",
+        "#collapseNick",
+        "#chartByClient"
+      ],
+      "margin": 28
+    }
+  ]
+}

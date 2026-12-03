@@ -1,0 +1,458 @@
+{
+    "User": {
+        "configuracion.md": {
+            "title": "Configuración de Servicios",
+            "title_short": "Configuración de servicios",
+            "permalink": "configuracion-de-servicios",
+            "ordernum": 10,
+            "imageurl": "Doc/Assets/configuracion/02-ajustes-generales.png",
+            "icon": "fa-solid fa-gear",
+            "color": "primary",
+            "keywords": "configuración servicios,patrón código servicio,longitud número,acción nuevos trabajos,servicio sin máquina,stock,imprimir PDF,ticket,generar documento,grupo Servicios,permisos",
+            "controllers": "AdminServicios,EditRole",
+            "visibility": true,
+            "idpublication": 1981,
+            "assets": {
+                "Assets/configuracion/01-menu-administrador-servicios.png": {
+                    "url": "/MyFiles/2026/12/9273_forja_u3ulbywib6_01_menu_administrador_servicios.png?myft=241fe4ead60bf80a7dc55fbc85fb1136453cebc8a9a4175f9734d6f8be6cfce0",
+                    "sha256": "645aff87e4ac35e31fcf9bc418396b14171044a25362ca281b3a02d31fc6247e"
+                },
+                "Assets/configuracion/02-ajustes-generales.png": {
+                    "url": "/MyFiles/2026/12/9274_forja_gw4h0wnylf_02_ajustes_generales.png?myft=250c1bba17a8e03a0cab4780524bfab58851dded0fb19ed4eceaf06ba7b6f4a1",
+                    "sha256": "937f2f17b4b85581d89abab66462b0ad38de6d62751990f46f2d7215456e4937"
+                },
+                "Assets/configuracion/03-imprimir-pdf.png": {
+                    "url": "/MyFiles/2026/12/9275_forja_pbnucxqcjp_03_imprimir_pdf.png?myft=a7ab1f34160d936eb38d3d3ebd48a32f9f2efdf287bb6b4dddc2ee47d07ee957",
+                    "sha256": "0a6172054ab2ed5b6deeda71395c7fd009b5fedd35ee4fc3d8c17e4ab23b1d34"
+                },
+                "Assets/configuracion/04-imprimir-ticket.png": {
+                    "url": "/MyFiles/2026/12/9276_forja_ei2urbin7e_04_imprimir_ticket.png?myft=311793833e918357bc5db36cd323697000dbe6bdc7e3b1dc650f47830b8c3b94",
+                    "sha256": "67048dd1044bc17c23cf5e06a838166e0abf4aae987153f39b8cf8b51cf8acd6"
+                },
+                "Assets/configuracion/05-generar-documento.png": {
+                    "url": "/MyFiles/2026/12/9277_forja_dql1kgbakz_05_generar_documento.png?myft=2db1f4be7ae127398eba0b8a3da542349e138118d37e5001ee5a6547c71aa6d4",
+                    "sha256": "f771fe60023c2482f8ccc0c71d7aafb74842834a430ee2bb0bb76687abc9513c"
+                },
+                "Assets/configuracion/06-grupo-servicios.png": {
+                    "url": "/MyFiles/2026/12/9278_forja_rtxxrze4na_06_grupo_servicios.png?myft=4d8e7a6286c85bef48188975d2cf3830ddd03c7d8c02a65203822dbe7ab291c1",
+                    "sha256": "ee06c77c1984a48e214780369b4e2750ce9bd6dcc90200165ce3e8865dae090b"
+                }
+            }
+        },
+        "crear-servicio.md": {
+            "title": "Cómo hacer una orden de servicio",
+            "title_short": "Crear servicio",
+            "permalink": "como-hacer-una-orden-de-servicio",
+            "ordernum": 20,
+            "imageurl": "Doc/Assets/crear-servicio/07-ficha-servicio.png",
+            "icon": "fa-solid fa-headset",
+            "color": "primary",
+            "keywords": "servicio,orden de servicio,nuevo servicio,SAT,asistente,copiar servicio,cerrar servicio,estado,almacén,cliente,máquina",
+            "controllers": "NewServicioAT,EditServicioAT,ListServicioAT,CopyModel",
+            "visibility": true,
+            "idpublication": 1194,
+            "assets": {
+                "Assets/crear-servicio/01-listado-servicios-nuevo.png": {
+                    "url": "/MyFiles/2026/12/9279_forja_lcwonhw80i_01_listado_servicios_nuevo.png?myft=3fb977336081ef14227a8ece28166c14f073de553ce297376a6ee5ef7fa54718",
+                    "sha256": "3daf77b2d352fbb5175a931171ea2e9e2c52e2068aab57154469b5911f158841"
+                },
+                "Assets/crear-servicio/02-asistente-almacen.png": {
+                    "url": "/MyFiles/2026/12/9280_forja_wm0s2sc4wf_02_asistente_almacen.png?myft=e7f032097951586c5bb633bba60f6cca87e4ce0f84c2604501095b0d9ef865b8",
+                    "sha256": "fe1fb3ecce76b33eba3f9ccff16e7ac629b2a94da7fffcc2ed0a3bd366e5048a"
+                },
+                "Assets/crear-servicio/03-asistente-cliente.png": {
+                    "url": "/MyFiles/2026/12/9281_forja_9aog0okwsr_03_asistente_cliente.png?myft=4dfe3162371c421d4f22a403a84bf1c1ec8e8003b4c8f2b365d5dc1f5fe69864",
+                    "sha256": "5004f893f76b66db6aca072c17141d71b4f0c3f25d022d17078dcf88d31a929e"
+                },
+                "Assets/crear-servicio/04-asistente-nuevo-cliente.png": {
+                    "url": "/MyFiles/2026/12/9282_forja_ookbobh3cc_04_asistente_nuevo_cliente.png?myft=7b5463e6c0dea40fc1d641c160d1b24c507861a91b3ae5c06b7f09ed3d2a8e89",
+                    "sha256": "e6b890258ed430b5fd86e1019a9e57453a0c99101da5497410afd8107bf72325"
+                },
+                "Assets/crear-servicio/05-asistente-maquinas.png": {
+                    "url": "/MyFiles/2026/12/9283_forja_yw2jxb2fzw_05_asistente_maquinas.png?myft=834718820165f6fe717c9f894ffd35c431e47d895e06832f0acc047f3b31345f",
+                    "sha256": "763acfb224661bd0a38cc9947a6ab77a11d9173ebedd316954b011699ebfbb43"
+                },
+                "Assets/crear-servicio/06-asistente-nueva-maquina.png": {
+                    "url": "/MyFiles/2026/12/9284_forja_oprjfzkdra_06_asistente_nueva_maquina.png?myft=ccc7a7121d9310cf8b676ad6599d4890275f161a8cb833a7718fc3ec16ff8b69",
+                    "sha256": "dbf1a5081e8c54590ada80d85d9d8dbdc52669cec1e60f47081c79391ad02913"
+                },
+                "Assets/crear-servicio/07-ficha-servicio.png": {
+                    "url": "/MyFiles/2026/12/9285_forja_jtdfh9vuyv_07_ficha_servicio.png?myft=7b8c9dd5c0789f22174d0f31e4d62ef0642afc3220138082e1c9a5f3f1cded8a",
+                    "sha256": "dfb572bd204a94df37583189349dd15ed2c8770f95116d29740628ee8a5d2d3b"
+                },
+                "Assets/crear-servicio/09-columnas-maquinas.png": {
+                    "url": "/MyFiles/2026/12/9286_forja_wberii3snk_09_columnas_maquinas.png?myft=5c5558d90f9d16359fa126e5c0fca4618a9ffe18d277f4a9bed9827b0753b596",
+                    "sha256": "a7538f3d0fb9fad0ab552654759da4337ea27e4dc1c243e0fef89cea3d91a479"
+                },
+                "Assets/crear-servicio/08-pestanas-ficha.png": {
+                    "url": "/MyFiles/2026/12/9287_forja_vxerqyubeb_08_pestanas_ficha.png?myft=3e77b7acc3343f090a13f522f2ab2992aa7ede2df4339bb1a47e26c295140c20",
+                    "sha256": "737ca65a6cfcaa4b37aa3db1c31532d4b1010c1ed616632cdb4b90f54d28ae32"
+                },
+                "Assets/crear-servicio/10-copiar-servicio.png": {
+                    "url": "/MyFiles/2026/12/9288_forja_hriwmknawa_10_copiar_servicio.png?myft=d7f41f3783d4cb30e5f1a89afc742a4fe1e6348d17c781116c5e610a421440d0",
+                    "sha256": "1c9d3d36f59245223867e348a7252bc9e9701863a7505da1a73a3fadb5fa83f5"
+                },
+                "Assets/crear-servicio/11-servicio-cerrado.png": {
+                    "url": "/MyFiles/2026/12/9289_forja_992afgsjyj_11_servicio_cerrado.png?myft=578ee908dbf35a67bd1094fd6ba5143cb21e3d51094381db95fb40d8a4053f1a",
+                    "sha256": "2c372437f5e8ffbbc3140b6bc7b7afaf742f0f1595973dd0c68d62b5fef7695b"
+                }
+            }
+        },
+        "trabajos-y-facturacion.md": {
+            "title": "Cómo registrar los trabajos y facturar un servicio",
+            "title_short": "Trabajos y facturación",
+            "permalink": "trabajos-y-facturacion",
+            "ordernum": 30,
+            "imageurl": "Doc/Assets/trabajos-y-facturacion/03-grupo-factura-del-trabajo.png",
+            "icon": "fa-solid fa-file-invoice-dollar",
+            "color": "success",
+            "keywords": "trabajos,servicio,facturar servicio,albarán,presupuesto,factura,calcular horas,stock,acción del trabajo",
+            "controllers": "EditServicioAT,ListServicioAT",
+            "visibility": true,
+            "idpublication": 5205,
+            "assets": {
+                "Assets/trabajos-y-facturacion/01-pestana-trabajo.png": {
+                    "url": "/MyFiles/2026/12/9290_forja_a0jiplj2pj_01_pestana_trabajo.png?myft=c74760f7e7c56b76668fb38d4bd016a85a2c64f27e0f06f9235352bbd8587f6a",
+                    "sha256": "079726d6b1cb1d0b711192c036e03945f8ffcc19298bd6bcc5ba955c6d91c836"
+                },
+                "Assets/trabajos-y-facturacion/02-fechas-y-datos-del-trabajo.png": {
+                    "url": "/MyFiles/2026/12/9291_forja_483knkm2fq_02_fechas_y_datos_del_trabajo.png?myft=5626ee4152a7c1bc4bc8a516b922a55cd0eb5aeee53314d9e8263c1d112c87a8",
+                    "sha256": "52da10c65d3233b3ce9b5d0e220f4b47ae66e411763619567db58fbe3c0d413b"
+                },
+                "Assets/trabajos-y-facturacion/03-grupo-factura-del-trabajo.png": {
+                    "url": "/MyFiles/2026/12/9292_forja_p7qy9h8klz_03_grupo_factura_del_trabajo.png?myft=47f22d343e5f9f8d4ae596431a2891a57eabd0be8bffcb64c128022ac2362e37",
+                    "sha256": "6cc500f8cf84da08764b82b2b706bf4fff357faa97ed044d201b4df04968d72a"
+                },
+                "Assets/trabajos-y-facturacion/04-calcular-horas.png": {
+                    "url": "/MyFiles/2026/12/9293_forja_men7ctmz7o_04_calcular_horas.png?myft=51332f343480404d2a9a0ff3ff90e7ded40b89545763bece87cfda4a146cebdc",
+                    "sha256": "a672906a5c44a13a0068781189fa324c5fc5e4d76a66caec6bb33c4d6ceaade8"
+                },
+                "Assets/trabajos-y-facturacion/05-pestana-presupuestos.png": {
+                    "url": "/MyFiles/2026/12/9294_forja_ipymwdfnim_05_pestana_presupuestos.png?myft=8d6b49b777999dfedbfc22cc3a43db20d3696ce5aaefe40928327def73d7c0fc",
+                    "sha256": "6518e09dfd3e81216b9954321dd611419f9c5012177d60a22f78fffbba406aee"
+                },
+                "Assets/trabajos-y-facturacion/06-confirmar-presupuesto.png": {
+                    "url": "/MyFiles/2026/12/9295_forja_enp9lqgecc_06_confirmar_presupuesto.png?myft=ba7a29d1c497274784bc6ab55671f2bd5303625090b77ac4dfaf1e2e6ce3a033",
+                    "sha256": "780783ce115cc40f37f086ff2366c4498113955660b4bf34c555514014298700"
+                },
+                "Assets/trabajos-y-facturacion/07-presupuesto-generado.png": {
+                    "url": "/MyFiles/2026/12/9296_forja_bgrmuvmefv_07_presupuesto_generado.png?myft=1ac9f4ca40994b47deb75567d1bb839231921cc2b132a9628d82e87627b22fd2",
+                    "sha256": "052955966ff6066dbf055853423cec75d58c8b982548a95fda2a4944d41a80e0"
+                },
+                "Assets/trabajos-y-facturacion/08-albaran-generado.png": {
+                    "url": "/MyFiles/2026/12/9297_forja_vwee70tecq_08_albaran_generado.png?myft=7404d82694f466437434b8a63f2758e1eefcdc5850a1843d9481f7ec8964057b",
+                    "sha256": "f20de6d3af3600ddf43f3382189202d7daf80b7f37a06ce83352ecb618ee2ae7"
+                },
+                "Assets/trabajos-y-facturacion/09-factura-generada.png": {
+                    "url": "/MyFiles/2026/12/9298_forja_0gmdhxsame_09_factura_generada.png?myft=9dbcc28a614ba4f7d1a335255eaf40640b8bf2b07730e6157b22cbf1365371e1",
+                    "sha256": "91c8d2ea77a7d76bad17ea27dbc959410822e8df1bee867e671442dc74dc97b5"
+                },
+                "Assets/trabajos-y-facturacion/12-sin-trabajos-que-incluir.png": {
+                    "url": "/MyFiles/2026/12/9299_forja_5tgojct2bv_12_sin_trabajos_que_incluir.png?myft=0e437c5d2fa1a80a6d29e9f1261f981c26eed4daac9ca7e9d85acc39adf52aa8",
+                    "sha256": "0fc470f58e2af967b2a0bc42626b986c5130ceefc771cb11ac7985b5fc0b8c70"
+                },
+                "Assets/trabajos-y-facturacion/10-lineas-del-albaran.png": {
+                    "url": "/MyFiles/2026/12/9300_forja_r53uziervv_10_lineas_del_albaran.png?myft=88acd1ee39bb1c072e61f2ed65ad2698d699c3eddb6c2c6c5da9bdf40f3fa1ff",
+                    "sha256": "d61d34790187890c533a3597d72b5687ecf510bbd1042089e9608d2fd3df90cf"
+                },
+                "Assets/trabajos-y-facturacion/11-configuracion-generar-documento.png": {
+                    "url": "/MyFiles/2026/12/9301_forja_xh7lm9ldva_11_configuracion_generar_documento.png?myft=661da996f3403b7cfbeb5ebd9926fa8d6e7083db3a449a18d46708bd283b1a09",
+                    "sha256": "59a3d02c6de8f28f533c44f6532fa7a914305bf1275f0259768a7ed867bd8de2"
+                },
+                "Assets/trabajos-y-facturacion/13-servicio-cerrado-trabajos.png": {
+                    "url": "/MyFiles/2026/12/9302_forja_ytyag3vsnn_13_servicio_cerrado_trabajos.png?myft=d542f44f6ec5e160e6c23ae05be0692abcf036a821efbba34909f704e6decf12",
+                    "sha256": "429974fbf363270c2a424ba60855ec84da06db9930f2cacc411372e6c9e3696a"
+                },
+                "Assets/trabajos-y-facturacion/14-servicio-cerrado-aviso.png": {
+                    "url": "/MyFiles/2026/12/9303_forja_iyqlueocye_14_servicio_cerrado_aviso.png?myft=b10cc88f26ee62077090015c75fc2ad7d452bbeab858cfcef5f1d63ba94e227d",
+                    "sha256": "adaa2d2fee6e986dcf99711d9c6db8ad56e4bea0c4e12ac82124be3f90685810"
+                }
+            }
+        },
+        "maquinas.md": {
+            "title": "Gestión de máquinas en los servicios",
+            "title_short": "Gestión de máquinas",
+            "permalink": "gestion-de-maquinas-en-los-servicios",
+            "ordernum": 40,
+            "imageurl": "Doc/Assets/maquinas/04-ficha-maquina.png",
+            "icon": "fa-solid fa-laptop-medical",
+            "color": "info",
+            "keywords": "máquina,máquinas,número de serie,equipo,activa,inactiva,fabricante,referencia,servicio,cliente",
+            "controllers": "EditMaquinaAT,ListServicioAT,EditCliente,NewServicioAT",
+            "visibility": true,
+            "idpublication": 1982,
+            "assets": {
+                "Assets/maquinas/01-listado-maquinas.png": {
+                    "url": "/MyFiles/2026/12/9304_forja_1ehw2jyh5z_01_listado_maquinas.png?myft=aa7ba79fd26fdb116f25cf10b3114a777a739f3e57f3e205c5f1e047f6594dca",
+                    "sha256": "fe0d1ad11d5627466158a18ab612e233ecb1b3fac4097f1b3759ffd35f59cfcb"
+                },
+                "Assets/maquinas/02-filtros-maquinas.png": {
+                    "url": "/MyFiles/2026/12/9305_forja_lnnnentx8q_02_filtros_maquinas.png?myft=6d4276fe7c7c2300fbad3bb4a7439fde6f1aa155d42dbff3b5cd4d3ad1914935",
+                    "sha256": "885e46740228b27b244a38f6900ceb2b0f7ecf6a672083fdb7e8527a7884a38b"
+                },
+                "Assets/maquinas/04-ficha-maquina.png": {
+                    "url": "/MyFiles/2026/12/9306_forja_bmtuwn22vw_04_ficha_maquina.png?myft=e9c9fd051b4c3db5c65dcbda2dd9ce9473e6a39844e1e77518f559c2421f8b00",
+                    "sha256": "8d0f4893ee785438b0a63b36a7eac1e402900bfe584705b375ab57aaddb6be99"
+                },
+                "Assets/maquinas/06-asistente-maquinas-activas.png": {
+                    "url": "/MyFiles/2026/12/9307_forja_j6rg43wkal_06_asistente_maquinas_activas.png?myft=2164abfcc7e9f7537c6c379c0ca297cfda06f13ba616d2ec0deb26aacfb57cd0",
+                    "sha256": "777fde8aa910e75c95f628fac96d221ee6ba3a67c78b1910ac5d318d3c8d0e17"
+                },
+                "Assets/maquinas/07-asistente-nueva-maquina.png": {
+                    "url": "/MyFiles/2026/12/9308_forja_mi7ltp6mlc_07_asistente_nueva_maquina.png?myft=69c532c6165a8218cc0c40c9da00919de2eca90ecd874f9786deb10b6579804a",
+                    "sha256": "dbf1a5081e8c54590ada80d85d9d8dbdc52669cec1e60f47081c79391ad02913"
+                },
+                "Assets/maquinas/03-maquinas-inactivas.png": {
+                    "url": "/MyFiles/2026/12/9309_forja_vlem0gogjb_03_maquinas_inactivas.png?myft=601ee3877c61dad2464b1dc4125259ca8fbbd0e1912a32228e8a0fc226dc7e5b",
+                    "sha256": "7c748b9e3ab897e32996dea70b16340a6d8bda3a8185c9a54cbbc207537c7a86"
+                },
+                "Assets/maquinas/05-maquinas-en-cliente.png": {
+                    "url": "/MyFiles/2026/12/9310_forja_j0kjmvau9d_05_maquinas_en_cliente.png?myft=44a3e0c21d75ca19b3f6ce513f91711c44c1f92a98ce44164d9fa7162d3de414",
+                    "sha256": "a8b521384b6070cf4168ab9d9523a2b1b94f519ae526b56d565a13dc13aa0242"
+                }
+            }
+        },
+        "estados-prioridades-tipos.md": {
+            "title": "Los estados de servicios, prioridades y tipos",
+            "title_short": "Los estados, prioridades y tipos",
+            "permalink": "los-estados-de-servicios",
+            "ordernum": 50,
+            "imageurl": "Doc/Assets/estados-prioridades-tipos/01-pestana-estados.png",
+            "icon": "fa-solid fa-tags",
+            "color": "info",
+            "keywords": "estados servicios,prioridades,tipos de servicio,editable,servicio cerrado,estado por defecto,asignado,notificar",
+            "controllers": "AdminServicios",
+            "visibility": true,
+            "idpublication": 2699,
+            "assets": {
+                "Assets/estados-prioridades-tipos/01-pestana-estados.png": {
+                    "url": "/MyFiles/2026/12/9311_forja_odaozrpbyu_01_pestana_estados.png?myft=f9c4d3df22540d4ea8853c8e5fd02606a410387551c3f87d03319f7d1323fd8a",
+                    "sha256": "521d46a3cbabbd80ebc1d05e7d3cb3c666614e6d1036330f4865fbd8452bfde8"
+                },
+                "Assets/estados-prioridades-tipos/06-listado-cerrados.png": {
+                    "url": "/MyFiles/2026/12/9312_forja_9vtmpmjpgl_06_listado_cerrados.png?myft=2484eecadf5ad7b2e6ceec58cb548d1628de01baad32e3a8b0982cb1fdc1dfb6",
+                    "sha256": "be8e5cec63aba137a0afccbd8bab29e965c328b16d163de28c1bc9f22f1b5ac9"
+                },
+                "Assets/estados-prioridades-tipos/04-servicio-cerrado.png": {
+                    "url": "/MyFiles/2026/12/9313_forja_fjlpdqaqus_04_servicio_cerrado.png?myft=137d52ac957ab1af49fe9d75c9891d74d093149d8c0a2d89b2f21fb2380eb603",
+                    "sha256": "a63292cf397e9fa962765c40b62ac8ce7ba9f1a5d3e0013db09e0a638db69753"
+                },
+                "Assets/estados-prioridades-tipos/05-trabajo-servicio-cerrado.png": {
+                    "url": "/MyFiles/2026/12/9314_forja_njfe9qgrrm_05_trabajo_servicio_cerrado.png?myft=23ba3b1339b0c06ed06944d616a4c4e1c2d104b6306ededf3425e7f78668d672",
+                    "sha256": "eda1e170cf43a2ab1e79c542a59f66f049470ec9d8636d417d41d0236719e891"
+                },
+                "Assets/estados-prioridades-tipos/02-pestana-prioridad.png": {
+                    "url": "/MyFiles/2026/12/9315_forja_gslcfuk2h8_02_pestana_prioridad.png?myft=cd3c0e6871b861b69c429b68f833960645e8ccec50968a791955e507394aee0d",
+                    "sha256": "ed67c5dcf6a82f585da8e6ec176ab46d36549ea23f9fa9154310014d1054093d"
+                },
+                "Assets/estados-prioridades-tipos/03-pestana-tipo.png": {
+                    "url": "/MyFiles/2026/12/9316_forja_9csw0qkmt7_03_pestana_tipo.png?myft=1f2fe34d2fbfa30da4e7b4fd6f488b430b268f587bd3183e9f9daa3d21d02f04",
+                    "sha256": "e0cabe1d7a11593fb048a2f7d3498e0ef0aae4c25a53af46c857b3d8d2b17d73"
+                }
+            }
+        },
+        "categorias-y-checks.md": {
+            "title": "Categorías y checks de servicios",
+            "title_short": "Categorías y checks de servicios",
+            "permalink": "categorias-y-checks-de-servicios",
+            "ordernum": 60,
+            "imageurl": "Doc/Assets/categorias-y-checks/04-servicio-verificaciones.png",
+            "icon": "fa-solid fa-list-check",
+            "color": "success",
+            "keywords": "categoría,categorías,checks,verificaciones,comprobaciones,lista de tareas,servicio,comprobado,completado",
+            "controllers": "AdminServicios,EditCategoriaAT,EditServicioAT",
+            "visibility": true,
+            "idpublication": 2700,
+            "assets": {
+                "Assets/categorias-y-checks/01-categorias-administrador.png": {
+                    "url": "/MyFiles/2026/12/9317_forja_zemcvh3rjl_01_categorias_administrador.png?myft=86e297167eba56e80e9353b8ade3887b22b34b879d2ef450c32ca6951ed7e490",
+                    "sha256": "126fba1ed060170efe684d9e35b14e441babfd207c0107763cfb4bc8078c9c97"
+                },
+                "Assets/categorias-y-checks/02-categoria-y-checks.png": {
+                    "url": "/MyFiles/2026/12/9318_forja_76l6pyvhye_02_categoria_y_checks.png?myft=d89b32ddb2a9f996b2f6d596df3915b5d37623e0748720b7d1faa39e07907970",
+                    "sha256": "50287bebc705e7b713aabc1510fe80ed449400c677afa6e0953541740d8bfd7e"
+                },
+                "Assets/categorias-y-checks/03-servicio-categorias.png": {
+                    "url": "/MyFiles/2026/12/9319_forja_u1iyeb9nwi_03_servicio_categorias.png?myft=943a9c5a21aa780e8a7dc420335cff05094d3ba7273046a00d1342d8d2a7b030",
+                    "sha256": "9931b7b1736e42fac56ae828224bbc2d9b1d9c5ae70930581b12047572a11dab"
+                },
+                "Assets/categorias-y-checks/04-servicio-verificaciones.png": {
+                    "url": "/MyFiles/2026/12/9320_forja_jhfsdhcujc_04_servicio_verificaciones.png?myft=e9ec416f76d8a58a8d5d985179226944ecd4d45d02e79e0453e5c58fe172dc1a",
+                    "sha256": "2024450ceb982209461304e929f255d2c00a7afb1b9be6f1cecf16deec73d3a0"
+                }
+            }
+        },
+        "notificaciones.md": {
+            "title": "Notificaciones de servicios",
+            "title_short": "Notificaciones",
+            "permalink": "notificaciones-de-servicios",
+            "ordernum": 70,
+            "imageurl": "Doc/Assets/notificaciones/02-editar-notificacion.png",
+            "icon": "fa-solid fa-bell",
+            "color": "warning",
+            "keywords": "notificaciones servicios,email,aviso cliente,cambio de estado,new-service-status,plantilla correo",
+            "controllers": "ConfigEmail,EditEmailNotification",
+            "visibility": true,
+            "idpublication": 2701,
+            "assets": {
+                "Assets/notificaciones/01-lista-notificaciones.png": {
+                    "url": "/MyFiles/2026/12/9321_forja_egqfa9xktj_01_lista_notificaciones.png?myft=2d4bcba69a22a88486eba61ca03c3e7f35635f2fb2d659f9d80503f724713563",
+                    "sha256": "2323e78b523aa6850b87869367240da3b32eab04d0df491fe5344a57e37332b4"
+                },
+                "Assets/notificaciones/02-editar-notificacion.png": {
+                    "url": "/MyFiles/2026/12/9322_forja_jriqy1t9qd_02_editar_notificacion.png?myft=ccc1f13d805eb21e327321a3b12958700ec129c0086a9b06b11b377298315b29",
+                    "sha256": "a3ac6892f855035da38c693a29974983ce8ea6b2ac7455367171eb4bff3f698b"
+                },
+                "Assets/notificaciones/03-historial-servicio.png": {
+                    "url": "/MyFiles/2026/12/9323_forja_w3wqgtcyff_03_historial_servicio.png?myft=c36cc8c991efda86daa0231ac056c53fbd4a50fc82f8042275c679249ec80dee",
+                    "sha256": "d47681223ee11c2a5b0687d9b66146c188c75978efad7f33bb1e41c6ab52b7ec"
+                }
+            }
+        },
+        "cronjobs.md": {
+            "title": "Cronjobs de Servicios",
+            "title_short": "Cronjobs",
+            "permalink": "cronjobs-de-servicios",
+            "ordernum": 80,
+            "imageurl": "Doc/Assets/cronjobs/01-lista-crons.png",
+            "icon": "fa-solid fa-clock",
+            "color": "secondary",
+            "keywords": "servicios cron cronjob,send-service-notification,aviso servicio,new-start-service",
+            "controllers": "ListLogMessage",
+            "visibility": true,
+            "idpublication": 4672,
+            "assets": {
+                "Assets/cronjobs/01-lista-crons.png": {
+                    "url": "/MyFiles/2026/12/9324_forja_zdiuwtaf5g_01_lista_crons.png?myft=e2049728779afc0c5c4e0fd16d65abc75aa4249982305d89e18f12339fa1293e",
+                    "sha256": "87e6a24ef1dbfd4a7ac4610609433625f15768697af4a88b51c5f98b4eb85c51"
+                }
+            }
+        },
+        "imprimir-y-enviar.md": {
+            "title": "Cómo imprimir y enviar un servicio",
+            "title_short": "Imprimir y enviar",
+            "permalink": "imprimir-y-enviar-un-servicio",
+            "ordernum": 90,
+            "imageurl": "Doc/Assets/imprimir-y-enviar/01-menu-imprimir.png",
+            "icon": "fa-solid fa-print",
+            "color": "info",
+            "keywords": "imprimir servicio,PDF,email,correo,ticket,orden de trabajo,impresión",
+            "controllers": "EditServicioAT,AdminServicios",
+            "visibility": true,
+            "idpublication": 5206,
+            "assets": {
+                "Assets/imprimir-y-enviar/01-menu-imprimir.png": {
+                    "url": "/MyFiles/2026/12/9325_forja_odntptnhx8_01_menu_imprimir.png?myft=7bb591a04c6aaf33dbcac6ece9fa65c0f75b5143f54d427af764397a994dde54",
+                    "sha256": "c08017b2ff800f483c35c4a993183130a3fd25cec80af1a17fbe13d304718b62"
+                },
+                "Assets/imprimir-y-enviar/02-enviar-correo.png": {
+                    "url": "/MyFiles/2026/12/9326_forja_2f9mk4fd3h_02_enviar_correo.png?myft=e6363704026ae72c4dd03f37be139cf634352279b1329f7f50d4ba15bd6b213d",
+                    "sha256": "29e04a458fd8932efb0c65e74603aa95f9b58ec51da93f1979a59c9aa03b87ad"
+                },
+                "Assets/imprimir-y-enviar/03-configuracion-pdf.png": {
+                    "url": "/MyFiles/2026/12/9327_forja_htrti3npgm_03_configuracion_pdf.png?myft=e8908e478f0a4d6284f28b05fc2cc178694634115f226df8338822636df6c519",
+                    "sha256": "2ec873d728f90d90b3f003f3d9717684abaabda9674d3e841cefd6e521f0d389"
+                }
+            }
+        },
+        "informe-de-servicios.md": {
+            "title": "Informe de servicios",
+            "title_short": "Informe de servicios",
+            "permalink": "informe-de-servicios",
+            "ordernum": 100,
+            "imageurl": "Doc/Assets/informe-de-servicios/02-cabecera-indicadores-y-graficos.png",
+            "icon": "fa-solid fa-chart-pie",
+            "color": "info",
+            "keywords": "informe de servicios,estadísticas de servicios,servicios abiertos,servicios por estado,servicios por cliente,servicios por agente,informes",
+            "controllers": "ReportServicioAT",
+            "visibility": true,
+            "idpublication": 5207,
+            "assets": {
+                "Assets/informe-de-servicios/01-menu-informes-servicios.png": {
+                    "url": "/MyFiles/2026/12/9328_forja_mnpdeovvn4_01_menu_informes_servicios.png?myft=61eae8f9db8e8481b91b90097cc91bf02be7a23d080e1fd1603a63741a068c02",
+                    "sha256": "c2a0846b7d1fc96d3c7fb8ff6b362aec6ebc4842ad2173606def8ca5a3d564a4"
+                },
+                "Assets/informe-de-servicios/02-cabecera-indicadores-y-graficos.png": {
+                    "url": "/MyFiles/2026/12/9329_forja_e5vhgaap9k_02_cabecera_indicadores_y_graficos.png?myft=0c97de813082aa24e4be29931725d20b90a91740c2db6c49d2108b791b184ade",
+                    "sha256": "3f352f6ffbd00b010057731bafcb5c40e30dcacbedb865e2207167b4b47798b0"
+                },
+                "Assets/informe-de-servicios/03-tabla-por-estado.png": {
+                    "url": "/MyFiles/2026/12/9330_forja_51gerwhmzj_03_tabla_por_estado.png?myft=67f071337423dec05ee8b3580d66a4cdb1e2d96c3ca0b1b803b8c02771549857",
+                    "sha256": "45a7be8c5ad20e462134feaeec2ce450ee473113529afcfce0336f04cccecbf9"
+                },
+                "Assets/informe-de-servicios/04-desgloses.png": {
+                    "url": "/MyFiles/2026/12/9331_forja_p9tmqzzg98_04_desgloses.png?myft=daa4ccd8133c024c9d0c5f7932a0734cb714032aa7a17047f8cbf7baa90cad59",
+                    "sha256": "1f8df4d211eda3ece6b2987150b86c19bf85e01e74c398809217de790c7dd542"
+                }
+            }
+        },
+        "servicios-en-clientes-y-ventas.md": {
+            "title": "Servicios desde clientes, productos y documentos de venta",
+            "title_short": "Servicios en clientes y ventas",
+            "permalink": "servicios-en-clientes-y-ventas",
+            "ordernum": 110,
+            "imageurl": "Doc/Assets/servicios-en-clientes-y-ventas/01-pestanas-del-cliente.png",
+            "icon": "fa-solid fa-link",
+            "color": "secondary",
+            "keywords": "cliente,servicios del cliente,máquinas del cliente,producto,trabajos del producto,filtro servicio,albarán,factura,presupuesto",
+            "controllers": "EditCliente,EditProducto,ListFacturaCliente,ListAlbaranCliente,ListPresupuestoCliente,ListPedidoCliente",
+            "visibility": true,
+            "idpublication": 5208,
+            "assets": {
+                "Assets/servicios-en-clientes-y-ventas/01-pestanas-del-cliente.png": {
+                    "url": "/MyFiles/2026/12/9332_forja_bnaweekleb_01_pestanas_del_cliente.png?myft=db272d58556c6abb38524b550a12dbad715c7f236b0190c84fc863e87afeac9a",
+                    "sha256": "cef4de63e1d4955a4321f481618cd4b7e5ac5428030b87d032d67d588819b96e"
+                },
+                "Assets/servicios-en-clientes-y-ventas/02-servicios-del-cliente.png": {
+                    "url": "/MyFiles/2026/12/9333_forja_uk0dxxzxir_02_servicios_del_cliente.png?myft=8762870f1e91332571ada513e9fb591d3a82ee042d5eea775e5d0616554ade2d",
+                    "sha256": "29d1c2df005f54140bcd85eafc3cca0341974145c499f1839facd0e41106b5df"
+                },
+                "Assets/servicios-en-clientes-y-ventas/03-maquinas-del-cliente.png": {
+                    "url": "/MyFiles/2026/12/9334_forja_jmdgqb8bb7_03_maquinas_del_cliente.png?myft=4236adc848f356eca8d2c3b838220781b8df411eb410d60f86373a6a3d26f4f8",
+                    "sha256": "91a9c1a5a3eab9435b0381d7f6c17c5e15bd33576b140f5d081e5259ef8439fa"
+                },
+                "Assets/servicios-en-clientes-y-ventas/04-trabajos-del-producto.png": {
+                    "url": "/MyFiles/2026/12/9335_forja_dxxnn3qhld_04_trabajos_del_producto.png?myft=7267f60901804439c63c4582b5825673cd5e30d72dfe219d31445fb90dbaf011",
+                    "sha256": "e35af9ab104635873fd315a1a094f33c1940c9bf571bdab1f4c1163da5fa6253"
+                },
+                "Assets/servicios-en-clientes-y-ventas/05-filtro-servicio-en-facturas.png": {
+                    "url": "/MyFiles/2026/12/9336_forja_vmmlke7m4q_05_filtro_servicio_en_facturas.png?myft=d8902ec71d5053e0042b00d06226e0537cba6e25022f0f97f5d7d0c19fb02e3f",
+                    "sha256": "2ed9f1642590b76dde479c55131bbbac1e4962ad6158c42917cc8206f5bb32df"
+                },
+                "Assets/servicios-en-clientes-y-ventas/06-boton-servicio-en-el-documento.png": {
+                    "url": "/MyFiles/2026/12/9337_forja_tnog0ljrrn_06_boton_servicio_en_el_documento.png?myft=16fb53d964119f6c60613333b5a5b22084fac0a87e1a49ea6dd7b0bbfee7cb2b",
+                    "sha256": "eb95cc3315d7e929eeeca93c5f2951912cf8b7d8afc99cf9b2cce61af2994008"
+                },
+                "Assets/servicios-en-clientes-y-ventas/07-detalle-con-el-servicio.png": {
+                    "url": "/MyFiles/2026/12/9338_forja_m6ylw26jew_07_detalle_con_el_servicio.png?myft=bd4ea8ce34093dcbba33667340cc5d65424ca6ad04f7912be54fc058757028b4",
+                    "sha256": "2931962a3f70b204b785fedbc70928b7b2df2c2d296ba10308e4352860019287"
+                }
+            }
+        }
+    },
+    "Dev": {
+        "api.md": {
+            "title": "Cómo usar la API de Servicios",
+            "title_short": "API de Servicios",
+            "permalink": "api-de-servicios",
+            "ordernum": 10,
+            "icon": "fa-solid fa-plug",
+            "color": "primary",
+            "keywords": "api servicios,generarDocumentoServicioAT,calcularHorasTrabajoAT,servicioates,trabajoates,generar factura desde servicio,clave api,token",
+            "visibility": true,
+            "idpublication": 5209
+        },
+        "extender-servicios.md": {
+            "title": "Cómo extender el plugin Servicios",
+            "title_short": "Extender Servicios",
+            "permalink": "extender-el-plugin-servicios",
+            "ordernum": 20,
+            "icon": "fa-solid fa-puzzle-piece",
+            "color": "secondary",
+            "keywords": "extender servicios,extensión ServicioAT,TrabajoAT,ServiceToInvoice,EditServicioAT,SalesHeaderHTMLMod,StockAvanzado,Init.php",
+            "controllers": "EditServicioAT,NewServicioAT",
+            "visibility": true,
+            "idpublication": 5210
+        }
+    }
+}

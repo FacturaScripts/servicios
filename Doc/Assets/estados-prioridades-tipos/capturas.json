@@ -1,0 +1,172 @@
+{
+ "base_url": "https://fs.localhost/",
+ "login": true,
+ "output_dir": "Doc/Assets/estados-prioridades-tipos",
+ "viewport": {
+  "width": 1280,
+  "height": 900,
+  "scale": 1
+ },
+ "redact": {
+  "replace": {
+   "Daniel Fernández": "Cliente Ejemplo"
+  }
+ },
+ "captures": [
+  {
+   "name": "01-pestana-estados",
+   "url": "AdminServicios?activetab=EditEstadoAT",
+   "highlight": [
+    {
+     "target": "input[name=\"nombre\"]",
+     "nth": 3,
+     "label": "1"
+    },
+    {
+     "target": "select[name=\"color\"]",
+     "nth": 3,
+     "label": "2"
+    },
+    {
+     "target": "text=Editable",
+     "nth": 3,
+     "label": "3"
+    },
+    {
+     "target": "text=Por defecto",
+     "nth": 3,
+     "label": "4"
+    },
+    {
+     "target": "select[name=\"asignado\"]",
+     "nth": 3,
+     "label": "5"
+    },
+    {
+     "target": "text=Notificar al agente",
+     "nth": 3,
+     "label": "6"
+    },
+    {
+     "target": "text=Notificar al asignado",
+     "nth": 3,
+     "label": "7"
+    },
+    {
+     "target": "text=Notificar al cliente",
+     "nth": 3,
+     "label": "8"
+    },
+    {
+     "target": "text=Notificar al usuario",
+     "nth": 3,
+     "label": "9"
+    }
+   ],
+   "margin": 24,
+   "clip": [
+    "#checkbox62"
+   ]
+  },
+  {
+   "name": "02-pestana-prioridad",
+   "url": "AdminServicios?activetab=EditPrioridadAT",
+   "highlight": [
+    {
+     "target": "input[name=\"nombre\"]",
+     "nth": 3,
+     "label": "1"
+    },
+    {
+     "target": "text=Por defecto",
+     "nth": 3,
+     "label": "2"
+    }
+   ],
+   "margin": 36,
+   "clip": [
+    "#EditPrioridadAT",
+    "#EditPrioridadAT-tab"
+   ]
+  },
+  {
+   "name": "03-pestana-tipo",
+   "url": "AdminServicios?activetab=EditTipoAT",
+   "highlight": [
+    {
+     "target": "input[name=\"name\"]",
+     "nth": 0,
+     "label": "1"
+    },
+    {
+     "target": "text=Por defecto",
+     "nth": 0,
+     "label": "2"
+    }
+   ],
+   "margin": 36,
+   "clip": [
+    "#EditTipoAT",
+    "#EditTipoAT-tab"
+   ]
+  },
+  {
+   "name": "04-servicio-cerrado",
+   "url": "EditServicioAT?code=23",
+   "highlight": [
+    {
+     "target": "select[name=\"idestado\"]",
+     "label": "1"
+    },
+    {
+     "target": "textarea[name=\"descripcion\"]",
+     "label": "2"
+    }
+   ],
+   "clip": [
+    "select[name=\"idestado\"]",
+    "textarea[name=\"observaciones\"]",
+    "a[href=\"#EditServicioAT\"]"
+   ]
+  },
+  {
+   "name": "05-trabajo-servicio-cerrado",
+   "url": "EditServicioAT?code=23",
+   "steps": [
+    {
+     "click": "a[href=\"#EditTrabajoAT\"]"
+    }
+   ],
+   "clip": [
+    "a[href=\"#EditServicioAT\"]",
+    "text=Calcular horas",
+    "text=Deshacer"
+   ],
+   "highlight": []
+  },
+  {
+   "name": "06-listado-cerrados",
+   "url": "ListServicioAT",
+   "steps": [
+    {
+     "click": "text=Cerrado"
+    }
+   ],
+   "clip": [
+    "text=Abiertos",
+    "text=Estado"
+   ],
+   "highlight": [
+    {
+     "target": "text=Cerrado",
+     "nth": 0,
+     "label": "1"
+    },
+    {
+     "target": "text=Completado",
+     "label": "2"
+    }
+   ]
+  }
+ ]
+}
