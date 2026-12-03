@@ -12,7 +12,7 @@ La pantalla tiene cinco pestañas: **General**, **Estados**, **Prioridad**, **Ti
 
 ## 🔢 Código de los servicios
 
-![Ajustes generales: patrón, longitud del número, acción para nuevos trabajos, servicios sin máquina y control de stock](../Assets/configuracion/02-ajustes-generales.png)
+![Ajustes generales: patrón, longitud del número, acción para nuevos trabajos, saltar el paso de máquina y control de stock](../Assets/configuracion/02-ajustes-generales.png)
 
 1. **Patrón**: define cómo se forma el código de cada servicio nuevo. Por defecto es `SER{ANYO}-{NUM}`, que genera códigos como `SER2026-21`.
 2. **Longitud del número**: es el número de cifras al que se rellena con ceros la variable `{0NUM}`. Por defecto es 6 y el mínimo es 1.

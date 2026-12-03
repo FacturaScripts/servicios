@@ -56,7 +56,7 @@
      "label": "3"
     },
     {
-     "target": "text=Permitir nuevo servicio sin máquina",
+     "target": "text=Saltar el paso de máquina al crear servicios",
      "label": "4"
     },
     {
