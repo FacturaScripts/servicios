@@ -5,7 +5,7 @@ máquinas, acumula trabajos y se factura generando presupuestos, albaranes o fac
 
 ## Cómo es hoy
 
-Versión 4.42, `min_version` 2026.65. En `facturascripts.ini`, `compatible` lista `Proyectos` y `StockAvanzado`, pero
+Versión 4.42, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista `Proyectos` y `StockAvanzado`, pero
 el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Tampoco hay `require`.
 
 | Pieza | Archivos | Qué hace |

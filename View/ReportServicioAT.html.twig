@@ -449,7 +449,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('node_modules/chart.js/dist/Chart.min.js') }}"></script>
+    <script src="{{ asset('node_modules/chart.js/dist/chart.umd.min.js') }}"></script>
     <script>
         var monthData = {{ fsc.servicesByMonth    | json_encode | raw }};
         var yearData = {{ fsc.servicesByYear     | json_encode | raw }};
@@ -513,13 +513,17 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            fontSize: 12
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 12
+                                }
+                            }
                         }
-                    },
-                    cutoutPercentage: 60
+                    }
                 }
             });
         }
@@ -549,16 +553,14 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [
-                            {
-                                ticks: {
-                                    beginAtZero: true
-                                }
-                            }
-                        ]
+                        y: {
+                            beginAtZero: true
+                        }
                     },
-                    legend: {
-                        display: false
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
                     }
                 }
             });
@@ -579,16 +581,14 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [
-                            {
-                                ticks: {
-                                    beginAtZero: true
-                                }
-                            }
-                        ]
+                        y: {
+                            beginAtZero: true
+                        }
                     },
-                    legend: {
-                        display: false
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
                     }
                 }
             });
