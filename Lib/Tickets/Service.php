@@ -182,6 +182,10 @@ class Service extends BaseTicket
                 static::$escpos->text(static::sanitize(Tools::trans('price') . ': ' . Tools::money($work->precio)) . "\n");
             }
 
+            if (Tools::settings('servicios', 'print_ticket_work_hours', false)) {
+                static::$escpos->text(static::sanitize(Tools::trans('hours') . ': ' . Tools::number($work->calculateHours())) . "\n");
+            }
+
             static::$escpos->text("\n");
         }
     }

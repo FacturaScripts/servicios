@@ -69,6 +69,9 @@
             <column name="print-works-price" order="220">
                 <widget type="checkbox" fieldname="print_pdf_work_price"/>
             </column>
+            <column name="print-works-hours" order="230">
+                <widget type="checkbox" fieldname="print_pdf_work_hours"/>
+            </column>
         </group>
         <group name="print-ticket" title="print-ticket" description="print-ticket-desc" icon="fa-solid fa-receipt" numcolumns="12" valign="bottom">
             <column name="ticket-footer-text" title="ticket-footer-text" numcolumns="12" order="100">
@@ -109,6 +112,9 @@
             </column>
             <column name="print-works-price" order="220">
                 <widget type="checkbox" fieldname="print_ticket_work_price"/>
+            </column>
+            <column name="print-works-hours" order="230">
+                <widget type="checkbox" fieldname="print_ticket_work_hours"/>
             </column>
         </group>
         <group name="generate-document" title="generate-document" description="generate-document-desc" icon="fa-solid fa-file-invoice-dollar" numcolumns="12" valign="bottom">

@@ -72,6 +72,7 @@
     "print-services": "Print services",
     "print-solution": "Print solution",
     "print-ticket-desc": "This setting will only apply to service tickets. It is necessary to have the Tickets plugin installed.",
+    "print-works-hours": "Print job hours",
     "select-customer": "Selecciona un cliente",
     "sendmail-service": "Servicio {code}",
     "sendmail-service-body": "Hola, te enviamos adjunto el servicio {code} del {date}.",
