@@ -69,6 +69,9 @@ class ServicioAT extends ModelClass
     /** @var string Fecha de creación del servicio. */
     public $fecha;
 
+    /** @var string Fecha hasta la que está en garantía la reparación. */
+    public $fechagarantia;
+
     /** @var string Hora de creación del servicio. */
     public $hora;
 

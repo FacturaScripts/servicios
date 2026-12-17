@@ -158,6 +158,10 @@ class PlantillasPDFserviciosExport extends PDFExport
     {
         $excludeFields = ['idmaquina', 'idtipo', 'neto', 'codalmacen', 'idprioridad', 'material', 'descripcion', 'solucion', 'observaciones'];
 
+        if (empty($model->fechagarantia)) {
+            $excludeFields[] = 'fechagarantia';
+        }
+
         if (false === (bool)Tools::settings('servicios', 'print_pdf_agent', false)) {
             $excludeFields[] = 'codagente';
         }
