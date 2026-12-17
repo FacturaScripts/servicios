@@ -14,7 +14,7 @@ defecto: `patron` (`SER{ANYO}-{NUM}`), `longnumero` (6), `workstatus` (1, acció
 | Trabajos y stock | `workstatus`, `disablestockmanagement` |
 | Alta | `new_service_without_machine` (etiqueta «Saltar el paso de máquina al crear servicios») |
 | Documentos generados | `document_machine`, `document_start_date`, `document_end_date`, `document_description`, `document_material`, `document_solution`, `document_observations` |
-| PDF y correo | `print_pdf_agent`, `_assigned`, `_machine_info`, `_description`, `_material`, `_solution`, `_observations`, `_works`, `_work_reference`, `_work_description`, `_work_quantity`, `_work_price`, `_footer_text` |
+| PDF y correo | `print_pdf_agent`, `_assigned`, `_machine_info`, `_description`, `_material`, `_solution`, `_observations`, `_works`, `_work_reference`, `_work_description`, `_work_quantity`, `_work_price`, `_work_hours` (horas de `TrabajoAT::calculateHours()`), `_footer_text` |
 | Ticket | las mismas con prefijo `print_ticket_` |
 
 `AdminServicios` además gestiona estados, prioridades, tipos y categorías. Las categorías respetan el orden elegido

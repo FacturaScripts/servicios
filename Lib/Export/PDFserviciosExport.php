@@ -221,6 +221,10 @@ class PDFserviciosExport extends PDFExport
                 $data[$this->i18n->trans('price')] = Tools::money($work->precio);
             }
 
+            if (Tools::settings('servicios', 'print_pdf_work_hours', false)) {
+                $data[$this->i18n->trans('hours')] = Tools::number($work->calculateHours());
+            }
+
             $result[] = $data;
         }
         return $result;
