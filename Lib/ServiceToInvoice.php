@@ -394,6 +394,10 @@ class ServiceToInvoice
             $newLine->pvpunitario = $work->precio;
         }
 
+        if ($work->dtopor) {
+            $newLine->dtopor = $work->dtopor;
+        }
+
         if ($work->descripcion) {
             $newLine->descripcion = $work->descripcion;
         }

@@ -156,8 +156,13 @@ final class TrabajoAtTest extends TestCase
         $work2->descripcion = 'Test work 2';
         $work2->cantidad = 2;
         $work2->precio = 10;
+        $work2->dtopor = 50;
         $work2->estado = TrabajoAT::STATUS_MAKE_DELIVERY_NOTE;
         $this->assertTrue($work2->save(), 'Error creating TrabajoAT with delivery note');
+
+        // el neto del servicio descuenta el 50 % del segundo trabajo
+        $this->assertTrue($service->load($service->idservicio));
+        $this->assertEquals(25, $service->neto, 'Error applying work discount to service net');
 
         // generamos el albarán
         ServiceToInvoice::clear();
@@ -168,7 +173,7 @@ final class TrabajoAtTest extends TestCase
         $generated = ServiceToInvoice::generated();
         $this->assertCount(1, $generated, 'Error generating delivery note');
         $this->assertEquals($service->codcliente, $generated[0]->codcliente, 'Error generating delivery note');
-        $this->assertEquals(35, $generated[0]->neto, 'Error generating delivery note');
+        $this->assertEquals(25, $generated[0]->neto, 'Error generating delivery note');
 
         // comprobamos las líneas
         $lines = $generated[0]->getLines();
@@ -180,6 +185,7 @@ final class TrabajoAtTest extends TestCase
         $this->assertEquals($work2->descripcion, $lines[1]->descripcion, 'Error generating delivery note');
         $this->assertEquals($work2->cantidad, $lines[1]->cantidad, 'Error generating delivery note');
         $this->assertEquals($work2->precio, $lines[1]->pvpunitario, 'Error generating delivery note');
+        $this->assertEquals($work2->dtopor, $lines[1]->dtopor, 'Error applying work discount');
         $this->assertEquals($work2->idtrabajo, $lines[1]->idtrabajo, 'Error saving idtrabajo in delivery note line');
 
         // eliminamos

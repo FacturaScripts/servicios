@@ -59,7 +59,7 @@
             <column name="reference" titleurl="ListProducto" numcolumns="2" order="100">
                 <widget type="variante" fieldname="referencia"/>
             </column>
-            <column name="description" description="optional-or-product" numcolumns="4" order="110">
+            <column name="description" description="optional-or-product" numcolumns="2" order="110">
                 <widget type="textarea" fieldname="descripcion" rows="1"/>
             </column>
             <column name="quantity" numcolumns="2" order="120">
@@ -67,6 +67,9 @@
             </column>
             <column name="price" description="optional" numcolumns="2" order="130">
                 <widget type="money" fieldname="precio"/>
+            </column>
+            <column name="dto" numcolumns="2" order="135">
+                <widget type="percentage" fieldname="dtopor"/>
             </column>
             <column name="action" numcolumns="2" order="140">
                 <widget type="select" fieldname="estado" translate="true" required="true">
