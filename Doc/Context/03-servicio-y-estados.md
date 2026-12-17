@@ -6,9 +6,11 @@ historial y, según el estado, avisos por correo.
 ## Cómo es hoy
 
 1. **Alta.** `Controller/NewServicioAT.php` es un asistente AJAX (`autocompleteCustomer`, `autocompleteMachine`,
-   `renderCustomerMachines`, `saveNewCustomer`, `saveNewMachine`, `saveNewService`). Los modales de cliente y de
+   `findZipCode`, `renderCustomerMachines`, `saveNewCustomer`, `saveNewMachine`, `saveNewService`). Los modales de cliente y de
    máquina buscan como el modal de clientes de los documentos de venta del core (ver la decisión 0009). Comprueba el permiso `NewServicioAT` y que la máquina esté
-   activa y sea del cliente. Puede crear cliente (avisa de duplicados por CIF/NIF) y máquina al vuelo (el nombre de
+   activa y sea del cliente. Puede crear cliente (avisa de duplicados por CIF/NIF; al escribir el código postal,
+   `findZipCode` devuelve `CodigoPostal::findPlaces()` y `newCustomerZipCode()` rellena ciudad y provincia, copiando
+   el `newCustomerZipCode()` de `Core/View/Tab/SalesDocument.html.twig`) y máquina al vuelo (el nombre de
    la máquina es obligatorio en `MaquinaAT::test()`). Siempre se puede crear un servicio sin máquina (botón «Ninguna
    máquina»); el ajuste `new_service_without_machine` («Saltar el paso de máquina al crear servicios») solo hace que el
    asistente se salte la lista de máquinas. El alta admite `saveNewService` como extensión.

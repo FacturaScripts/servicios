@@ -164,13 +164,16 @@
                             <div class="col">
                                 <div class="mb-3">
                                     {{ trans('zip-code') }}
-                                    <input type="text" name="zip" class="form-control" maxlength="10"/>
+                                    <input type="text" name="zip" id="newCustomerZip" class="form-control"
+                                           maxlength="10" onchange="newCustomerZipCode()"/>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="mb-3">
                                     {{ trans('city') }}
-                                    <input list="cities" name="city" class="form-control" maxlength="100"/>
+                                    <input list="cities" name="city" id="newCustomerCity" class="form-control"
+                                           maxlength="100"/>
+                                    <datalist id="newCustomerZipCities"></datalist>
                                     <datalist id="cities">
                                         {% for city in fsc.codeModel.all('ciudades','ciudad','ciudad',false) %}
                                         <option value="{{ city.code }}">
@@ -183,7 +186,8 @@
                             <div class="col">
                                 <div class="mb-3">
                                     {{ trans('province') }}
-                                    <input list="provinces" name="province" class="form-control" maxlength="100"/>
+                                    <input list="provinces" name="province" id="newCustomerProvince"
+                                           class="form-control" maxlength="100"/>
                                     <datalist id="provinces">
                                         {% for province in fsc.codeModel.all('provincias','provincia','provincia',false) %}
                                         <option value="{{ province.code }}">
@@ -194,7 +198,8 @@
                             <div class="col">
                                 <div class="mb-3">
                                     {{ trans('country') }}
-                                    <select name="country" class="form-select" required>
+                                    <select name="country" id="newCustomerCountry" class="form-select"
+                                            onchange="newCustomerZipCode()" required>
                                         {% for country in fsc.codeModel.all('paises','codpais','nombre',false) %}
                                             {% if country.code == settings('default','codpais') %}
                                                 <option value="{{ country.code }}" selected>
@@ -369,6 +374,75 @@
                 // si no se muestra el modal de clientes
                 showModalCustomer();
             }
+        }
+
+        function newCustomerZipCode() {
+            // busca el código postal y, si está en la lista, rellena la ciudad y la provincia del
+            // nuevo cliente, como el modal de nuevo cliente de los documentos de venta
+            const zipInput = document.getElementById('newCustomerZip');
+            const cityInput = document.getElementById('newCustomerCity');
+            const zipCode = zipInput.value.trim();
+            if (zipCode === '') {
+                // sin código postal, el campo ciudad vuelve a sugerir todas las ciudades
+                cityInput.setAttribute('list', 'cities');
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append('action', 'findZipCode');
+            formData.append('ajax', true);
+            formData.append('codpostal', zipCode);
+            formData.append('codpais', document.getElementById('newCustomerCountry').value);
+
+            fetch('{{ fsc.url() }}' + window.location.search, {
+                method: 'POST',
+                body: formData
+            }).then(function (response) {
+                return response.ok ? response.json() : Promise.reject(response);
+            }).then(function (data) {
+                // si el código ha cambiado mientras tanto, no tocamos nada
+                if (zipInput.value.trim() !== zipCode) {
+                    return;
+                }
+
+                // sin resultados dejamos los campos como están
+                const places = data.places;
+                if (false === Array.isArray(places) || places.length === 0) {
+                    cityInput.setAttribute('list', 'cities');
+                    return;
+                }
+
+                // las ciudades encontradas sustituyen a las sugerencias del campo ciudad
+                const cityList = document.getElementById('newCustomerZipCities');
+                cityList.innerHTML = '';
+                places.forEach(function (place) {
+                    const option = document.createElement('option');
+                    option.value = place.ciudad;
+                    cityList.appendChild(option);
+                });
+                cityInput.setAttribute('list', 'newCustomerZipCities');
+
+                // la provincia solo se rellena si es la misma para todas las ciudades
+                const sameProvince = places.every(function (place) {
+                    return place.provincia === places[0].provincia;
+                });
+                if (sameProvince) {
+                    document.getElementById('newCustomerProvince').value = places[0].provincia;
+                }
+
+                // con una única ciudad la rellenamos; con varias, se elige entre las sugerencias
+                const cityFound = places.some(function (place) {
+                    return place.ciudad === cityInput.value;
+                });
+                if (places.length === 1) {
+                    cityInput.value = places[0].ciudad;
+                } else if (false === cityFound) {
+                    cityInput.value = '';
+                    cityInput.focus();
+                }
+            }).catch(function (error) {
+                console.warn(error);
+            });
         }
 
         function saveCustomer(code) {

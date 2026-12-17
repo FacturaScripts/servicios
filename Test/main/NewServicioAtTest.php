@@ -22,8 +22,11 @@ namespace FacturaScripts\Test\Plugins;
 use FacturaScripts\Core\Base\ControllerPermissions;
 use FacturaScripts\Core\Request;
 use FacturaScripts\Core\Response;
+use FacturaScripts\Dinamic\Model\Ciudad;
 use FacturaScripts\Dinamic\Model\Cliente;
+use FacturaScripts\Dinamic\Model\CodigoPostal;
 use FacturaScripts\Dinamic\Model\Page;
+use FacturaScripts\Dinamic\Model\Provincia;
 use FacturaScripts\Dinamic\Model\User;
 use FacturaScripts\Plugins\Servicios\Controller\NewServicioAT;
 use FacturaScripts\Test\Traits\DefaultSettingsTrait;
@@ -147,6 +150,61 @@ final class NewServicioAtTest extends TestCase
         }
     }
 
+    public function testFindZipCodeReturnsCityAndProvince(): void
+    {
+        $user = $this->getRandomUser();
+        $user->admin = true;
+        $this->assertTrue($user->save());
+
+        // creamos una provincia, una ciudad y un código postal que no exista
+        $province = new Provincia();
+        $province->codpais = 'ESP';
+        $province->provincia = 'Provincia test ' . bin2hex(random_bytes(4));
+        $this->assertTrue($province->save());
+
+        $city = new Ciudad();
+        $city->idprovincia = $province->idprovincia;
+        $city->ciudad = 'Ciudad test ' . bin2hex(random_bytes(4));
+        $this->assertTrue($city->save());
+
+        $zipCode = new CodigoPostal();
+        $zipCode->codpais = 'ESP';
+        $zipCode->idprovincia = $province->idprovincia;
+        $zipCode->idciudad = $city->idciudad;
+        $zipCode->number = 'T' . bin2hex(random_bytes(4));
+        $this->assertTrue($zipCode->save());
+
+        try {
+            // el código postal devuelve su ciudad y su provincia
+            $data = $this->runAction($user, [
+                'action' => 'findZipCode',
+                'codpostal' => $zipCode->number,
+                'codpais' => 'ESP',
+            ]);
+            $this->assertSame(
+                [['ciudad' => $city->ciudad, 'provincia' => $province->provincia]],
+                $data['places'] ?? null
+            );
+
+            // en otro país no hay resultados
+            $data = $this->runAction($user, [
+                'action' => 'findZipCode',
+                'codpostal' => $zipCode->number,
+                'codpais' => 'FRA',
+            ]);
+            $this->assertSame([], $data['places'] ?? null);
+
+            // sin código postal tampoco
+            $data = $this->runAction($user, ['action' => 'findZipCode', 'codpostal' => '']);
+            $this->assertSame([], $data['places'] ?? null);
+        } finally {
+            $this->assertTrue($zipCode->delete());
+            $this->assertTrue($city->delete());
+            $this->assertTrue($province->delete());
+            $this->assertTrue($user->delete());
+        }
+    }
+
     protected function tearDown(): void
     {
         $this->logErrors();
@@ -154,12 +212,14 @@ final class NewServicioAtTest extends TestCase
 
     private function saveNewCustomer(User $user, array $request): array
     {
+        return $this->runAction($user, array_merge(['action' => 'saveNewCustomer'], $request));
+    }
+
+    private function runAction(User $user, array $request): array
+    {
         $controller = new NewServicioAT('NewServicioAT', '/NewServicioAT');
         $controller->request = new Request([
-            'request' => array_merge([
-                'action' => 'saveNewCustomer',
-                'ajax' => true,
-            ], $request),
+            'request' => array_merge(['ajax' => true], $request),
         ]);
 
         $permissions = new ControllerPermissions();

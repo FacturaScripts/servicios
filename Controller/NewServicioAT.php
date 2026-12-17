@@ -26,6 +26,7 @@ use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\CodeModel;
+use FacturaScripts\Dinamic\Model\CodigoPostal;
 use FacturaScripts\Dinamic\Model\MaquinaAT;
 use FacturaScripts\Dinamic\Model\RoleAccess;
 use FacturaScripts\Dinamic\Model\ServicioAT;
@@ -131,6 +132,10 @@ class NewServicioAT extends Controller
 
                 case 'autocompleteMachine':
                     $data = $this->autocompleteMachine();
+                    break;
+
+                case 'findZipCode':
+                    $data = $this->findZipCodeAction();
                     break;
 
                 case 'renderCustomerMachines':
@@ -335,6 +340,21 @@ class NewServicioAT extends Controller
             $this->customerWhere()
         );
         return Cliente::all($where, ['LOWER(nombre)' => 'ASC'], 0, 50);
+    }
+
+    /**
+     * Acción «findZipCode»: ciudades y provincias del código postal recibido en codpostal (y, si
+     * llega, del país recibido en codpais), para rellenar la dirección del nuevo cliente como la
+     * acción find-zip-code de los documentos de venta del core.
+     *
+     * @return array datos para la respuesta JSON.
+     */
+    protected function findZipCodeAction(): array
+    {
+        return ['places' => CodigoPostal::findPlaces(
+            (string)$this->request->queryOrInput('codpostal', ''),
+            (string)$this->request->queryOrInput('codpais', '')
+        )];
     }
 
     /** Devuelve los clientes que ya tienen este cifnif, como 'código - nombre'. */

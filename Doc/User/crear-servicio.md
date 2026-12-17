@@ -21,7 +21,7 @@ Una orden de servicio recoge un trabajo para un cliente: una instalación, una r
 
 ### 🧑 Crear un cliente nuevo al vuelo
 
-En el formulario de **Nuevo cliente** rellena el **Nombre** (obligatorio) (1) y, si quieres, el CIF/NIF, los teléfonos, el email y la dirección. Pulsa **Guardar** (2) y el asistente continúa con ese cliente.
+En el formulario de **Nuevo cliente** rellena el **Nombre** (obligatorio) (1) y, si quieres, el CIF/NIF, los teléfonos, el email y la dirección. Al escribir el **Código postal**, si está en la lista de códigos postales del país elegido, se rellenan solas la **Provincia** y la **Ciudad**; si el código es de varias ciudades, elige una de las que sugiere el campo. Pulsa **Guardar** (2) y el asistente continúa con ese cliente.
 
 ![Asistente: formulario de nuevo cliente con el nombre y Guardar marcados](../Assets/crear-servicio/04-asistente-nuevo-cliente.png)
 
