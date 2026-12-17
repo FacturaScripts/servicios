@@ -72,6 +72,7 @@
     "print-services": "Imprimir servicios",
     "print-solution": "Imprimir solución",
     "print-ticket-desc": "Está configuración solo se aplicará a los tickets de servicio. Necesario tener el plugin Tickets instalado.",
+    "print-works-hours": "Imprimir horas de trabajos",
     "select-customer": "Selecciona un cliente",
     "sendmail-service": "Servicio {code}",
     "sendmail-service-body": "Hola, te enviamos adjunto el servicio {code} del {date}.",
@@ -88,5 +89,6 @@
     "total-services": "Total de servicios",
     "verification": "Verificación",
     "verifications": "Verificaciones",
-    "view-detail": "Ver detalle"
+    "view-detail": "Ver detalle",
+    "warranty-until": "Garantía hasta"
 }
