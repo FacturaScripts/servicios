@@ -68,6 +68,10 @@ class Service extends BaseTicket
 
         static::$escpos->text(static::sanitize(Tools::trans('date') . ': ' . $model->fecha . ' ' . $model->hora) . "\n");
 
+        if ($model->fechagarantia) {
+            static::$escpos->text(static::sanitize(Tools::trans('warranty-until') . ': ' . $model->fechagarantia) . "\n");
+        }
+
         if (Tools::settings('servicios', 'print_ticket_agent', false)) {
             static::$escpos->text(static::sanitize(Tools::trans('agent') . ': ' . $model->getAgent()->nombre) . "\n");
         }

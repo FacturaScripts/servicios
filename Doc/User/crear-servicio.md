@@ -72,6 +72,7 @@ La ficha se abre al terminar el asistente, y también al pulsar un servicio en e
 - **Almacén** (12): el almacén del que salen los materiales. Determina la empresa del servicio.
 - **Prioridad** (13): la urgencia del servicio.
 - **Neto** (14): el importe total de los trabajos. Se calcula solo y no se puede editar.
+- **Garantía hasta**: la fecha hasta la que cubre la garantía de la reparación. Es opcional; si la rellenas, sale en el PDF y en el ticket del servicio.
 
 Los cambios de estado, cliente, agente, asignado y usuario se anotan en la pestaña **Historial** y, según cómo tengas configurados los estados y las notificaciones, avisan por correo (ver [Notificaciones de servicios](notificaciones.md)).
 

@@ -120,6 +120,9 @@
             <column name="net" order="160">
                 <widget type="money" fieldname="neto" readonly="true"/>
             </column>
+            <column name="warranty-until" order="170">
+                <widget type="date" fieldname="fechagarantia"/>
+            </column>
         </group>
     </columns>
 </view>

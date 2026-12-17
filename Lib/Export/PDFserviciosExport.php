@@ -174,6 +174,10 @@ class PDFserviciosExport extends PDFExport
             ['key' => $this->i18n->trans('phone2'), 'value' => ($model->telefono2 ?: $subject->telefono2)],
         ];
 
+        if ($model->fechagarantia) {
+            $data[] = ['key' => $this->i18n->trans('warranty-until'), 'value' => $model->fechagarantia];
+        }
+
         if (Tools::settings('servicios', 'print_pdf_agent', false)) {
             $agent = $model->getAgent();
             $data[] = ['key' => $this->i18n->trans('agent'), 'value' => $agent->nombre];

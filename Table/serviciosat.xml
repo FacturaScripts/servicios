@@ -41,6 +41,10 @@
         <null>NO</null>
     </column>
     <column>
+        <name>fechagarantia</name>
+        <type>date</type>
+    </column>
+    <column>
         <name>hora</name>
         <type>time without time zone</type>
     </column>
