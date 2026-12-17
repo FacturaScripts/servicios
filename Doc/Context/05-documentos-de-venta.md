@@ -31,6 +31,9 @@ desde la ficha o desde la API.
 - `Extension/Controller/EditCliente.php` añade pestañas de servicios y máquinas del cliente; `EditProducto.php`, los
   trabajos que usan el producto.
 - `Extension/Controller/CopyModel.php` copia un servicio con sus trabajos, permitiendo cambiar cliente y textos.
+  El buscador de cliente de `View/CopyServicioAT.html.twig` es el mismo autocompletado que el de
+  `Core/View/CopyModel.html.twig` (pinta cada resultado con `widgetAutocompleteRenderItem()` de `WidgetAutocomplete.js`:
+  nombre a la izquierda y código a la derecha); el script está copiado, así que si el core lo cambia hay que traerlo.
 
 ## Por qué
 
