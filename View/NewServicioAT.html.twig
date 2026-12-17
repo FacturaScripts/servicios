@@ -80,22 +80,17 @@
                                 aria-label="{{ trans('close') }}"></button>
                     </div>
                     <div class="modal-body p-0">
-                        <div class="input-group p-3">
-                            <input type="text" id="findCustomerInput" class="form-control ui-autocomplete-input"
-                                   placeholder="{{ trans('search') }}" autocomplete="off"/>
-                            <button class="btn btn-primary" type="button">
-                                <i class="fa-solid fa-search"></i>
-                            </button>
+                        <div class="p-3">
+                            <div class="input-group">
+                                <input type="text" id="findCustomerInput" class="form-control"
+                                       placeholder="{{ trans('search') }}" autocomplete="off"/>
+                                <button type="button" id="findCustomerBtn" class="btn btn-secondary">
+                                    <i class="fa-solid fa-search"></i>
+                                </button>
+                            </div>
                         </div>
                         <table class="table table-hover mb-0">
-                            {% for customer in fsc.getModalCustomers() %}
-                                {% set customerName = customer.nombre == customer.razonsocial ? customer.nombre : customer.nombre ~ ' <span>(' ~ customer.razonsocial ~ ')</span>' %}
-                                <tr class="clickableRow" data-codcliente="{{ customer.codcliente }}">
-                                    <td>
-                                        <i class="fa-solid fa-user fa-fw"></i> {{ customerName | raw }}
-                                    </td>
-                                </tr>
-                            {% endfor %}
+                            <tbody id="findCustomerList">{{ fsc.renderCustomerList() | raw }}</tbody>
                         </table>
                     </div>
                     <div class="modal-footer p-2">
@@ -246,14 +241,16 @@
                                 aria-label="{{ trans('close') }}"></button>
                     </div>
                     <div class="modal-body p-0">
+                        <div class="p-3">
+                            <div class="input-group">
+                                <input type="text" id="findMachineInput" class="form-control"
+                                       placeholder="{{ trans('search') }}" autocomplete="off"/>
+                                <button type="button" id="findMachineBtn" class="btn btn-secondary">
+                                    <i class="fa-solid fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
                         <table class="table table-hover mb-0">
-                            <thead>
-                            <tr>
-                                <th>{{ trans('name') }}</th>
-                                <th>{{ trans('serial-number') }}</th>
-                                <th>{{ trans('description') }}</th>
-                            </tr>
-                            </thead>
                             <tbody id="customerMachines"></tbody>
                         </table>
                     </div>
@@ -334,18 +331,22 @@
     {% endblock %}
 {% endblock %}
 
-{% block css %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('node_modules/jquery-ui-dist/jquery-ui.min.css') }}"/>
-{% endblock %}
-
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('node_modules/jquery-ui-dist/jquery-ui.min.js') }}"></script>
+    <script src="{{ asset('Dinamic/Assets/JS/ModalListSearch.js') }}"></script>
     <script>
         let codalmacen = '{{ fsc.codalmacen }}';
         let codcliente = '{{ fsc.codcliente }}';
         let idmaquina = {{ fsc.idmaquina ?? 0 }};
+
+        // opciones del buscador del modal de máquinas: la url lleva el cliente elegido
+        const machineSearch = {
+            input: '#findMachineInput',
+            list: '#customerMachines',
+            button: '#findMachineBtn',
+            action: 'autocompleteMachine',
+            url: ''
+        };
 
         function initNewService() {
             // si solo tengo un almacén, y tengo un cliente y una máquina, se guarda el servicio
@@ -372,6 +373,7 @@
 
         function saveCustomer(code) {
             codcliente = code;
+            machineSearch.url = '{{ fsc.url() }}?ajax=1&codcliente=' + encodeURIComponent(codcliente);
 
             {% if settings('servicios', 'new_service_without_machine', false) %}
             saveNewService();
@@ -496,6 +498,10 @@
                 }
 
                 if (data.renderCustomerMachines) {
+                    // si quedaba una búsqueda de otro cliente, la vaciamos para que el buscador la repita
+                    if ($('#findMachineInput').val() !== '') {
+                        $('#findMachineInput').val('').trigger('input');
+                    }
                     $('#customerMachines').html(data.html);
                     showModalMachine();
                 }
@@ -541,7 +547,10 @@
             $('#machineModal').modal('hide');
             $('#newMachineModal').modal('hide');
 
-            $('#findCustomerInput').val('');
+            // al vaciar la búsqueda, el buscador vuelve a cargar el listado completo
+            if ($('#findCustomerInput').val() !== '') {
+                $('#findCustomerInput').val('').trigger('input');
+            }
             $('#customerModal').modal('show').on('shown.bs.modal', function (event) {
                 $('#findCustomerInput').focus();
             });
@@ -553,7 +562,9 @@
             $('#newCustomerModal').modal('hide');
             $('#newMachineModal').modal('hide');
 
-            $('#machineModal').modal('show');
+            $('#machineModal').modal('show').on('shown.bs.modal', function (event) {
+                $('#findMachineInput').focus();
+            });
         }
 
         function showModalNewCustomer() {
@@ -590,42 +601,18 @@
         }
 
         $(document).ready(function () {
-            $("#findCustomerInput").autocomplete({
-                autoFocus: true,
-                source: function (request, response) {
-                    $.ajax({
-                        method: "POST",
-                        url: '{{ fsc.url() }}',
-                        data: {
-                            action: 'findCustomer',
-                            term: request.term,
-                            ajax: true,
-                        },
-                        dataType: "json",
-                        success: function (results) {
-                            response(results.customers);
-                        },
-                        error: function (msg) {
-                            alert(msg.status + " " + msg.responseText);
-                        }
-                    });
-                },
-                select: function (event, ui) {
-                    if (ui.item.key !== null) {
-                        const value = ui.item.value.split(" | ");
-                        if (value.length > 1) {
-                            saveCustomer(value[0]);
-                        }
-                    }
-                },
-                open: function (event, ui) {
-                    $(this).autocomplete('widget').css('z-index', 1500);
-                    return false;
-                }
+            // los buscadores filtran el listado de su modal, como en los documentos de venta
+            modalListSearch({
+                input: '#findCustomerInput',
+                list: '#findCustomerList',
+                button: '#findCustomerBtn',
+                action: 'autocompleteCustomer',
+                url: '{{ fsc.url() }}?ajax=1'
             });
+            modalListSearch(machineSearch);
 
             $(document).on('click', '#customerModal .clickableRow', function () {
-                saveCustomer($(this).data('codcliente'));
+                saveCustomer($(this).attr('data-codcliente'));
             });
 
             $(document).on('click', '#machineModal .clickableRow', function () {

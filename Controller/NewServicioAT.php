@@ -1,7 +1,7 @@
 <?php
 /**
  * This file is part of Servicios plugin for FacturaScripts
- * Copyright (C) 2020-2025 Carlos Garcia Gomez <carlos@facturascripts.com>
+ * Copyright (C) 2020-2026 Carlos Garcia Gomez <carlos@facturascripts.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -65,40 +65,19 @@ class NewServicioAT extends Controller
     }
 
     /**
-     * Primeros 50 clientes sin baja para el modal de búsqueda, limitados al agente del usuario si solo puede ver sus datos. Se guardan en caché por usuario.
+     * Los 50 clientes más recientes sin baja para el modal de búsqueda, limitados al agente del
+     * usuario si solo puede ver sus datos. Es la misma lista (y la misma caché por usuario) que
+     * muestra el modal de clientes de los documentos de venta del core.
      *
-     * @return array
+     * @return Cliente[]
      */
     public function getModalCustomers(): array
     {
-        // buscamos en caché
         $cacheKey = 'model-Cliente-sales-modal-' . $this->user->nick;
-        $clientes = Cache::get($cacheKey);
-        if (is_array($clientes)) {
-            return $clientes;
-        }
-
-        // ¿El usuario tiene permiso para ver todos los clientes?
-        $showAll = false;
-        foreach (RoleAccess::allFromUser($this->user->nick, 'EditCliente') as $access) {
-            if (false === $access->onlyownerdata) {
-                $showAll = true;
-            }
-        }
-
-        // consultamos la base de datos
-        $cliente = new Cliente();
-        $where = [Where::isNull('fechabaja')];
-        if ($this->permissions->onlyOwnerData && !$showAll) {
-            $where[] = Where::eq('codagente', $this->user->codagente);
-            $where[] = Where::isNotNull('codagente');
-        }
-        $clientes = $cliente->all($where, ['LOWER(nombre)' => 'ASC'], 0, 50);
-
-        // guardamos en caché
-        Cache::set($cacheKey, $clientes);
-
-        return $clientes;
+        return Cache::remember($cacheKey, function () {
+            $order = ['fechaalta' => 'DESC', 'LOWER(nombre)' => 'ASC'];
+            return Cliente::all($this->customerWhere(), $order, 0, 50);
+        });
     }
 
     /**
@@ -146,8 +125,12 @@ class NewServicioAT extends Controller
             }
 
             switch ($action) {
-                case 'findCustomer':
-                    $data = $this->findCustomerAction();
+                case 'autocompleteCustomer':
+                    $data = $this->autocompleteCustomer();
+                    break;
+
+                case 'autocompleteMachine':
+                    $data = $this->autocompleteMachine();
                     break;
 
                 case 'renderCustomerMachines':
@@ -181,6 +164,100 @@ class NewServicioAT extends Controller
             || false === $this->checkMachine()) {
             $this->redirect('ListServicioAT');
         }
+    }
+
+    /**
+     * Filas HTML del modal de clientes, con el mismo formato que SalesModalHTML::renderCustomerList()
+     * del core: el nombre (y la razón social si es distinta) a la izquierda y el CIF/NIF y el código
+     * a la derecha, con lo buscado en negrita. Sin búsqueda muestra los clientes más recientes.
+     *
+     * @param string $query texto buscado.
+     *
+     * @return string HTML de las filas.
+     */
+    public function renderCustomerList(string $query = ''): string
+    {
+        $query = trim($query);
+        $customers = '' === $query ? $this->getModalCustomers() : $this->findCustomers($query);
+
+        $html = '';
+        foreach ($customers as $cli) {
+            $name = $this->highlight($cli->nombre, $query);
+            if ($cli->nombre !== $cli->razonsocial) {
+                $name .= ' <small>(' . $this->highlight($cli->razonsocial, $query) . ')</small>';
+            }
+
+            $html .= '<tr class="clickableRow" data-codcliente="' . $this->html($cli->codcliente) . '">'
+                . '<td><i class="fa-solid fa-user fa-fw"></i> ' . $name . '</td>'
+                . '<td class="text-end text-nowrap small text-muted">'
+                . $this->highlight($cli->cifnif, $query)
+                . '<span class="ms-2">' . $this->highlight($cli->codcliente, $query) . '</span>'
+                . '</td>'
+                . '</tr>';
+        }
+
+        return '' === $html
+            ? '<tr><td colspan="2" class="text-muted">' . Tools::trans('no-data') . '</td></tr>'
+            : $html;
+    }
+
+    /**
+     * Filas HTML del modal de máquinas, con el mismo formato que el modal de clientes: el nombre
+     * (y la descripción) a la izquierda y el número de serie y la referencia a la derecha, con lo
+     * buscado en negrita. Primero van las máquinas activas del cliente y después, bajo su propio
+     * encabezado, las activas sin cliente.
+     *
+     * @param string $codcliente código del cliente elegido.
+     * @param string $query      texto buscado.
+     *
+     * @return string HTML de las filas.
+     */
+    public function renderMachineList(string $codcliente, string $query = ''): string
+    {
+        $query = trim($query);
+        $html = $this->renderMachineRows($this->findMachines([Where::eq('codcliente', $codcliente)], $query), $query);
+
+        // después, las máquinas sin cliente bajo su propio encabezado
+        $anonymousMachines = $this->findMachines([Where::isNull('codcliente')], $query);
+        if (false === empty($anonymousMachines)) {
+            $html .= '<tr class="table-info"><td class="text-center" colspan="2">'
+                . Tools::trans('anonymous-machines')
+                . '</td></tr>'
+                . $this->renderMachineRows($anonymousMachines, $query);
+        }
+
+        return '' === $html
+            ? '<tr><td colspan="2" class="text-muted">' . Tools::trans('no-data') . '</td></tr>'
+            : $html;
+    }
+
+    /**
+     * Acción «autocompleteCustomer»: filas HTML del modal de clientes que coinciden con lo escrito
+     * en el buscador (parámetro query), como la acción find-customer-list del core.
+     *
+     * @return array datos para la respuesta JSON.
+     */
+    protected function autocompleteCustomer(): array
+    {
+        $query = (string)$this->request->queryOrInput('query', '');
+        return ['html' => $this->renderCustomerList($query)];
+    }
+
+    /**
+     * Acción «autocompleteMachine»: filas HTML del modal de máquinas del cliente recibido en
+     * codcliente que coinciden con lo escrito en el buscador (parámetro query).
+     *
+     * @return array datos para la respuesta JSON.
+     */
+    protected function autocompleteMachine(): array
+    {
+        $customer = $this->loadRequestCustomer();
+        if (null === $customer) {
+            return ['html' => ''];
+        }
+
+        $query = (string)$this->request->queryOrInput('query', '');
+        return ['html' => $this->renderMachineList($customer->codcliente, $query)];
     }
 
     /**
@@ -218,33 +295,118 @@ class NewServicioAT extends Controller
     }
 
     /**
-     * Acción «findCustomer»: busca clientes que el usuario puede ver.
+     * Filtros de los clientes que puede ver el usuario, igual que el modal de clientes de los
+     * documentos de venta del core: excluye los de baja y, si el usuario solo puede ver sus datos
+     * y ningún rol le deja ver todos los clientes, solo los de su agente.
      *
-     * @return array datos para la respuesta JSON.
+     * @return array
      */
-    protected function findCustomerAction(): array
+    protected function customerWhere(): array
     {
-        // ¿El usuario tiene permiso para ver todos los clientes?
-        $showAll = false;
+        $where = [Where::isNull('fechabaja')];
+        if (false === $this->permissions->onlyOwnerData) {
+            return $where;
+        }
+
         foreach (RoleAccess::allFromUser($this->user->nick, 'EditCliente') as $access) {
             if (false === $access->onlyownerdata) {
-                $showAll = true;
+                return $where;
             }
         }
-        $where = [];
-        if ($this->permissions->onlyOwnerData && !$showAll) {
-            $where[] = Where::eq('codagente', $this->user->codagente);
-            $where[] = Where::isNotNull('codagente');
+
+        $where[] = Where::eq('codagente', $this->user->codagente);
+        $where[] = Where::isNotNull('codagente');
+        return $where;
+    }
+
+    /**
+     * Busca, como el modal de clientes del core, los clientes que puede ver el usuario por CIF/NIF,
+     * código, email, nombre, observaciones, razón social o teléfonos (50 como máximo).
+     *
+     * @param string $query texto buscado.
+     *
+     * @return Cliente[]
+     */
+    protected function findCustomers(string $query): array
+    {
+        $fields = 'cifnif|codcliente|email|nombre|observaciones|razonsocial|telefono1|telefono2';
+        $where = array_merge(
+            [Where::like($fields, Tools::noHtml(mb_strtolower($query, 'UTF8')))],
+            $this->customerWhere()
+        );
+        return Cliente::all($where, ['LOWER(nombre)' => 'ASC'], 0, 50);
+    }
+
+    /** Devuelve los clientes que ya tienen este cifnif, como 'código - nombre'. */
+    private function findCustomersByCifnif(string $cifnif): array
+    {
+        $names = [];
+        $where = [Where::eq('cifnif', $cifnif)];
+        foreach (Cliente::all($where, ['LOWER(nombre)' => 'ASC'], 0, 5) as $customer) {
+            $names[] = $customer->codcliente . ' - ' . $customer->nombre;
         }
 
-        $list = [];
-        $customer = new Cliente();
-        $term = $this->request->queryOrInput('term');
-        foreach ($customer->codeModelSearch($term, '', $where) as $item) {
-            $list[$item->code] = $item->code . ' | ' . Tools::fixHtml($item->description);
+        return $names;
+    }
+
+    /**
+     * Máquinas activas que cumplen los filtros recibidos y, si hay texto buscado, que lo contienen
+     * en el nombre, el número de serie, la referencia o la descripción.
+     *
+     * @param array  $where filtros de la búsqueda (el cliente de las máquinas).
+     * @param string $query texto buscado.
+     *
+     * @return MaquinaAT[]
+     */
+    protected function findMachines(array $where, string $query): array
+    {
+        $where[] = Where::eq('activo', true);
+        if ('' !== $query) {
+            $fields = 'descripcion|nombre|numserie|referencia';
+            $where[] = Where::like($fields, Tools::noHtml(mb_strtolower($query, 'UTF8')));
         }
 
-        return ['customers' => $list];
+        return MaquinaAT::all($where, ['LOWER(nombre)' => 'ASC']);
+    }
+
+    /**
+     * Devuelve el texto escapado, con las coincidencias con la búsqueda en negrita
+     * (como SalesModalHTML::highlight() del core).
+     *
+     * @param string|null $text  texto a pintar.
+     * @param string      $query texto buscado.
+     *
+     * @return string
+     */
+    protected function highlight(?string $text, string $query): string
+    {
+        $decoded = html_entity_decode($text ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $parts = '' === $query ?
+            false :
+            preg_split('/(' . preg_quote($query, '/') . ')/iu', $decoded, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (false === $parts) {
+            return $this->html($decoded);
+        }
+
+        $html = '';
+        foreach ($parts as $num => $part) {
+            $escaped = htmlspecialchars($part, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $html .= $num % 2 === 1 ? '<strong>' . $escaped . '</strong>' : $escaped;
+        }
+        return $html;
+    }
+
+    /**
+     * Devuelve el texto escapado para pintarlo en HTML (sin escaparlo dos veces).
+     *
+     * @param string|null $text texto a pintar.
+     *
+     * @return string
+     */
+    protected function html(?string $text): string
+    {
+        $decoded = html_entity_decode($text ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars($decoded, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     /**
@@ -256,6 +418,29 @@ class NewServicioAT extends Controller
     }
 
     /**
+     * Carga el cliente recibido en codcliente. Si no llega o no existe, registra el error.
+     *
+     * @return Cliente|null
+     */
+    protected function loadRequestCustomer(): ?Cliente
+    {
+        $codcliente = $this->request->queryOrInput('codcliente');
+        if (empty($codcliente)) {
+            Tools::log()->error('select-customer');
+            return null;
+        }
+
+        $customer = new Cliente();
+        if (false === $customer->load($codcliente)) {
+            // escapamos el código: llega de la URL y el mensaje se pinta como HTML en el toast
+            Tools::log()->error('customer-not-found', ['%customer%' => Tools::noHtml($codcliente)]);
+            return null;
+        }
+
+        return $customer;
+    }
+
+    /**
      * Devuelve el HTML con las máquinas activas del cliente recibido en codcliente.
      * Si no llega cliente o no existe, registra el error y no renderiza nada.
      *
@@ -263,68 +448,53 @@ class NewServicioAT extends Controller
      */
     protected function renderCustomerMachinesAction(): array
     {
-        $html = '';
-        $orderBy = ['nombre' => 'ASC'];
-
-        $codcliente = $this->request->queryOrInput('codcliente');
-        if (empty($codcliente)) {
-            Tools::log()->error('select-customer');
+        $customer = $this->loadRequestCustomer();
+        if (null === $customer) {
             return [
                 'renderCustomerMachines' => false,
                 'html' => ''
             ];
-        }
-
-        $customer = new Cliente();
-        if (false === $customer->load($codcliente)) {
-            // escapamos el código: llega de la URL y el mensaje se pinta como HTML en el toast
-            Tools::log()->error('customer-not-found', ['%customer%' => Tools::noHtml($codcliente)]);
-            return [
-                'renderCustomerMachines' => false,
-                'html' => ''
-            ];
-        }
-
-        $whereCustomer = [Where::eq('codcliente', $customer->codcliente), Where::eq('activo', true)];
-        $html .= $this->renderMachineRows(MaquinaAT::all($whereCustomer, $orderBy));
-
-        // después, las máquinas sin cliente bajo su propio encabezado
-        $whereAnonymous = [Where::isNull('codcliente'), Where::eq('activo', true)];
-        $anonymousMachines = MaquinaAT::all($whereAnonymous, $orderBy);
-        if (false === empty($anonymousMachines)) {
-            $html .= '<tr class="table-info"><td class="text-center" colspan="3">'
-                . Tools::trans('anonymous-machines')
-                . '</td></tr>'
-                . $this->renderMachineRows($anonymousMachines);
-        }
-
-        if (empty($html)) {
-            $html = '<tr class="table-warning"><td colspan="3">'
-                . Tools::trans('no-data')
-                . '</td></tr>';
         }
 
         return [
             'renderCustomerMachines' => true,
-            'html' => $html
+            'html' => $this->renderMachineList($customer->codcliente)
         ];
     }
 
     /**
-     * Filas de la tabla de máquinas del asistente, una por máquina, con su nombre, número de serie y descripción.
+     * Filas de la tabla de máquinas del asistente, una por máquina: el nombre y la descripción a la
+     * izquierda y el número de serie y la referencia a la derecha, con lo buscado en negrita.
      *
      * @param MaquinaAT[] $machines máquinas a pintar.
+     * @param string      $query    texto buscado.
      *
      * @return string HTML de las filas.
      */
-    protected function renderMachineRows(array $machines): string
+    protected function renderMachineRows(array $machines, string $query = ''): string
     {
         $html = '';
         foreach ($machines as $machine) {
-            $html .= '<tr class="clickableRow" data-idmaquina="' . $machine->idmaquina . '">'
-                . '<td>' . $machine->nombre . '</td>'
-                . '<td>' . $machine->numserie . '</td>'
-                . '<td>' . $machine->descripcion . '</td>'
+            $name = $this->highlight($machine->nombre, $query);
+            if (false === empty($machine->descripcion)) {
+                $name .= ' <small class="text-muted">(' . $this->highlight($machine->descripcion, $query) . ')</small>';
+            }
+
+            // número de serie y referencia, separados como el CIF/NIF y el código en el modal de clientes
+            $codes = '';
+            foreach ([$machine->numserie, $machine->referencia] as $code) {
+                if (empty($code)) {
+                    continue;
+                }
+
+                $codes .= '' === $codes
+                    ? $this->highlight($code, $query)
+                    : '<span class="ms-2">' . $this->highlight($code, $query) . '</span>';
+            }
+
+            $html .= '<tr class="clickableRow" data-idmaquina="' . (int)$machine->idmaquina . '">'
+                . '<td><i class="fa-solid fa-laptop-medical fa-fw"></i> ' . $name . '</td>'
+                . '<td class="text-end text-nowrap small text-muted">' . $codes . '</td>'
                 . '</tr>';
         }
 
@@ -413,18 +583,6 @@ class NewServicioAT extends Controller
             'saveNewCustomer' => true,
             'codcliente' => $customer->codcliente,
         ];
-    }
-
-    /** Devuelve los clientes que ya tienen este cifnif, como 'código - nombre'. */
-    private function findCustomersByCifnif(string $cifnif): array
-    {
-        $names = [];
-        $where = [Where::eq('cifnif', $cifnif)];
-        foreach (Cliente::all($where, ['LOWER(nombre)' => 'ASC'], 0, 5) as $customer) {
-            $names[] = $customer->codcliente . ' - ' . $customer->nombre;
-        }
-
-        return $names;
     }
 
     /**

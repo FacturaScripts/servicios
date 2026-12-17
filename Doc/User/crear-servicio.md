@@ -10,7 +10,7 @@ Una orden de servicio recoge un trabajo para un cliente: una instalación, una r
 
 ![Asistente: selector de almacén](../Assets/crear-servicio/02-asistente-almacen.png)
 
-3. Elige el cliente. Escribe en **Buscar** para localizarlo (1) o pulsa sobre él en la lista de clientes. Si el cliente no existe, pulsa **Nuevo cliente** (2). Con **Cambiar almacén** (3) vuelves al paso anterior.
+3. Elige el cliente. Escribe en **Buscar** para localizarlo por nombre, razón social, CIF/NIF, código, email o teléfono (1), o pulsa sobre él en la lista de clientes. La lista se filtra mientras escribes y marca en negrita lo que coincide; a la derecha de cada cliente salen su CIF/NIF y su código. Con las flechas cambias de cliente y con **Intro** eliges el marcado. Si el cliente no existe, pulsa **Nuevo cliente** (2). Con **Cambiar almacén** (3) vuelves al paso anterior.
 
 ![Asistente: búsqueda de cliente con la lista, el botón Nuevo cliente y Cambiar almacén marcados](../Assets/crear-servicio/03-asistente-cliente.png)
 
@@ -40,7 +40,7 @@ Con el ajuste desactivado se ve esta pantalla:
 
 ![Asistente: lista de máquinas del cliente con los botones Ninguna máquina y Nueva máquina](../Assets/crear-servicio/05-asistente-maquinas.png)
 
-1. Pulsa sobre una máquina de la lista para crear el servicio con ella (1).
+1. Pulsa sobre una máquina de la lista para crear el servicio con ella (1). Si hay muchas, escribe en **Buscar** para filtrarlas por nombre, descripción, número de serie o referencia; igual que con los clientes, lo que coincide sale en negrita y a la derecha se ven el número de serie y la referencia.
 2. **Ninguna máquina** (2) crea el servicio sin máquina.
 3. **Nueva máquina** (3) abre un formulario para registrarla en ese momento y usarla en el servicio.
 
