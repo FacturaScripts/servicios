@@ -7,7 +7,7 @@ y un tipo. Cada cambio importante queda en `serviciosat_logs`.
 
 | Tabla | Modelo | Contenido |
 |---|---|---|
-| `serviciosat` | `ServicioAT` | Cabecera: cliente, agente, asignado, creador (`nick`), almacén, empresa, estado, prioridad, tipo, máquinas `idmaquina` a `idmaquina4`, textos (`descripcion`, `material`, `solucion`, `observaciones`), teléfonos, `neto`, `codigo`, `editable` |
+| `serviciosat` | `ServicioAT` | Cabecera: cliente, agente, asignado, creador (`nick`), almacén, empresa, estado, prioridad, tipo, máquinas `idmaquina` a `idmaquina4`, textos (`descripcion`, `material`, `solucion`, `observaciones`), teléfonos, `neto`, `codigo`, `editable`, `fechagarantia` (opcional, se imprime si tiene valor) |
 | `serviciosat_trabajos` | `TrabajoAT` | Línea de trabajo: referencia opcional, cantidad, precio, fechas y horas, agente, usuario y `estado` (acción de facturación) |
 | `serviciosat_estados` | `EstadoAT` | Estados con color, `editable`, `predeterminado`, usuario a asignar y qué notificar |
 | `serviciosat_prioridades` | `PrioridadAT` | Prioridades, una predeterminada |

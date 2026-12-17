@@ -14,7 +14,7 @@ La flecha desplegable (2) junto al botón da más opciones: **Archivo Excel**, *
 De arriba abajo, el PDF contiene:
 
 - La cabecera de la empresa y el código del servicio, con el texto **Servicio** delante.
-- Una tabla con los datos del servicio y del cliente: fecha, hora, cliente, su NIF/DNI, la dirección y los dos teléfonos. Si lo activas en la configuración, añade también el agente y el asignado.
+- Una tabla con los datos del servicio y del cliente: fecha, hora, cliente, su NIF/DNI, la dirección y los dos teléfonos, y la fecha de **Garantía hasta** si el servicio la tiene. Si lo activas en la configuración, añade también el agente y el asignado.
 - Las máquinas del servicio, con su nombre, número de serie y descripción.
 - La descripción, el material, la solución y las observaciones del servicio. Cada bloque sale solo si el servicio tiene texto en ese campo y su opción está activada.
 - Los trabajos, con **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad y el precio si están activados.
@@ -63,7 +63,7 @@ El programa muestra el aviso **Enviando a la impresora** y te devuelve al servic
 De arriba abajo, el ticket contiene:
 
 - La cabecera: los datos de la empresa, el título **Servicio:** seguido del código y el texto de cabecera de la impresora.
-- La fecha y la hora, y siempre el cliente y sus teléfonos, si los tiene. Con las opciones activadas, también el agente y el asignado.
+- La fecha y la hora, la fecha de **Garantía hasta** si el servicio la tiene, y siempre el cliente y sus teléfonos, si los tiene. Con las opciones activadas, también el agente y el asignado.
 - La descripción, el material, la solución y las observaciones, cada uno si el servicio tiene texto y su opción está activada.
 - Las máquinas, con su nombre y número de serie, si **Imprimir información de la máquina** está marcada.
 - Los trabajos, si **Imprimir trabajos** está marcada: de cada uno salen **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad y el precio si están activados.
