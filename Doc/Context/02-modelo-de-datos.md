@@ -8,7 +8,7 @@ y un tipo. Cada cambio importante queda en `serviciosat_logs`.
 | Tabla | Modelo | Contenido |
 |---|---|---|
 | `serviciosat` | `ServicioAT` | Cabecera: cliente, agente, asignado, creador (`nick`), almacén, empresa, estado, prioridad, tipo, máquinas `idmaquina` a `idmaquina4`, textos (`descripcion`, `material`, `solucion`, `observaciones`), teléfonos, `neto`, `codigo`, `editable`, `fechagarantia` (opcional, se imprime si tiene valor) |
-| `serviciosat_trabajos` | `TrabajoAT` | Línea de trabajo: referencia opcional, cantidad, precio, fechas y horas, agente, usuario y `estado` (acción de facturación) |
+| `serviciosat_trabajos` | `TrabajoAT` | Línea de trabajo: referencia opcional, cantidad, precio, descuento (`dtopor`), fechas y horas, agente, usuario y `estado` (acción de facturación) |
 | `serviciosat_estados` | `EstadoAT` | Estados con color, `editable`, `predeterminado`, usuario a asignar y qué notificar |
 | `serviciosat_prioridades` | `PrioridadAT` | Prioridades, una predeterminada |
 | `serviciosat_tipos` | `TipoAT` | Tipos de servicio; el campo es `default` |
@@ -24,7 +24,7 @@ facturas de cliente (`ON DELETE SET NULL`), e `idtrabajo` en las líneas de pres
 
 - `ServicioAT::editable` no se edita a mano: se copia del estado en cada guardado (`test()` y `onChange('idestado')`).
   Si el estado trae un usuario `asignado`, también se copia al servicio.
-- `ServicioAT::neto` es la suma de precio por cantidad de sus trabajos y se recalcula con `calculatePriceNet()`.
+- `ServicioAT::neto` es la suma de precio por cantidad, menos el `dtopor` de cada uno, de sus trabajos y se recalcula con `calculatePriceNet()`.
 - `ServicioAT::codigo` se genera con el patrón de ajustes `patron` (por defecto `SER{ANYO}-{NUM}`) y la longitud
   `longnumero`, usando `CodePatterns`.
 - `ServicioAT::telefono1/2` se rellenan con los del cliente si están vacíos y el servicio es editable; si cambia el

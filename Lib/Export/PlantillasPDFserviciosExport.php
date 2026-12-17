@@ -250,6 +250,10 @@ class PlantillasPDFserviciosExport extends PDFExport
             $headers[] = Tools::trans('price');
         }
 
+        if (Tools::settings('servicios', 'print_pdf_work_hours', false)) {
+            $headers[] = Tools::trans('hours');
+        }
+
         $rows = [];
         foreach ($works as $work) {
             $dataWork = [
@@ -274,6 +278,10 @@ class PlantillasPDFserviciosExport extends PDFExport
 
             if (Tools::settings('servicios', 'print_pdf_work_price', false)) {
                 $dataWork[] = Tools::money($work->precio);
+            }
+
+            if (Tools::settings('servicios', 'print_pdf_work_hours', false)) {
+                $dataWork[] = Tools::number($work->calculateHours());
             }
 
             $rows[] = $dataWork;

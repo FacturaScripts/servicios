@@ -50,7 +50,7 @@ Esta sección controla qué datos salen al imprimir o enviar por correo el PDF d
 
 1. **Texto pie de página**: texto que se imprime al final del PDF (condiciones de reparación, plazos de recogida, etc.).
 2. Las casillas deciden qué datos se imprimen: **Imprimir información de la máquina**, **Imprimir observaciones**, **Imprimir descripción**, **Imprimir materiales**, **Imprimir solución**, **Imprimir agente**, **Imprimir asignado** e **Imprimir trabajos**. Cada dato solo sale si el servicio lo tiene rellenado.
-3. Con **Imprimir trabajos** marcada, las casillas **Imprimir referencia de trabajos**, **Imprimir descripción de trabajos**, **Imprimir cantidad de trabajos** e **Imprimir precio de trabajos** añaden esas columnas a la tabla de trabajos. Si **Imprimir trabajos** está desmarcada, esas cuatro casillas no tienen efecto.
+3. Con **Imprimir trabajos** marcada, las casillas **Imprimir referencia de trabajos**, **Imprimir descripción de trabajos**, **Imprimir cantidad de trabajos**, **Imprimir precio de trabajos** e **Imprimir horas de trabajos** añaden esas columnas a la tabla de trabajos. Las horas son las mismas que calcula el botón **Calcular horas** del trabajo. Si **Imprimir trabajos** está desmarcada, esas casillas no tienen efecto.
 
 Los datos del cliente, la fecha y la hora del servicio salen siempre. Por defecto están marcadas **Imprimir descripción**, **Imprimir materiales** e **Imprimir solución**; el resto, no.
 

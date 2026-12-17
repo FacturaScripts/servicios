@@ -67,6 +67,9 @@
         <column name="price" display="none" order="220">
             <widget type="money" fieldname="precio"/>
         </column>
+        <column name="dto" display="none" order="225">
+            <widget type="percentage" fieldname="dtopor"/>
+        </column>
         <column name="status" order="230">
             <widget type="select" fieldname="estado" translate="true" required="true">
                 <values title="do-nothing">0</values>

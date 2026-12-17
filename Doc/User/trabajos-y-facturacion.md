@@ -30,6 +30,7 @@ En el grupo **Factura** indicas lo que se cobra y qué se hace con ello:
 - **Descripción** (2): el texto de la línea del documento. Es opcional: si no escribes nada y hay referencia, se usa la descripción del producto.
 - **Cantidad** (3): unidades o, si cobras por tiempo, horas. En un trabajo nuevo vale 1.
 - **Precio** (4): el precio unitario. Es opcional: si lo dejas vacío y hay referencia, se usa el precio que tendría ese producto en un presupuesto del cliente del servicio.
+- **Dto.**: el porcentaje de descuento del trabajo. Se resta del neto del servicio y pasa a la línea del documento que se genere.
 - **Acción** (5): qué documento generará el trabajo (ver la sección siguiente).
 
 El botón **Calcular horas** (6) rellena la cantidad a partir de las fechas y las horas.
@@ -83,7 +84,7 @@ Para el albarán usa la pestaña **Albaranes** y el botón **Hacer albarán**; p
 ### Qué incluye cada documento
 
 - **Solo los trabajos con la acción correspondiente**: el presupuesto lleva los trabajos con **Hacer presupuesto**, el albarán los de **Hacer albarán** y la factura los de **Hacer factura**. Todos entran en un único documento de cada pulsación.
-- Cada trabajo se convierte en una línea con su referencia, descripción, cantidad y precio. Después, el trabajo pasa a **Presupuesto**, **Albarán** o **Facturado**, de modo que no se vuelve a incluir en otro documento del mismo tipo.
+- Cada trabajo se convierte en una línea con su referencia, descripción, cantidad, precio y descuento. Después, el trabajo pasa a **Presupuesto**, **Albarán** o **Facturado**, de modo que no se vuelve a incluir en otro documento del mismo tipo.
 - El documento se crea para el cliente del servicio y con su agente, su almacén y su empresa, y queda enlazado al servicio: lo verás en la lista de su pestaña y, dentro del documento, con el botón **Servicio** (se explica en [Servicios desde clientes, productos y documentos de venta](servicios-en-clientes-y-ventas.md)).
 - Si el servicio no tiene trabajos con esa acción, el programa avisa con **No hay trabajos para incluir en presupuesto**, **No hay trabajos para incluir en albarán** o **No hay trabajos para facturar**, y no crea nada.
 

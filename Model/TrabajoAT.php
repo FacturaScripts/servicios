@@ -83,6 +83,9 @@ class TrabajoAT extends ModelClass
     /** @var int Estado de facturación del trabajo. Ver constantes STATUS_*. */
     public $estado;
 
+    /** @var float Porcentaje de descuento que se aplica al precio del trabajo. */
+    public $dtopor;
+
     /** @var string Fecha de finalización del trabajo. */
     public $fechafin;
 
@@ -150,6 +153,7 @@ class TrabajoAT extends ModelClass
     {
         parent::clear();
         $this->cantidad = 1.0;
+        $this->dtopor = 0.0;
         $this->estado = (int)Tools::settings('servicios', 'workstatus');
         $this->fechainicio = Tools::date();
         $this->horainicio = Tools::hour();
@@ -250,6 +254,10 @@ class TrabajoAT extends ModelClass
         // si se deja la cantidad vacía en el formulario, guardamos 0 en lugar de null
         if (empty($this->cantidad)) {
             $this->cantidad = 0.0;
+        }
+
+        if (empty($this->dtopor)) {
+            $this->dtopor = 0.0;
         }
 
         if ($this->referencia) {

@@ -78,7 +78,7 @@
           "wait": 800
         },
         {
-          "eval": "(function(){var n=0;document.querySelectorAll('#customerModal tr.clickableRow').forEach(function(tr){n++;if(n>6){tr.remove();return;}tr.querySelector('td').innerHTML='<i class=\"fa-solid fa-user fa-fw\"></i> Cliente Ejemplo '+n;});})()"
+          "eval": "(function(){var i=document.getElementById('findCustomerInput');i.value='ejemplo';var h='';for(var n=1;n<=6;n++){var cif='B0000000'+n;var cod='CLI00'+n;h+='<tr class=\"clickableRow'+(n===1?' table-active':'')+'\"><td><i class=\"fa-solid fa-user fa-fw\"></i> Cliente <strong>Ejemplo</strong> '+n+'</td>'+'<td class=\"text-end text-nowrap small text-muted\">'+cif+'<span class=\"ms-2\">'+cod+'</span></td></tr>';}document.getElementById('findCustomerList').innerHTML=h;})()"
         }
       ],
       "highlight": [

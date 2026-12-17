@@ -28,3 +28,4 @@ en el mismo trabajo que cambia el código.
 - [`0006-maquinas-activas.md`](Decisiones/0006-maquinas-activas.md): máquinas activas e inactivas.
 - [`0007-categorias-y-checks.md`](Decisiones/0007-categorias-y-checks.md): categorías con comprobaciones por servicio.
 - [`0008-informe-condicional.md`](Decisiones/0008-informe-condicional.md): informe en `Controller/Informes`.
+- [`0009-buscadores-del-alta.md`](Decisiones/0009-buscadores-del-alta.md): buscadores de cliente y máquina del alta como el core.

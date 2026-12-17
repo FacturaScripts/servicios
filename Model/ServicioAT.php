@@ -121,13 +121,13 @@ class ServicioAT extends ModelClass
     public $telefono2;
 
     /**
-     * Recalcula el neto como la suma de precio por cantidad de los trabajos y guarda el servicio. Admite la extensión «calculatePriceNet».
+     * Recalcula el neto como la suma de precio por cantidad, menos su descuento, de los trabajos y guarda el servicio. Admite la extensión «calculatePriceNet».
      */
     public function calculatePriceNet(): void
     {
         $this->neto = 0.0;
         foreach ($this->getTrabajos() as $trabajo) {
-            $this->neto += $trabajo->precio * $trabajo->cantidad;
+            $this->neto += $trabajo->precio * $trabajo->cantidad * (100 - $trabajo->dtopor) / 100;
         }
         $this->pipe('calculatePriceNet');
         $this->save();

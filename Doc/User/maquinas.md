@@ -36,6 +36,8 @@ La ficha de la máquina tiene estos campos:
 
 Debajo de los datos, la lista de **Servicios** (9) muestra todos los servicios en los que se ha usado la máquina, incluidos los que la tienen como segunda, tercera o cuarta máquina. Puedes buscar en ella por código, descripción u observaciones, y pulsar un servicio para abrirlo.
 
+También puedes verlos desde el listado de servicios: en las pestañas de servicios abiertos y cerrados, el filtro **Máquina** muestra los servicios que tienen esa máquina en cualquiera de sus cuatro posiciones.
+
 ⚠️ No se puede eliminar una máquina que esté en algún servicio. Si ya no la atiendes, desactívala.
 
 ## ⚡ Crear una máquina al crear el servicio
