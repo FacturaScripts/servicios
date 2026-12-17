@@ -28,12 +28,16 @@ Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista
 
 - `init()`: registra las rutas de la API, carga las extensiones, elige el exportador (PlantillasPDF o propio),
   añade el mod de ventas, y solo con StockAvanzado el mod de stock y la extensión de `TrabajoAT`. Con Tickets añade el
-  formato `ServicioAT`; con Randomizer, su extensión; con WhatsAppClient, la extensión de `WaClientChat`, que añade
-  al final del lateral de la conversación el bloque «Servicios» (`View/Block/WaClientChatServices.html.twig`, orden
-  110, detrás de «Archivos» y del bloque de Proyectos). Por cada cliente de `fsc.related.customers` muestra hasta
+  formato `ServicioAT`; con Randomizer, su extensión; con WhatsAppClient, la extensión de `WaClientChat`, que añade al
+  final del lateral de la conversación el bloque «Servicios» (`View/Block/WaClientChatServices.html.twig`, orden 110,
+  detrás de «Archivos» y del bloque de Proyectos). Por cada cliente de `fsc.related.customers` muestra hasta
   `MAX_SERVICES` (10) servicios, primero los abiertos y luego los más recientes; si hay más, «Ver todos» lleva a la
-  pestaña `ListServicioAT` de `EditCliente`. Solo sale con acceso a `EditServicioAT` y algún cliente vinculado. La
-  plantilla llama a `fsc.customerServices()`, que Twig resuelve por el `__call` de las extensiones.
+  pestaña `ListServicioAT` de `EditCliente`. Solo sale con acceso a `EditServicioAT` y si algún cliente vinculado
+  tiene servicios que el usuario pueda ver: sin servicios no se añade el bloque (y no deja hueco en el lateral) y los
+  clientes sin servicios no salen. Si ese permiso es de «solo datos propios», solo cuenta y enseña los servicios del
+  agente o del nick del usuario (`servicesOwnerFilter()`), con el mismo criterio que
+  `OwnerDataTrait::getOwnerFilter()` del core, para no dar acceso a servicios ajenos. La plantilla llama a
+  `fsc.customerServices()`, que Twig resuelve por el `__call` de las extensiones.
 - `update()`: repara agentes y clientes inexistentes, fuerza la creación de tablas instanciando los modelos (el orden
   importa), crea los ajustes por defecto, el rol `Servicios` y las notificaciones de correo, y lanza la migración.
 
