@@ -5,8 +5,8 @@ máquinas, acumula trabajos y se factura generando presupuestos, albaranes o fac
 
 ## Cómo es hoy
 
-Versión 4.42, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista `Proyectos` y `StockAvanzado`, pero
-el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Tampoco hay `require`.
+Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista `Proyectos`, `StockAvanzado` y
+`WhatsAppClient`, pero el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Tampoco hay `require`.
 
 | Pieza | Archivos | Qué hace |
 |---|---|---|
@@ -17,7 +17,7 @@ el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Ta
 | API | `Controller/ApiServiciosAT.php` | Endpoints propios de la API 3 |
 | Informe | `Controller/Informes/ReportServicioAT.php` | Panel de estadísticas (solo con el plugin Informes) |
 | Lib | `Lib/ServiceToInvoice.php`, `Lib/Export/*`, `Lib/Tickets/Service.php`, `Lib/Random/Servicios.php` | Generación de documentos, PDF y correo, ticket y datos de prueba |
-| Extensiones | `Extension/Controller/*`, `Extension/Model/TrabajoAT.php` | Pestañas en cliente y producto, filtros en documentos, copia de servicios y stock avanzado |
+| Extensiones | `Extension/Controller/*`, `Extension/Model/TrabajoAT.php` | Pestañas en cliente y producto, filtros en documentos, copia de servicios, stock avanzado y el bloque de servicios del lateral de `WaClientChat` (WhatsAppClient) |
 | Mods | `Mod/SalesHeaderHTMLMod.php`, `Mod/StockMovementMod.php` | Botón del servicio en la cabecera de documentos de venta y reconstrucción de movimientos de stock |
 | Migración | `Migration/RebuildDuplicatedWorkMovements.php` | Limpia movimientos de stock duplicados |
 | Cron | `Cron.php` | Aviso por correo un día antes de la fecha de los servicios abiertos |
@@ -28,7 +28,12 @@ el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Ta
 
 - `init()`: registra las rutas de la API, carga las extensiones, elige el exportador (PlantillasPDF o propio),
   añade el mod de ventas, y solo con StockAvanzado el mod de stock y la extensión de `TrabajoAT`. Con Tickets añade el
-  formato `ServicioAT`; con Randomizer, su extensión.
+  formato `ServicioAT`; con Randomizer, su extensión; con WhatsAppClient, la extensión de `WaClientChat`, que añade
+  al final del lateral de la conversación el bloque «Servicios» (`View/Block/WaClientChatServices.html.twig`, orden
+  110, detrás de «Archivos» y del bloque de Proyectos). Por cada cliente de `fsc.related.customers` muestra hasta
+  `MAX_SERVICES` (10) servicios, primero los abiertos y luego los más recientes; si hay más, «Ver todos» lleva a la
+  pestaña `ListServicioAT` de `EditCliente`. Solo sale con acceso a `EditServicioAT` y algún cliente vinculado. La
+  plantilla llama a `fsc.customerServices()`, que Twig resuelve por el `__call` de las extensiones.
 - `update()`: repara agentes y clientes inexistentes, fuerza la creación de tablas instanciando los modelos (el orden
   importa), crea los ajustes por defecto, el rol `Servicios` y las notificaciones de correo, y lanza la migración.
 

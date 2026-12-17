@@ -53,7 +53,8 @@ final class Init extends InitClass
     const ROLE_NAME = 'Servicios';
 
     /**
-     * Registra las rutas de la API, las extensiones, los exportadores, el mod de ventas y, con StockAvanzado, el mod y la extensión de stock.
+     * Registra las rutas de la API, las extensiones, los exportadores, el mod de ventas y, con StockAvanzado, el mod y la extensión de stock. Las extensiones de
+     * Randomizer y de WhatsAppClient solo se cargan si esos plugins están activos.
      */
     public function init(): void
     {
@@ -79,6 +80,11 @@ final class Init extends InitClass
 
         if (Plugins::isEnabled('Randomizer')) {
             $this->loadExtension(new Extension\Controller\Randomizer());
+        }
+
+        // bloque de servicios de los clientes en la pantalla de la conversación de WhatsApp
+        if (Plugins::isEnabled('WhatsAppClient')) {
+            $this->loadExtension(new Extension\Controller\WaClientChat());
         }
 
         // export manager
