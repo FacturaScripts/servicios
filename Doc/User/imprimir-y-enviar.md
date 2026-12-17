@@ -17,7 +17,7 @@ De arriba abajo, el PDF contiene:
 - Una tabla con los datos del servicio y del cliente: fecha, hora, cliente, su NIF/DNI, la dirección y los dos teléfonos. Si lo activas en la configuración, añade también el agente y el asignado.
 - Las máquinas del servicio, con su nombre, número de serie y descripción.
 - La descripción, el material, la solución y las observaciones del servicio. Cada bloque sale solo si el servicio tiene texto en ese campo y su opción está activada.
-- Los trabajos, con **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad y el precio si están activados.
+- Los trabajos, con **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad, el precio y las horas si están activados.
 - El texto de pie de página que hayas escrito en la configuración.
 
 ### 🎨 Con el plugin PlantillasPDF
@@ -66,7 +66,7 @@ De arriba abajo, el ticket contiene:
 - La fecha y la hora, y siempre el cliente y sus teléfonos, si los tiene. Con las opciones activadas, también el agente y el asignado.
 - La descripción, el material, la solución y las observaciones, cada uno si el servicio tiene texto y su opción está activada.
 - Las máquinas, con su nombre y número de serie, si **Imprimir información de la máquina** está marcada.
-- Los trabajos, si **Imprimir trabajos** está marcada: de cada uno salen **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad y el precio si están activados.
+- Los trabajos, si **Imprimir trabajos** está marcada: de cada uno salen **Desde**, **Hora inicio**, **Hasta**, **Hora fin** y **Observaciones**, y además la referencia, la descripción, la cantidad, el precio y las horas si están activados.
 - El pie: el texto de pie de la impresora y el **Texto del pie del ticket** de la configuración.
 
 ## ⚙️ Elegir qué datos se imprimen
@@ -76,7 +76,7 @@ Las opciones están en **menú Administrador** → **Servicios**, pestaña **Gen
 - **Imprimir PDF**: se aplica solo a los PDF de servicio, tanto con el PDF del programa como con el plugin PlantillasPDF.
 - **Imprimir ticket**: se aplica a los tickets y exige tener el plugin Tickets.
 
-En cada grupo escribes el texto del pie y marcas o desmarcas lo que quieres que salga. En el grupo **Imprimir PDF** tienes el campo **Texto pie de página** (1) y, debajo, las casillas **Imprimir información de la máquina**, **Imprimir observaciones**, **Imprimir descripción**, **Imprimir materiales**, **Imprimir solución**, **Imprimir agente**, **Imprimir asignado** e **Imprimir trabajos** (2). Si activas los trabajos, puedes elegir además qué columnas salen: **Imprimir referencia de trabajos**, **Imprimir descripción de trabajos**, **Imprimir cantidad de trabajos** e **Imprimir precio de trabajos** (3).
+En cada grupo escribes el texto del pie y marcas o desmarcas lo que quieres que salga. En el grupo **Imprimir PDF** tienes el campo **Texto pie de página** (1) y, debajo, las casillas **Imprimir información de la máquina**, **Imprimir observaciones**, **Imprimir descripción**, **Imprimir materiales**, **Imprimir solución**, **Imprimir agente**, **Imprimir asignado** e **Imprimir trabajos** (2). Si activas los trabajos, puedes elegir además qué columnas salen: **Imprimir referencia de trabajos**, **Imprimir descripción de trabajos**, **Imprimir cantidad de trabajos**, **Imprimir precio de trabajos** e **Imprimir horas de trabajos** (3).
 
 El grupo **Imprimir ticket** tiene las mismas casillas y su propio campo **Texto del pie del ticket**.
 
