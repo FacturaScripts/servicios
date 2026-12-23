@@ -20,7 +20,6 @@
 namespace FacturaScripts\Plugins\Servicios\Lib;
 
 use FacturaScripts\Core\Tools;
-use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\Empresa;
 use FacturaScripts\Dinamic\Model\FirmaSolicitud;
 use FacturaScripts\Plugins\FirmarDocumentos\Lib\FirmaFuenteBase;
@@ -48,13 +47,13 @@ class FirmaServicios extends FirmaFuenteBase
      * Guarda en el servicio los datos elegidos.
      *
      * @param array $values Clave => valor.
-     * @param Cliente $customer Cliente.
+     * @param object $titular Titular.
      * @param ?object $record Servicio desde el que se envió la plantilla.
      * @param FirmaSolicitud $solicitud Solicitud firmada.
      *
      * @return bool
      */
-    public function apply(array $values, Cliente $customer, ?object $record, FirmaSolicitud $solicitud): bool
+    public function apply(array $values, object $titular, ?object $record, FirmaSolicitud $solicitud): bool
     {
         // un servicio cerrado no se puede modificar
         if (null === $record || $record->modelClassName() !== 'ServicioAT' || false === $record->editable) {
@@ -87,16 +86,16 @@ class FirmaServicios extends FirmaFuenteBase
      */
     public function examples(): array
     {
-        $taxId = ['identificador_fiscal', 'Identificador fiscal', 'nif', 'cliente_cifnif', true];
+        $taxId = ['identificador_fiscal', 'Identificador fiscal', 'nif', 'titular_cifnif', true];
 
         return [
             'servicios' => [
                 'name' => 'Contrato de servicios o mantenimiento (ejemplo)',
                 'text' => (string)file_get_contents(self::FOLDER . 'contrato-servicios.md'),
                 'fields' => [
-                    ['razon_social', 'Nombre o razón social', 'text', 'cliente_razonsocial', true],
+                    ['razon_social', 'Nombre o razón social', 'text', 'titular_razonsocial', true],
                     $taxId,
-                    ['direccion', 'Dirección completa', 'text', 'cliente_direccion', true],
+                    ['direccion', 'Dirección completa', 'text', 'titular_direccion', true],
                 ],
             ],
             'reparacion' => [
@@ -159,12 +158,12 @@ class FirmaServicios extends FirmaFuenteBase
      * Valores del servicio desde el que se envía la plantilla.
      *
      * @param Empresa $company Empresa.
-     * @param ?Cliente $customer Cliente.
+     * @param ?object $titular Titular.
      * @param ?object $record Servicio, o null si se envía desde otro sitio.
      *
      * @return array
      */
-    public function values(Empresa $company, ?Cliente $customer, ?object $record): array
+    public function values(Empresa $company, ?object $titular, ?object $record): array
     {
         if (null === $record || $record->modelClassName() !== 'ServicioAT') {
             return [];
