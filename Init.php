@@ -32,6 +32,7 @@ use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Controller\SendTicket;
 use FacturaScripts\Dinamic\Lib\ExportManager;
+use FacturaScripts\Dinamic\Lib\FirmaFuentes;
 use FacturaScripts\Dinamic\Lib\StockMovementManager;
 use FacturaScripts\Dinamic\Lib\Tickets\Service;
 use FacturaScripts\Dinamic\Model\AlbaranCliente;
@@ -85,6 +86,13 @@ final class Init extends InitClass
         // bloque de servicios de los clientes en la pantalla de la conversación de WhatsApp
         if (Plugins::isEnabled('WhatsAppClient')) {
             $this->loadExtension(new Extension\Controller\WaClientChat());
+        }
+
+        // datos, pestaña Firma y plantillas de ejemplo para FirmarDocumentos 2.0 o superior
+        if (Plugins::isEnabled('FirmarDocumentos') && class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
+            FirmaFuentes::addSource(new Lib\FirmaServicios());
+            $this->loadExtension(new Extension\Controller\EditServicioAT());
+            $this->loadExtension(new Extension\Model\ServicioAT());
         }
 
         // export manager

@@ -5,7 +5,7 @@ máquinas, acumula trabajos y se factura generando presupuestos, albaranes o fac
 
 ## Cómo es hoy
 
-Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista `Proyectos`, `StockAvanzado` y
+Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista `FirmarDocumentos`, `Proyectos`, `StockAvanzado` y
 `WhatsAppClient`, pero el plugin no los exige: los detecta con `Plugins::isEnabled()` en `Init.php`. Tampoco hay `require`.
 
 | Pieza | Archivos | Qué hace |
@@ -22,7 +22,7 @@ Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista
 | Migración | `Migration/RebuildDuplicatedWorkMovements.php` | Limpia movimientos de stock duplicados |
 | Cron | `Cron.php` | Aviso por correo un día antes de la fecha de los servicios abiertos |
 | Vistas | `XMLView/*.xml`, `View/*.html.twig`, `Data/Lang/ES/*.csv` | Formularios, plantillas de copia/alta/informe y datos iniciales |
-| Tests | `Test/main/`, `Test/StockAvanzado/` | Dos baterías; la segunda instala StockAvanzado (`install-plugins.txt`) |
+| Tests | `Test/main/`, `Test/StockAvanzado/`, `Test/FirmarDocumentos/` | Tres baterías; las otras dos instalan StockAvanzado y FirmarDocumentos (`install-plugins.txt`) |
 
 `Init.php` hace lo siguiente:
 
@@ -38,6 +38,9 @@ Versión 4.5, `min_version` 2026.85. En `facturascripts.ini`, `compatible` lista
   agente o del nick del usuario (`servicesOwnerFilter()`), con el mismo criterio que
   `OwnerDataTrait::getOwnerFilter()` del core, para no dar acceso a servicios ajenos. La plantilla llama a
   `fsc.customerServices()`, que Twig resuelve por el `__call` de las extensiones.
+- `init()`, con FirmarDocumentos 2.0 o superior: registra `Lib/FirmaServicios.php` (claves `servicio_*`, qué se guarda en el
+  servicio y las plantillas de ejemplo de `Data/Plantillas/`), la pestaña Firma de `EditServicioAT` y la extensión de `ServicioAT`
+  que invalida los enlaces al borrar. Los códigos `servicios` y `reparacion` de los ejemplos no se cambian: evitan duplicarlos.
 - `update()`: repara agentes y clientes inexistentes, fuerza la creación de tablas instanciando los modelos (el orden
   importa), crea los ajustes por defecto, el rol `Servicios` y las notificaciones de correo, y lanza la migración.
 

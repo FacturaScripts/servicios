@@ -41,6 +41,16 @@ También puedes ver el código del servicio en la ventana **Detalle** del docume
 
 ![Ventana Detalle de un documento con el campo Servicio marcado](../Assets/servicios-en-clientes-y-ventas/07-detalle-con-el-servicio.png)
 
+## ✍️ Firmar una orden de reparación o un contrato
+
+Con el plugin **FirmarDocumentos** (versión 2.0 o superior), la ficha del servicio tiene la pestaña **Firma**, desde la que envías plantillas legales al cliente.
+
+1. En **Informes → Firmas → Plantillas**, pulsa **Ejemplos**. Se crean, entre otras, **Orden de reparación** y **Contrato de servicios o mantenimiento**.
+2. Completa las partes marcadas con **[COMPLETAR**, revisa el texto con tu asesor y activa la plantilla.
+3. Abre el servicio, entra en **Firma**, pulsa **Enviar una plantilla** y elige la orden de reparación. El contrato lo puedes enviar desde la ficha del cliente.
+
+Cuando el cliente firme, marca los datos que quieras conservar y pulsa **Aplicar los marcados**: la avería se guarda en la descripción del servicio, los accesorios en el material y el teléfono en su teléfono. Si el servicio está cerrado, no se modifica.
+
 ## Ver también
 
 - [Cómo registrar los trabajos y facturar un servicio](trabajos-y-facturacion.md)
