@@ -50,18 +50,23 @@ final class FirmaServiciosTest extends TestCase
         self::setDefaultSettings();
     }
 
-    /** Necesita una versión de FirmarDocumentos que admita datos de otros plugins. */
-    protected function setUp(): void
+    /** El contrato no lleva datos de un servicio: se envía desde el cliente. */
+    public function testContrato(): void
     {
-        if (false === class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
-            $this->markTestSkipped('FirmarDocumentos 2.0');
-        }
+        $this->assertNotNull(FirmaEjemplos::create());
+        $template = FirmaPlantilla::findWhere([Where::eq('ejemplo', 'servicios')]);
+        $this->assertNotNull($template);
+        $this->assertSame([], $template->unknownKeys());
+        $this->assertTrue($template->canBePublic());
+        $this->assertTrue(FirmaFuentes::sendsFrom('ServicioAT'));
     }
 
     /** La orden de reparación lleva los datos del servicio, y lo que escribe el cliente vuelve a él. */
     public function testOrdenDeReparacion(): void
     {
-        $this->assertSame(7, FirmaEjemplos::create());
+        // otro test puede haberlas creado ya
+        $this->assertNotNull(FirmaEjemplos::create());
+        $this->assertSame(6, FirmaPlantilla::count());
         $template = FirmaPlantilla::findWhere([Where::eq('ejemplo', 'reparacion')]);
         $this->assertNotNull($template);
         $this->assertSame([], $template->unknownKeys());
@@ -121,17 +126,6 @@ final class FirmaServiciosTest extends TestCase
         $this->assertSame('signed', $request->status);
     }
 
-    /** El contrato no lleva datos de un servicio: se envía desde el cliente. */
-    public function testContrato(): void
-    {
-        $this->assertNotNull(FirmaEjemplos::create());
-        $template = FirmaPlantilla::findWhere([Where::eq('ejemplo', 'servicios')]);
-        $this->assertNotNull($template);
-        $this->assertSame([], $template->unknownKeys());
-        $this->assertTrue($template->canBePublic());
-        $this->assertTrue(FirmaFuentes::sendsFrom('ServicioAT'));
-    }
-
     /**
      * Firma de ejemplo.
      *
@@ -143,6 +137,14 @@ final class FirmaServiciosTest extends TestCase
         ob_start();
         imagepng($image);
         return 'data:image/png;base64,' . base64_encode(ob_get_clean());
+    }
+
+    /** Necesita una versión de FirmarDocumentos que admita datos de otros plugins. */
+    protected function setUp(): void
+    {
+        if (false === class_exists('FacturaScripts\\Plugins\\FirmarDocumentos\\Lib\\FirmaFuenteBase')) {
+            $this->markTestSkipped('FirmarDocumentos 2.0');
+        }
     }
 
     /** Comprueba que no queden errores en el log. */
