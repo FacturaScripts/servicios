@@ -21,6 +21,14 @@
     "customer-machines": "Màquines del client",
     "deleted-service": "Servei eliminat",
     "duplicate-service-category": "Aquesta categoria ja està afegida al servei",
+    "firma-servicio-codigo": "Codi del servei",
+    "firma-servicio-descripcion": "Descripció del servei",
+    "firma-servicio-equipo": "Màquines del servei",
+    "firma-servicio-fecha": "Data del servei",
+    "firma-servicio-material": "Material del servei",
+    "firma-servicio-observaciones": "Observacions del servei",
+    "firma-servicio-solucion": "Solució del servei",
+    "firma-servicio-telefono": "Telèfon del servei",
     "generated-services": "%quantity% serveis generats.",
     "inactive-machine-cant-be-selected": "La màquina s'ha guardat com a inactiva, per la qual cosa no pot assignar-se al servei.",
     "invalid-api-resource": "Recurs de l'API no vàlid",
@@ -72,7 +80,7 @@
     "print-services": "Imprimir serveis",
     "print-solution": "Imprimir solució",
     "print-ticket-desc": "Aquesta configuració només s'aplicarà als tiquets de servei. Ès necessari tenir el plugin Tiquets instal·lat.",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "Imprimir les hores de treball",
     "select-customer": "Selecciona un client",
     "sendmail-service": "Servei {code}",
     "sendmail-service-body": "Hola, t'enviem adjunt el servei {code} del {date}.",
@@ -90,5 +98,5 @@
     "verification": "Verificació",
     "verifications": "Verificacions",
     "view-detail": "Veure detall",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "Garantia fins a"
 }

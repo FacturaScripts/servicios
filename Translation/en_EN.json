@@ -21,6 +21,14 @@
     "customer-machines": "Customer's machines",
     "deleted-service": "Deleted service",
     "duplicate-service-category": "This category has already been added to the service",
+    "firma-servicio-codigo": "Service code",
+    "firma-servicio-descripcion": "Service description",
+    "firma-servicio-equipo": "Service equipment",
+    "firma-servicio-fecha": "Service date",
+    "firma-servicio-material": "Service materials",
+    "firma-servicio-observaciones": "Service notes",
+    "firma-servicio-solucion": "Service solution",
+    "firma-servicio-telefono": "Service phone number",
     "generated-services": "%quantity% services generated.",
     "inactive-machine-cant-be-selected": "The machine has been saved as inactive, so it cannot be assigned to the service.",
     "invalid-api-resource": "Invalid API resource",
@@ -72,7 +80,7 @@
     "print-services": "Print services",
     "print-solution": "Print solution",
     "print-ticket-desc": "This setting will only apply to service tickets. It is necessary to have the Tickets plugin installed.",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "Print job hours",
     "select-customer": "Select a customer",
     "sendmail-service": "Service {code}",
     "sendmail-service-body": "Hello, please find attached the service {code} from {date}.",
@@ -90,5 +98,5 @@
     "verification": "Verification",
     "verifications": "Verifications",
     "view-detail": "View details",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "Warranty until"
 }

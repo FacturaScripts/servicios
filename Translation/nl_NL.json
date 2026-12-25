@@ -21,6 +21,14 @@
     "customer-machines": "Machines van de klant",
     "deleted-service": "Verwijderde service",
     "duplicate-service-category": "Deze categorie is al aan de service toegevoegd",
+    "firma-servicio-codigo": "Servicecode",
+    "firma-servicio-descripcion": "Beschrijving van de dienst",
+    "firma-servicio-equipo": "Machines van de dienst",
+    "firma-servicio-fecha": "Servicedatum",
+    "firma-servicio-material": "Materiaal van de dienst",
+    "firma-servicio-observaciones": "Opmerkingen over de dienst",
+    "firma-servicio-solucion": "Oplossing van de service",
+    "firma-servicio-telefono": "Telefoonnummer van de service",
     "generated-services": "%quantity% gegenereerde diensten.",
     "inactive-machine-cant-be-selected": "De machine is als inactief opgeslagen en kan daarom niet aan de dienst worden toegewezen.",
     "invalid-api-resource": "Ongeldige API-resource",
@@ -72,7 +80,7 @@
     "print-services": "Diensten afdrukken",
     "print-solution": "Oplossing afdrukken",
     "print-ticket-desc": "Deze instelling is alleen van toepassing op servicetickets. De plug-in Tickets moet geïnstalleerd zijn.",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "Uren van werkzaamheden afdrukken",
     "select-customer": "Selecteer een klant",
     "sendmail-service": "Service {code}",
     "sendmail-service-body": "Hallo, hierbij sturen we je de service {code} van {date} als bijlage.",
@@ -90,5 +98,5 @@
     "verification": "Verificatie",
     "verifications": "Verificaties",
     "view-detail": "Details bekijken",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "Garantie tot"
 }

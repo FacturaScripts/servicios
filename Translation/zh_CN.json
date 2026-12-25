@@ -21,6 +21,14 @@
     "customer-machines": "客户的机器",
     "deleted-service": "服务已删除",
     "duplicate-service-category": "此类别已添加到服务中",
+    "firma-servicio-codigo": "服务代码",
+    "firma-servicio-descripcion": "服务描述",
+    "firma-servicio-equipo": "服务设备",
+    "firma-servicio-fecha": "服务日期",
+    "firma-servicio-material": "服务材料",
+    "firma-servicio-observaciones": "服务备注",
+    "firma-servicio-solucion": "服务解决方案",
+    "firma-servicio-telefono": "服务电话",
     "generated-services": "已生成 %quantity% 项服务。",
     "inactive-machine-cant-be-selected": "该机器已保存为停用，因此无法分配给服务。",
     "invalid-api-resource": "无效的 API 资源",
@@ -72,7 +80,7 @@
     "print-services": "打印服务",
     "print-solution": "打印解决方案",
     "print-ticket-desc": "此配置仅适用于服务小票。需要安装 Tickets 插件。",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "打印工作时数",
     "select-customer": "选择客户",
     "sendmail-service": "服务 {code}",
     "sendmail-service-body": "您好，随信附上 {date} 的服务 {code}。",
@@ -90,5 +98,5 @@
     "verification": "验证",
     "verifications": "验证",
     "view-detail": "查看详情",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "保修至"
 }

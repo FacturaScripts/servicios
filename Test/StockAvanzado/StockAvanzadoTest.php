@@ -167,6 +167,64 @@ final class StockAvanzadoTest extends TestCase
         $this->cleanUp($customer, $service, $product, $stock);
     }
 
+    /**
+     * Al cambiar la referencia de un trabajo, su movimiento pasa al producto nuevo y el anterior se queda sin él.
+     */
+    public function testUpdateReferenceMovesTheMovementToTheNewProduct(): void
+    {
+        Tools::settingsSet('servicios', 'disablestockmanagement', false);
+
+        [$customer, $service, $product, $stock] = $this->createServiceWithStock();
+
+        // creamos un segundo producto con stock
+        $other = $this->getRandomProduct();
+        $other->nostock = false;
+        $other->ventasinstock = false;
+        $this->assertTrue($other->save(), 'Error creating Producto');
+
+        $otherStock = new Stock();
+        $otherStock->referencia = $other->referencia;
+        $otherStock->codalmacen = $service->codalmacen;
+        $otherStock->cantidad = 10;
+        $this->assertTrue($otherStock->save(), 'Error creating Stock');
+
+        // creamos un trabajo del primer producto
+        $work = new TrabajoAT();
+        $work->idservicio = $service->idservicio;
+        $work->referencia = $product->referencia;
+        $work->cantidad = 3;
+        $work->estado = TrabajoAT::STATUS_MAKE_INVOICE;
+        $this->assertTrue($work->save(), 'Error creating TrabajoAT with stock');
+
+        // cambiamos la referencia y la cantidad
+        $work->referencia = $other->referencia;
+        $work->cantidad = 2;
+        $this->assertTrue($work->save(), 'Error updating TrabajoAT reference');
+
+        // el stock vuelve al primer producto y se resta del segundo
+        $stock->load($stock->id());
+        $this->assertEquals(10, $stock->cantidad);
+        $otherStock->load($otherStock->id());
+        $this->assertEquals(8, $otherStock->cantidad);
+
+        // el trabajo sigue teniendo un único movimiento, ahora del segundo producto
+        $this->assertEquals(1, $this->countWorkMovements($work));
+        $movement = new MovimientoStock();
+        $this->assertTrue($movement->loadWhere([
+            Where::eq('docmodel', 'TrabajoAT'),
+            Where::eq('docid', $work->idtrabajo)
+        ]));
+        $this->assertEquals($other->referencia, $movement->referencia);
+        $this->assertEquals($other->idproducto, $movement->idproducto);
+        $this->assertEquals(-2, $movement->cantidad);
+
+        // eliminamos
+        $this->assertTrue($work->delete());
+        $this->assertEquals(0, $this->countWorkMovements($work));
+        $this->assertTrue($other->delete());
+        $this->cleanUp($customer, $service, $product, $stock);
+    }
+
     public function testUpdateStockWhenStockManagementDisabled(): void
     {
         Tools::settingsSet('servicios', 'disablestockmanagement', true);

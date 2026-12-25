@@ -21,6 +21,14 @@
     "customer-machines": "Müşteri makineleri",
     "deleted-service": "Hizmet silindi",
     "duplicate-service-category": "Bu kategori hizmete zaten eklenmiş",
+    "firma-servicio-codigo": "Hizmet kodu",
+    "firma-servicio-descripcion": "Hizmet açıklaması",
+    "firma-servicio-equipo": "Hizmet makineleri",
+    "firma-servicio-fecha": "Hizmet tarihi",
+    "firma-servicio-material": "Hizmet malzemesi",
+    "firma-servicio-observaciones": "Hizmet açıklamaları",
+    "firma-servicio-solucion": "Hizmet çözümü",
+    "firma-servicio-telefono": "Hizmet telefonu",
     "generated-services": "%quantity% hizmet oluşturuldu.",
     "inactive-machine-cant-be-selected": "Makine etkin olmayan olarak kaydedildiği için hizmete atanamaz.",
     "invalid-api-resource": "Geçersiz API kaynağı",
@@ -72,7 +80,7 @@
     "print-services": "Hizmetleri yazdır",
     "print-solution": "Çözümü yazdır",
     "print-ticket-desc": "Bu ayar yalnızca hizmet biletlerine uygulanacaktır. Bilet eklentisinin kurulu olması gerekmektedir.",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "İş saatlerini yazdır",
     "select-customer": "Bir müşteri seçin",
     "sendmail-service": "{code} hizmeti",
     "sendmail-service-body": "Merhaba, {date} tarihli {code} hizmetini ekte gönderiyoruz.",
@@ -90,5 +98,5 @@
     "verification": "Doğrulama",
     "verifications": "Doğrulama işlemleri",
     "view-detail": "Ayrıntıları görüntüle",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "Garanti bitiş tarihi"
 }

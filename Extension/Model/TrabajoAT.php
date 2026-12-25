@@ -136,13 +136,14 @@ class TrabajoAT
             ];
             if (false === $movement->loadWhere($where)) {
                 // si no existe, lo creamos
-                $movement->referencia = $this->referencia;
                 $movement->docid = $this->idtrabajo;
                 $movement->docmodel = 'TrabajoAT';
                 $movement->documento = Tools::trans('service') . ' #' . $this->idservicio;
-                $movement->idproducto = $this->getVariante()->idproducto;
             }
 
+            // la referencia del trabajo puede haber cambiado, así que se actualiza siempre junto a su producto
+            $movement->referencia = $this->referencia;
+            $movement->idproducto = $producto->idproducto;
             $movement->cantidad = 0 - $this->cantidad;
             $movement->codalmacen = $this->getServicio()->codalmacen;
             $movement->fecha = $this->fechainicio;

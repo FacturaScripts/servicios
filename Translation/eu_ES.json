@@ -21,6 +21,14 @@
     "customer-machines": "Bezeroaren makinak",
     "deleted-service": "Zerbitzua ezabatuta",
     "duplicate-service-category": "Kategoria hau dagoeneko zerbitzura gehituta dago",
+    "firma-servicio-codigo": "Zerbitzu-kodea",
+    "firma-servicio-descripcion": "Zerbitzuaren deskribapena",
+    "firma-servicio-equipo": "Zerbitzuko makinak",
+    "firma-servicio-fecha": "Zerbitzuaren data",
+    "firma-servicio-material": "Zerbitzuaren materiala",
+    "firma-servicio-observaciones": "Zerbitzuari buruzko oharrak",
+    "firma-servicio-solucion": "Zerbitzuaren konponbidea",
+    "firma-servicio-telefono": "Zerbitzuaren telefonoa",
     "generated-services": "%quantity% zerbitzu sortuak.",
     "inactive-machine-cant-be-selected": "Makinaren egoera inaktibo gisa gorde da, beraz ezin zaio zerbitzuari esleitu.",
     "invalid-api-resource": "API baliabide baliogabea",
@@ -72,7 +80,7 @@
     "print-services": "Inprimatu zerbitzuak",
     "print-solution": "Irtenbidea inprimatu",
     "print-ticket-desc": "Konfigurazio honek zerbitzuko tiketetan bakarrik aplikatuko da. Tiketak plugin-a instalatuta izan behar du.",
-    "print-works-hours": "Imprimir horas de trabajos",
+    "print-works-hours": "Laneko orduak inprimatu",
     "select-customer": "Hautatu bezero bat",
     "sendmail-service": "{code} zerbitzua",
     "sendmail-service-body": "Kaixo, {date} datako {code} zerbitzua bidaltzen dizugu erantsita.",
@@ -90,5 +98,5 @@
     "verification": "Egiaztapena",
     "verifications": "Egiaztapenak",
     "view-detail": "Ikusi xehetasuna",
-    "warranty-until": "Garantía hasta"
+    "warranty-until": "Bermea ... arte"
 }
