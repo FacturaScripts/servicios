@@ -121,22 +121,22 @@
             <column name="add-description" order="100">
                 <widget type="checkbox" fieldname="document_description"/>
             </column>
-            <column name="add-material" order="100">
+            <column name="add-material" order="110">
                 <widget type="checkbox" fieldname="document_material"/>
             </column>
-            <column name="add-solution" order="100">
+            <column name="add-solution" order="120">
                 <widget type="checkbox" fieldname="document_solution"/>
             </column>
-            <column name="add-observations" order="100">
+            <column name="add-observations" order="130">
                 <widget type="checkbox" fieldname="document_observations"/>
             </column>
-            <column name="add-start-date" order="100">
+            <column name="add-start-date" order="140">
                 <widget type="checkbox" fieldname="document_start_date"/>
             </column>
-            <column name="add-end-date" order="100">
+            <column name="add-end-date" order="150">
                 <widget type="checkbox" fieldname="document_end_date"/>
             </column>
-            <column name="add-machine" order="100">
+            <column name="add-machine" order="160">
                 <widget type="checkbox" fieldname="document_machine"/>
             </column>
         </group>
