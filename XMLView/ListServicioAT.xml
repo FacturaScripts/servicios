@@ -36,7 +36,7 @@
                 <values source="almacenes" fieldcode="codalmacen" fieldtitle="nombre"/>
             </widget>
         </column>
-        <column name="type" display="right" order="112">
+        <column name="type" order="112">
             <widget type="select" fieldname="idtipo">
                 <values source="serviciosat_tipos" fieldcode="id" fieldtitle="name"/>
             </widget>
