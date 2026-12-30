@@ -35,6 +35,27 @@ use FacturaScripts\Dinamic\Model\Empresa;
 class ReportServicioAT extends Controller
 {
     /** @var array */
+    public $amountsByMonth = [];
+
+    /** @var array */
+    public $amountsByYear = [];
+
+    /** @var Empresa[] */
+    public $empresas = [];
+
+    /** @var int */
+    public $idempresa;
+
+    /** @var int */
+    public $openServices;
+
+    /** @var int */
+    public $openServicesLastMonth;
+
+    /** @var int */
+    public $openServicesLastYear;
+
+    /** @var array */
     public $servicesByAgent = [];
 
     /** @var array */
@@ -55,29 +76,8 @@ class ReportServicioAT extends Controller
     /** @var array */
     public $servicesByYear = [];
 
-    /** @var array */
-    public $amountsByMonth = [];
-
-    /** @var array */
-    public $amountsByYear = [];
-
-    /** @var int */
-    public $openServices;
-
-    /** @var int */
-    public $openServicesLastMonth;
-
-    /** @var int */
-    public $openServicesLastYear;
-
     /** @var int */
     public $totalServices;
-
-    /** @var int */
-    public $idempresa;
-
-    /** @var Empresa[] */
-    public $empresas = [];
 
     /**
      * Datos de la página: menú de informes, título «services».
@@ -120,27 +120,41 @@ class ReportServicioAT extends Controller
     }
 
     /**
-     * Cuenta los servicios de la empresa.
+     * Cuenta los servicios abiertos (editables) de la empresa.
      */
-    protected function loadTotalServices(): void
+    protected function loadOpenServices(): void
     {
         $sql = 'SELECT COUNT(*) as total FROM serviciosat'
-            . ' WHERE idempresa = ' . $this->db()->var2str($this->idempresa);
+            . ' WHERE editable = ' . $this->db()->var2str(true)
+            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
         $result = $this->db()->select($sql);
-        $this->totalServices = (int)($result[0]['total'] ?? 0);
+        $this->openServices = (int)($result[0]['total'] ?? 0);
     }
 
     /**
-     * Cuenta los servicios por usuario creador.
+     * Cuenta los servicios abiertos creados en el último mes.
      */
-    protected function loadServicesByNick(): void
+    protected function loadOpenServicesLastMonth(): void
     {
-        $sql = 'SELECT nick, COUNT(*) as total'
-            . ' FROM serviciosat'
-            . ' WHERE idempresa = ' . $this->db()->var2str($this->idempresa)
-            . ' GROUP BY nick'
-            . ' ORDER BY total DESC';
-        $this->servicesByNick = $this->db()->select($sql);
+        $since = date('Y-m-d', strtotime('-1 month'));
+        $sql = "SELECT COUNT(*) as total FROM serviciosat WHERE fecha >= '" . $since . "'"
+            . ' AND editable = ' . $this->db()->var2str(true)
+            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
+        $result = $this->db()->select($sql);
+        $this->openServicesLastMonth = (int)($result[0]['total'] ?? 0);
+    }
+
+    /**
+     * Cuenta los servicios abiertos creados en el último año.
+     */
+    protected function loadOpenServicesLastYear(): void
+    {
+        $since = date('Y-m-d', strtotime('-1 year'));
+        $sql = "SELECT COUNT(*) as total FROM serviciosat WHERE fecha >= '" . $since . "'"
+            . ' AND editable = ' . $this->db()->var2str(true)
+            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
+        $result = $this->db()->select($sql);
+        $this->openServicesLastYear = (int)($result[0]['total'] ?? 0);
     }
 
     /**
@@ -185,50 +199,13 @@ class ReportServicioAT extends Controller
     }
 
     /**
-     * Cuenta los servicios abiertos (editables) de la empresa.
-     */
-    protected function loadOpenServices(): void
-    {
-        $sql = 'SELECT COUNT(*) as total FROM serviciosat'
-            . ' WHERE editable = ' . $this->db()->var2str(true)
-            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
-        $result = $this->db()->select($sql);
-        $this->openServices = (int)($result[0]['total'] ?? 0);
-    }
-
-    /**
-     * Cuenta los servicios abiertos creados en el último mes.
-     */
-    protected function loadOpenServicesLastMonth(): void
-    {
-        $since = date('Y-m-d', strtotime('-1 month'));
-        $sql = "SELECT COUNT(*) as total FROM serviciosat WHERE fecha >= '" . $since . "'"
-            . ' AND editable = ' . $this->db()->var2str(true)
-            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
-        $result = $this->db()->select($sql);
-        $this->openServicesLastMonth = (int)($result[0]['total'] ?? 0);
-    }
-
-    /**
-     * Cuenta los servicios abiertos creados en el último año.
-     */
-    protected function loadOpenServicesLastYear(): void
-    {
-        $since = date('Y-m-d', strtotime('-1 year'));
-        $sql = "SELECT COUNT(*) as total FROM serviciosat WHERE fecha >= '" . $since . "'"
-            . ' AND editable = ' . $this->db()->var2str(true)
-            . ' AND idempresa = ' . $this->db()->var2str($this->idempresa);
-        $result = $this->db()->select($sql);
-        $this->openServicesLastYear = (int)($result[0]['total'] ?? 0);
-    }
-
-    /**
      * Calcula cuántos servicios y qué importe hay por mes.
      */
     protected function loadServicesByMonth(): void
     {
         // genera los 12 meses completos con valor 0 para no dejar huecos en el gráfico
-        $now = new DateTime();
+        // partimos del día 1: restando meses a un día 29, 30 o 31 se saltarían los meses más cortos
+        $now = new DateTime('first day of this month');
         for ($i = 11; $i >= 0; $i--) {
             $date = clone $now;
             $date->modify("-$i months");
@@ -254,6 +231,34 @@ class ReportServicioAT extends Controller
     }
 
     /**
+     * Cuenta los servicios por usuario creador.
+     */
+    protected function loadServicesByNick(): void
+    {
+        $sql = 'SELECT nick, COUNT(*) as total'
+            . ' FROM serviciosat'
+            . ' WHERE idempresa = ' . $this->db()->var2str($this->idempresa)
+            . ' GROUP BY nick'
+            . ' ORDER BY total DESC';
+        $this->servicesByNick = $this->db()->select($sql);
+    }
+
+    /**
+     * Calcula cuántos servicios y qué importe hay por estado.
+     */
+    protected function loadServicesByStatus(): void
+    {
+        $sql = 'SELECT e.id, e.nombre, e.color, e.editable, COUNT(s.idservicio) as total,'
+            . ' COALESCE(SUM(s.neto), 0) as neto'
+            . ' FROM serviciosat_estados e'
+            . ' LEFT JOIN serviciosat s ON s.idestado = e.id'
+            . ' AND s.idempresa = ' . $this->db()->var2str($this->idempresa)
+            . ' GROUP BY e.id, e.nombre, e.color, e.editable'
+            . ' ORDER BY total DESC';
+        $this->servicesByStatus = $this->db()->select($sql);
+    }
+
+    /**
      * Calcula cuántos servicios y qué importe hay por año.
      */
     protected function loadServicesByYear(): void
@@ -275,17 +280,13 @@ class ReportServicioAT extends Controller
     }
 
     /**
-     * Calcula cuántos servicios y qué importe hay por estado.
+     * Cuenta los servicios de la empresa.
      */
-    protected function loadServicesByStatus(): void
+    protected function loadTotalServices(): void
     {
-        $sql = 'SELECT e.id, e.nombre, e.color, e.editable, COUNT(s.idservicio) as total,'
-            . ' COALESCE(SUM(s.neto), 0) as neto'
-            . ' FROM serviciosat_estados e'
-            . ' LEFT JOIN serviciosat s ON s.idestado = e.id'
-            . ' AND s.idempresa = ' . $this->db()->var2str($this->idempresa)
-            . ' GROUP BY e.id, e.nombre, e.color, e.editable'
-            . ' ORDER BY total DESC';
-        $this->servicesByStatus = $this->db()->select($sql);
+        $sql = 'SELECT COUNT(*) as total FROM serviciosat'
+            . ' WHERE idempresa = ' . $this->db()->var2str($this->idempresa);
+        $result = $this->db()->select($sql);
+        $this->totalServices = (int)($result[0]['total'] ?? 0);
     }
 }

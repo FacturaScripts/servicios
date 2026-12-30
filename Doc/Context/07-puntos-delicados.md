@@ -23,6 +23,9 @@
 - **Seguridad.** Se escapa el nombre de cliente en el mensaje de «no encontrado» (`7d4e07c`, XSS) y se valida token
   y propietario en acciones de la ficha.
 - **Extensión de `TrabajoAT`.** Aunque el modelo es del plugin, se extiende por `Closure` en `Extension/Model/TrabajoAT.php` porque Vemax lo necesita (`3ec7ec9`).
+- **Meses del informe.** `ReportServicioAT::loadServicesByMonth()` resta meses desde el día 1. Desde un día 29, 30 o 31,
+  PHP se salta los meses más cortos (29/12 menos 10 meses da marzo, no febrero): faltaba un mes en el gráfico y los
+  tests fallaban solo esos días.
 
 ## Al cambiarlo
 
